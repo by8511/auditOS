@@ -52,6 +52,8 @@
     .hero-panel > * { position: relative; }
     .eyebrow { font-size: 11px; color: rgba(255,255,255,.68); }
     .hero h1 { margin: 5px 0 0; font-size: 25px; line-height: 1.12; letter-spacing: 0; }
+    .hero-copy { max-width: 340px; margin: 8px 0 0; color: rgba(255,255,255,.75); font-size: 11px; line-height: 1.55; }
+    .hero-copy span { display: block; }
     .hero-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 7px; margin-top: 14px; }
     .hero-stat { min-height: 59px; padding: 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.1); }
     .hero-stat strong { display:block; font: 19px/1 var(--mono); }
@@ -60,6 +62,22 @@
     .section-head { margin: 18px 2px 10px; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
     .section-head h2 { margin: 0; font-size: 18px; line-height: 1.2; }
     .mini-link { border: 0; background: transparent; color: var(--green); font-weight: 800; font-size: 12px; white-space: nowrap; }
+    .method-band { padding: 16px 14px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #fff; }
+    .method-band h2 { margin: 0; font-size: 17px; }
+    .method-intro { margin: 7px 0 0; color: #4f5952; font-size: 11px; line-height: 1.6; }
+    .method-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 13px; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+    .method-item { min-height: 77px; padding: 10px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .method-item b { display: block; color: var(--green); font-size: 12px; }
+    .method-item p { margin: 4px 0 0; color: var(--muted); font-size: 9px; line-height: 1.55; }
+    .quick-filter { padding: 14px 0 2px; }
+    .quick-filter-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
+    .quick-filter-head h2 { margin: 0; font-size: 16px; }
+    .quick-clear { width: 30px; height: 30px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--muted); font-size: 18px; line-height: 1; }
+    .quick-filter-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
+    .quick-field { min-width: 0; }
+    .quick-field span { display: block; margin-bottom: 4px; color: var(--muted); font-size: 9px; font-weight: 700; }
+    .quick-field input, .quick-field select { width: 100%; height: 39px; min-width: 0; padding: 0 8px; border: 1px solid var(--line); border-radius: 6px; outline: 0; background: #fff; font: 11px var(--sans); }
+    .quick-field input:focus, .quick-field select:focus { border-color: var(--green); box-shadow: 0 0 0 2px rgba(13,107,76,.09); }
     .status-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
     .status-card { padding: 11px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
     .status-card b { display:block; font-size:13px; }
@@ -166,6 +184,10 @@
     .history-match-list { display:grid; gap:6px; }
     .history-match-row { padding:9px; border:1px solid var(--line); border-radius:7px; background:#fff; }
     .history-match-row .result-line { margin:6px 0; }
+    .disclaimer { margin-top: 28px; padding: 22px 14px 32px; border-top: 1px solid var(--line); background: #eef2ee; }
+    .disclaimer h2 { margin: 0 0 11px; font-size: 17px; }
+    .disclaimer p { margin: 0 0 9px; color: #5d6760; font-size: 9px; line-height: 1.75; }
+    .disclaimer p:last-child { margin-bottom: 0; color: #323a35; font-weight: 800; }
     .settings-group { margin-top:12px; border:1px solid var(--line); border-radius:8px; background:#fff; overflow:hidden; }
     .setting { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:54px; padding:10px 12px; border-bottom:1px solid var(--line); }
     .setting:last-child { border-bottom:0; }
@@ -219,14 +241,45 @@
     </header>
     <section class="page active" data-page="home">
       <div class="hero"><div class="hero-panel">
-        <div class="eyebrow">2026年12月3日 · 星期四</div><h1>今日竞彩足球赛前观点</h1>
+        <div class="eyebrow">2026年12月3日 · 星期四</div><h1>今日足球赛前观点</h1>
+        <p class="hero-copy"><span>根据公开数据、专家复核与 AI 辅助情报合并整理，</span><span>赛前快速看重点。</span></p>
         <div class="hero-grid"><div class="hero-stat"><strong>4</strong><span>今日赛事</span></div><div class="hero-stat"><strong>4</strong><span>已分析</span></div><div class="hero-stat"><strong>4</strong><span>已发布</span></div><div class="hero-stat"><strong>0</strong><span>异常</span></div></div>
         <div class="sync-line"><span>内容仅供参考，不构成投注建议。</span><span id="syncTime">10:42 更新</span></div>
       </div></div>
+      <section class="method-band">
+        <h2>赛前观点如何整理</h2>
+        <p class="method-intro">围绕每日赛程整理公开数据、专家复核与 AI 辅助情报，帮助用户在赛前快速了解赛事背景和重点信息。</p>
+        <div class="method-grid">
+          <div class="method-item"><b>数据整理</b><p>同步每日赛程、球队基础信息与公开数据。</p></div>
+          <div class="method-item"><b>赛前观点</b><p>围绕比赛背景整理赛前可读内容。</p></div>
+          <div class="method-item"><b>专家复核</b><p>重点场次由人工检查表达与风险提示。</p></div>
+          <div class="method-item"><b>AI情报</b><p>辅助汇总公开信息，提升整理效率。</p></div>
+        </div>
+      </section>
       <div class="content">
-        <div class="section-head"><div><h2>重点赛事</h2></div><div><span class="focus-badge" id="focusCount">概率最高 2 场</span><button class="mini-link" data-nav="matches">全部赛事</button></div></div>
+        <section class="quick-filter" aria-label="快速筛选">
+          <div class="quick-filter-head"><h2>快速筛选</h2><button class="quick-clear" id="quickClear" aria-label="清除筛选" title="清除筛选">×</button></div>
+          <div class="quick-filter-grid">
+            <label class="quick-field"><span>场次编号</span><input id="quickNumber" type="search" placeholder="周四001" autocomplete="off"></label>
+            <label class="quick-field"><span>球队</span><input id="quickTeam" type="search" placeholder="输入球队" autocomplete="off"></label>
+            <label class="quick-field"><span>联赛</span><select id="quickLeague"><option value="all">全部联赛</option><option>亚冠二级</option><option>英超</option><option>意大利杯</option><option>荷兰杯</option></select></label>
+          </div>
+        </section>
+        <div class="section-head"><div><h2 id="homeSectionTitle">重点赛事</h2></div><div><span class="focus-badge" id="focusCount">概率最高 2 场</span><button class="mini-link" data-nav="matches">全部赛事</button></div></div>
         <div class="match-list" id="homeMatches"></div>
+        <div class="empty" id="homeEmpty" hidden>没有符合条件的赛事</div>
       </div>
+      <section class="disclaimer">
+        <h2>免责声明</h2>
+        <p>Grogu赛前分析所提供的赛事分析、比分观点、数据解读、焦点推荐等内容，均基于公开信息整理，并结合 AI 辅助生成与人工编辑完成，仅供体育资讯交流与参考使用，不构成任何形式的承诺、保证或购彩建议。</p>
+        <p>赛事结果受临场状态、伤病、战术、天气等多种不可预测因素影响，用户应理性判断并自行承担相关风险。</p>
+        <p>本平台仅提供赛事资讯、数据整理与分析服务，不参与任何形式的投注、代投、资金交易或盈利承诺行为。购彩请前往线下合法彩票销售渠道。</p>
+        <p>平台不保证相关内容的真实性、准确性、完整性、时效性或结果表现。因赛事变化、第三方数据源异常、网络问题、系统维护或其他不可控因素导致的信息偏差、延迟或服务中断，平台不承担由此产生的相关责任。</p>
+        <p>平台重视用户隐私与信息安全，用户相关信息仅用于基础服务与功能支持。未经用户授权或法律法规另有规定，不会向第三方公开或用于其他商业用途。</p>
+        <p>平台内所有原创内容及数据整理内容，其知识产权归 Grogu赛前分析所有，未经许可不得转载、搬运、传播或用于商业用途。</p>
+        <p>继续使用本服务，即视为您已阅读并同意本免责声明全部内容。</p>
+        <p>本免责声明的最终解释权归 Grogu赛前分析所有。</p>
+      </section>
     </section>
 
     <section class="page" data-page="matches">
@@ -314,6 +367,13 @@
       const count = Math.min(matches.length, Math.max(2, Math.ceil(matches.length * .4)));
       return [...matches].sort((a,b) => directionProbability(b) - directionProbability(a)).slice(0,count);
     }
+    function homeFilterState() {
+      return {
+        number: document.getElementById("quickNumber").value.trim().toLowerCase(),
+        team: document.getElementById("quickTeam").value.trim().toLowerCase(),
+        league: document.getElementById("quickLeague").value
+      };
+    }
     function matchMarkup(match, options = {}) {
       const focused = Boolean(options.focused);
       const rank = options.rank || 0;
@@ -323,9 +383,21 @@
       return `<button class="match-card ${focused ? "priority" : ""}" data-match="${match.id}"><div class="match-top"><span class="league">${match.league} · ${match.num}</span>${rankLabel}</div><div class="teams"><div class="team"><b>${match.home}</b></div><span class="vs">VS</span><div class="team"><b>${match.away}</b></div></div><div class="prediction"><div class="direction"><span>模型方向</span><strong>${match.direction}</strong></div>${probabilities}</div>${scorePreview}<div class="card-foot"><div class="chips"><span class="chip ${chipClass(match)}">${match.lock}</span><span class="chip ${match.quality === "完整" ? "green" : match.quality === "部分完整" ? "gold" : match.quality === "公开数据" ? "blue" : "red"}">${match.quality}</span></div><span class="arrow">›</span></div></button>`;
     }
     function renderHome() {
+      const filters = homeFilterState();
+      const hasFilter = Boolean(filters.number || filters.team || filters.league !== "all");
       const focused = focusMatches();
-      document.getElementById("focusCount").textContent = `概率最高 ${focused.length} 场`;
-      document.getElementById("homeMatches").innerHTML = focused.map((match,index) => matchMarkup(match,{focused:true,rank:index+1})).join("");
+      const focusedIds = new Set(focused.map(match => match.id));
+      const list = hasFilter
+        ? matches.filter(match =>
+            (!filters.number || match.num.toLowerCase().includes(filters.number)) &&
+            (!filters.team || `${match.home}${match.away}`.toLowerCase().includes(filters.team)) &&
+            (filters.league === "all" || match.league === filters.league)
+          ).sort((a,b) => directionProbability(b) - directionProbability(a))
+        : focused;
+      document.getElementById("homeSectionTitle").textContent = hasFilter ? "筛选结果" : "重点赛事";
+      document.getElementById("focusCount").textContent = hasFilter ? `共 ${list.length} 场` : `概率最高 ${focused.length} 场`;
+      document.getElementById("homeMatches").innerHTML = list.map((match,index) => matchMarkup(match,{focused:focusedIds.has(match.id),rank:focused.findIndex(item => item.id === match.id)+1})).join("");
+      document.getElementById("homeEmpty").hidden = list.length > 0;
       bindMatches();
     }
     function renderMatches() {
@@ -391,6 +463,15 @@
     sheet.addEventListener("click", event => { if (event.target === sheet) document.getElementById("closeSheet").click(); });
     document.querySelectorAll(".segment").forEach(button => button.onclick = () => { document.querySelectorAll(".segment").forEach(b => b.classList.remove("active")); button.classList.add("active"); currentFilter = button.dataset.filter; renderMatches(); });
     document.getElementById("leagueFilter").onchange = renderMatches; document.getElementById("dateFilter").onchange = renderMatches;
+    document.getElementById("quickNumber").oninput = renderHome;
+    document.getElementById("quickTeam").oninput = renderHome;
+    document.getElementById("quickLeague").onchange = renderHome;
+    document.getElementById("quickClear").onclick = () => {
+      document.getElementById("quickNumber").value = "";
+      document.getElementById("quickTeam").value = "";
+      document.getElementById("quickLeague").value = "all";
+      renderHome();
+    };
     document.querySelectorAll(".toggle").forEach(button => button.onclick = () => button.classList.toggle("on"));
     document.getElementById("refreshButton").onclick = () => { const now = new Date(); document.getElementById("syncTime").textContent = `${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")} 更新`; };
     renderHome(); renderMatches(); renderReviews(); loadHistory();
