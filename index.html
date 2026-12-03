@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <link rel="icon" href="data:," />
   <title>Grogu原力</title>
   <style>
     :root {
@@ -161,6 +162,18 @@
     .analysis-step em { width:28px; height:28px; display:grid; place-items:center; border-radius:50%; color:#fff; background:var(--green); font:800 10px var(--mono); font-style:normal; }
     .analysis-step b { display:block; font-size:11px; font-weight:900; }
     .analysis-step p { margin:3px 0 0; color:#4f5952; font-size:10px; }
+    .source-tags { display:flex; flex-wrap:wrap; gap:5px; margin-top:8px; }
+    .source-tag { padding:3px 6px; border:1px solid #b9d8c8; border-radius:4px; background:var(--green-soft); color:var(--green); font-size:9px; font-weight:800; text-decoration:none; }
+    .source-list { display:grid; gap:8px; }
+    .source-entry { scroll-margin-top:70px; padding:10px; border:1px solid var(--line); border-radius:7px; background:var(--surface-2); transition:border-color .18s,background .18s; }
+    .source-entry.is-highlighted { border-color:var(--green); background:var(--green-soft); }
+    .source-entry-head { display:flex; justify-content:space-between; gap:8px; align-items:flex-start; }
+    .source-entry-head b { font-size:11px; }
+    .source-category { color:var(--green); font-size:9px; font-weight:900; }
+    .source-entry p { margin:6px 0 0; color:#4f5952; font-size:10px; line-height:1.55; }
+    .source-meta { display:block; margin-top:5px; color:var(--muted); font-size:9px; }
+    .source-link { display:inline-block; max-width:100%; margin-top:7px; color:var(--blue); font-size:9px; overflow-wrap:anywhere; }
+    .source-empty { margin:0; color:var(--muted); font-size:10px; }
     .disclaimer { margin-top: 28px; padding: 22px 14px 32px; border-top: 1px solid var(--line); background: #eef2ee; }
     .disclaimer h2 { margin: 0 0 11px; font-size: 17px; }
     .disclaimer p { margin: 0 0 9px; color: #5d6760; font-size: 9px; line-height: 1.75; }
@@ -298,10 +311,66 @@
 
   <script>
     const matches = [
-      { id:"m1", league:"亚冠二级", num:"周四001", time:"18:00", home:"阿德莱德联", away:"巴吞联", status:"analyzed", lock:"观点已发布", quality:"公开数据", direction:"主队不败", probs:[50,25,25], scores:["2-1","1-1","2-2"], xg:[null,null], model:"Grogu原力 V2.1", priority:true, note:"12月3日赛前观点", stats:"阿德莱德联亚冠二级5场3胜2负，但近期防守波动；巴吞联近5场取得3胜。", market:"公开市场分歧较大，主队略占优势。", lineup:"官方首发尚未发布，观点基于赛前公开信息。" },
-      { id:"m2", league:"英超", num:"周四002", time:"04:00", home:"热刺", away:"富勒姆", status:"analyzed", lock:"观点已发布", quality:"公开数据", direction:"主胜", probs:[57,24,19], scores:["2-1","2-0","1-0"], xg:[null,null], model:"Grogu原力 V2.1", priority:true, note:"北京时间12月4日开赛", stats:"热刺整体实力和主场条件占优；富勒姆具备反击能力，平局是主要风险。", market:"公开市场偏向主胜，但让球方向优势有限。", lineup:"官方首发尚未发布，需防临场轮换。" },
-      { id:"m3", league:"意大利杯", num:"周四003", time:"04:00", home:"尤文图斯", away:"萨索洛", status:"analyzed", lock:"观点已发布", quality:"公开数据", direction:"主胜", probs:[68,20,12], scores:["2-0","1-0","3-0"], xg:[null,null], model:"Grogu原力 V2.1", priority:true, note:"北京时间12月4日开赛", stats:"尤文图斯阵容深度和主场条件明显占优；杯赛轮换是主要不确定性。", market:"公开市场明显偏向尤文图斯，低比分主胜集中。", lineup:"官方首发尚未发布，杯赛轮换需在开赛前复核。" },
-      { id:"m4", league:"荷兰杯", num:"周四004", time:"04:00", home:"阿贾克斯", away:"登博思", status:"analyzed", lock:"观点已发布", quality:"公开数据", direction:"主胜", probs:[82,11,7], scores:["3-0","2-0","3-1"], xg:[null,null], model:"Grogu原力 V2.1", priority:true, note:"北京时间12月4日开赛", stats:"双方级别和阵容实力差距明显；杯赛轮换可能影响净胜球。", market:"公开市场强烈偏向阿贾克斯，竞彩仅开放让球玩法。", lineup:"官方首发尚未发布，需关注阿贾克斯轮换幅度。" }
+      {
+        id:"m1", league:"亚冠二级", num:"周四001", time:"18:00", home:"阿德莱德联", away:"巴吞联", status:"analyzed", lock:"观点已发布", quality:"公开数据", direction:"主队不败", probs:[50,25,25], scores:["2-1","1-1","2-2"], xg:[null,null], model:"Grogu原力 V2.1", priority:true, note:"12月3日赛前观点",
+        analysisSections:[
+          { key:"strength", title:"基础实力", body:"中国竞彩网将阿德莱德联标为F组第2、巴吞联标为F组第3，双方处在同一小组的相邻位置。主队拥有主场条件，但排名信息本身不足以支持一边倒判断。", sourceIds:["sporttery","adelaide-official"] },
+          { key:"form", title:"近期状态与主客场", body:"阿德莱德联官方比赛页确认本场在其主场进行，ESPN比赛中心用于核对小组赛身份和双方赛程记录。当前来源没有提供统一口径的近5场进失球，因此不补写未经核验的场均数据。", sourceIds:["adelaide-official","espn-match"] },
+          { key:"market", title:"竞彩与市场信息", body:"中国竞彩网17:04更新的HAD为主胜1.71、平3.68、客胜3.55；-1球HHAD为主胜3.25、平3.55、客胜1.82。普通胜平负偏向主队，但让一球后优势明显收窄。", sourceIds:["sporttery"] },
+          { key:"lineup", title:"阵容及赛程风险", body:"这是小组赛阶段比赛，积分需求可能影响双方临场策略。截至页面记录时间，当前列出的官方来源未提供确认首发；媒体预计阵容只作为风险提示，不视为官方确认。", sourceIds:["adelaide-official","espn-match"] },
+          { key:"conclusion", title:"综合判断与风险边界", body:"主场条件与HAD共同支持主队不败，但-1球玩法没有给出同等强度的主队优势，因此比分保留巴吞联取得进球及平局的路径。方向为主队不败，主要风险是双方小组位置接近。", sourceIds:["sporttery","adelaide-official","espn-match"] }
+        ],
+        sources:[
+          { id:"sporttery", category:"官方竞彩", name:"中国竞彩网", url:"https://webapi.sporttery.cn/gateway/jc/football/getMatchCalculatorV1.qry", usedFor:"竞彩编号、开球时间、F组排名、HAD与HHAD赔率", updatedAt:"2026-12-03 17:51", verified:true },
+          { id:"adelaide-official", category:"球队官方", name:"Adelaide United", url:"https://adelaideunited.com.au/match/afc-cup/adelaide-united-vs-bg-pathum-united-03-12-2026/", usedFor:"赛事背景、主场与比赛信息", updatedAt:"访问于2026-12-03", verified:true },
+          { id:"espn-match", category:"比赛数据库", name:"ESPN Match Centre", url:"https://www.espn.com/soccer/match/_/gameId/401912736/bg-pathum-united-adelaide-united-fc", usedFor:"小组赛身份与双方赛程记录", updatedAt:"访问于2026-12-03", verified:true }
+        ]
+      },
+      {
+        id:"m2", league:"英超", num:"周四002", time:"04:00", home:"热刺", away:"富勒姆", status:"analyzed", lock:"观点已发布", quality:"公开数据", direction:"主胜", probs:[57,24,19], scores:["2-1","2-0","1-0"], xg:[null,null], model:"Grogu原力 V2.1", priority:true, note:"北京时间12月4日开赛",
+        analysisSections:[
+          { key:"strength", title:"基础实力", body:"中国竞彩网赛前页面标注热刺英超第11、富勒姆第17；官方英超比赛页用于核对赛事和主场信息。当前排名给热刺基础优势，但双方并非积分榜两端的极端差距。", sourceIds:["sporttery","premier-league"] },
+          { key:"form", title:"近期状态与主客场", body:"Opta Analyst赛前页记录热刺近6轮英超赢下5场、近3个联赛主场全胜；富勒姆此前5轮不败后上一轮1-2负于伯恩茅斯。该页面同时记录富勒姆近5次英超交手对热刺取得4胜1平，交锋记录构成反向风险。", sourceIds:["premier-league","opta-analyst"] },
+          { key:"market", title:"竞彩与市场信息", body:"中国竞彩网HAD为主胜1.55、平3.61、客胜4.60；热刺-1球HHAD为主胜3.03、平3.00、客胜2.10。市场支持主胜，但让一球后的客队方向赔率更低，说明净胜两球并非同等稳健。", sourceIds:["sporttery"] },
+          { key:"lineup", title:"阵容及赛程风险", body:"联赛赛程和双方近期负荷需要结合临场名单复核。截至页面记录时间，当前列出的官方来源未提供确认首发；Opta预计阵容只作为风险提示，不视为官方确认。", sourceIds:["premier-league","opta-analyst"] },
+          { key:"conclusion", title:"综合判断与风险边界", body:"近期走势、主场条件与HAD共同支持主胜，比分集中在热刺一球优势和低比分零封路径。主要风险是富勒姆近年交锋表现较强，因此保留2-1而不是只覆盖零封。", sourceIds:["sporttery","premier-league","opta-analyst"] }
+        ],
+        sources:[
+          { id:"sporttery", category:"官方竞彩", name:"中国竞彩网", url:"https://webapi.sporttery.cn/gateway/jc/football/getMatchCalculatorV1.qry", usedFor:"竞彩编号、排名、HAD与-1球HHAD赔率", updatedAt:"HAD 2026-12-03 12:01；HHAD 17:06", verified:true },
+          { id:"premier-league", category:"赛事官方", name:"Premier League", url:"https://www.premierleague.com/en/match/2645324/tottenham-hotspur-vs-fulham", usedFor:"官方赛程、球队状态与比赛资料", updatedAt:"访问于2026-12-03", verified:true },
+          { id:"opta-analyst", category:"数据分析", name:"Opta Analyst", url:"https://theanalyst.com/articles/tottenham-vs-fulham-prediction-premier-league-preview-12-2026", usedFor:"近期联赛走势、主客场表现、交锋与赛前概率", updatedAt:"访问于2026-12-03", verified:true }
+        ]
+      },
+      {
+        id:"m3", league:"意大利杯", num:"周四003", time:"04:00", home:"尤文图斯", away:"萨索洛", status:"analyzed", lock:"观点已发布", quality:"公开数据", direction:"主胜", probs:[68,20,12], scores:["2-0","1-0","3-0"], xg:[null,null], model:"Grogu原力 V2.1", priority:true, note:"北京时间12月4日开赛",
+        analysisSections:[
+          { key:"strength", title:"基础实力", body:"尤文图斯官方预告确认这是意大利杯16强主场比赛，对手为同属意大利顶级联赛体系的萨索洛。主场和阵容深度支持尤文占优，但杯赛单场制不能只按联赛实力差距处理。", sourceIds:["juventus-official","juventus-matchroom"] },
+          { key:"form", title:"近期状态与主客场", body:"尤文图斯官方预告提供赛前统计背景，官方比赛中心用于核对双方近期赛果和历史交锋。两项来源支持主队基础优势，但本页不补写来源未统一确认的近5场精确进失球汇总。", sourceIds:["juventus-official","juventus-matchroom"] },
+          { key:"market", title:"竞彩与市场信息", body:"中国竞彩网HAD为主胜1.19、平5.50、客胜8.50；尤文-1球HHAD为主胜1.77、平3.42、客胜3.56。官方赔率明显区分双方，但让球玩法也提示需要单独评估净胜球。", sourceIds:["sporttery"] },
+          { key:"lineup", title:"阵容及赛程风险", body:"杯赛轮换会直接影响进攻组合和比赛节奏。截至页面记录时间，当前列出的官方来源未提供确认首发；媒体预计阵容只作为风险提示，不视为官方确认。", sourceIds:["juventus-official","juventus-matchroom"] },
+          { key:"conclusion", title:"综合判断与风险边界", body:"主场、赛事背景和HAD共同支持尤文主胜，比分优先覆盖1至3球的主队零封路径。主要风险来自杯赛轮换以及领先后的节奏控制，因此不把大比分作为唯一走势。", sourceIds:["sporttery","juventus-official","juventus-matchroom"] }
+        ],
+        sources:[
+          { id:"sporttery", category:"官方竞彩", name:"中国竞彩网", url:"https://webapi.sporttery.cn/gateway/jc/football/getMatchCalculatorV1.qry", usedFor:"竞彩编号、HAD与-1球HHAD赔率", updatedAt:"HAD 2026-12-03 14:08；HHAD 16:31", verified:true },
+          { id:"juventus-official", category:"球队官方", name:"Juventus", url:"https://www.juventus.com/en/news/articles/preview-juventus-vs-sassuolo-italian-cup-03-12-26", usedFor:"意大利杯轮次、赛前统计和赛事背景", updatedAt:"发布于2026-12-01", verified:true },
+          { id:"juventus-matchroom", category:"球队官方", name:"Juventus Matchroom", url:"https://www.juventus.com/en/teams/first-team-men/matchroom/juventus-sassuolo-coppa-italia-2026-2027-8th-finals/", usedFor:"比赛时间、双方近期赛果、统计入口与历史交锋", updatedAt:"访问于2026-12-03", verified:true }
+        ]
+      },
+      {
+        id:"m4", league:"荷兰杯", num:"周四004", time:"04:00", home:"阿贾克斯", away:"登博思", status:"analyzed", lock:"观点已发布", quality:"公开数据", direction:"主胜", probs:[82,11,7], scores:["3-0","2-0","3-1"], xg:[null,null], model:"Grogu原力 V2.1", priority:true, note:"北京时间12月4日开赛",
+        analysisSections:[
+          { key:"strength", title:"基础实力", body:"阿贾克斯官方赛前文章确认球队主场迎战登博思，并进入本赛季首场荷兰杯比赛。双方所处联赛层级不同，基础实力和主场条件均偏向阿贾克斯。", sourceIds:["ajax-official","sportsmole"] },
+          { key:"form", title:"近期状态与主客场", body:"Sports Mole赛前页记录阿贾克斯连续4个主场取胜且未失球，同时记录登博思近期两场大比分失利合计丢10球。该组数据支持主队控制比赛，但属于媒体统计，仍需与正式赛果源区分。", sourceIds:["sportsmole"] },
+          { key:"market", title:"竞彩与市场信息", body:"中国竞彩网本场未提供普通HAD，不能补写主胜赔率；页面提供阿贾克斯-2球HHAD，主胜1.59、平4.30、客胜3.60。让两球仍偏向主队，体现双方差距，但净胜三球要求仍有波动。", sourceIds:["sporttery"] },
+          { key:"lineup", title:"阵容及赛程风险", body:"Sports Mole列出了伤停和预计阵容，但这些内容属于媒体报道。截至页面记录时间，当前列出的官方来源未提供确认首发；媒体预计阵容只作为风险提示，不视为官方确认。", sourceIds:["ajax-official","sportsmole"] },
+          { key:"conclusion", title:"综合判断与风险边界", body:"联赛层级、近期主场表现和-2球HHAD共同支持阿贾克斯主胜，比分覆盖2至3球优势。主要风险是杯赛轮换和领先后的强度下降，因此保留2-0而不是只选择更大比分。", sourceIds:["sporttery","ajax-official","sportsmole"] }
+        ],
+        sources:[
+          { id:"sporttery", category:"官方竞彩", name:"中国竞彩网", url:"https://webapi.sporttery.cn/gateway/jc/football/getMatchCalculatorV1.qry", usedFor:"竞彩编号、-2球HHAD赔率与销售状态", updatedAt:"2026-12-03 12:28", verified:true },
+          { id:"ajax-official", category:"球队官方", name:"Ajax", url:"https://english.ajax.nl/articles/countdown-to-first-dutch-cup-tie-of-the-season-ajax-v-fc-den-bosch/", usedFor:"荷兰杯比赛背景和官方赛前信息", updatedAt:"发布于2026-12-02", verified:true },
+          { id:"sportsmole", category:"历史与赛前数据", name:"Sports Mole", url:"https://www.sportsmole.co.uk/football/ajax/knvb-beker/preview/ajax-vs-den-bosch-prediction-team-news-lineups_610260.html", usedFor:"近期主客场表现、历史交锋和阵容风险", updatedAt:"更新于2026-12-02 15:09", verified:true }
+        ]
+      }
     ];
     const reviews = [
       { match:"全北现代 — 大阪钢巴", meta:"12月2日 · 001", score:"1-0", direction:"主队不败", hits:[true,true,false], fact:"全北现代90分钟1-0取胜并完成零封，实际比分进入三比分组合。", hypothesis:"方向判断正确；主推排序高估了大阪钢巴的进球能力，后续需加强主客场防守效率权重。" },
@@ -389,12 +458,55 @@
       document.querySelectorAll("[data-review]").forEach(button => button.onclick = () => openReview(reviews[Number(button.dataset.review)]));
     }
     function bindMatches() { document.querySelectorAll("[data-match]").forEach(button => button.onclick = () => openMatch(matches.find(m => m.id === button.dataset.match))); }
+    function verifiedSources(match) {
+      return (match.sources || []).filter(source => source.verified);
+    }
+    function analysisSectionsFor(match) {
+      if (match.analysisSections?.length) return match.analysisSections;
+      return [
+        { key:"strength", title:"基础实力", body:match.stats || "暂无可核验信息", sourceIds:[] },
+        { key:"form", title:"近期状态与主客场", body:"暂无可核验的近期状态与主客场数据", sourceIds:[] },
+        { key:"market", title:"竞彩与市场信息", body:match.market || "暂无可核验信息", sourceIds:[] },
+        { key:"lineup", title:"阵容及赛程风险", body:match.lineup || "暂无可核验信息", sourceIds:[] },
+        { key:"conclusion", title:"综合判断与风险边界", body:`方向 ${match.direction}，观点命中概率 ${directionProbability(match)}%。`, sourceIds:[] }
+      ];
+    }
+    function sourceTagsMarkup(section, sourceMap) {
+      const tags = (section.sourceIds || []).flatMap(sourceId => {
+        const source = sourceMap.get(sourceId);
+        if (!source) {
+          console.warn(`Missing source ${sourceId} for ${section.key}`);
+          return [];
+        }
+        return [`<a class="source-tag" href="#source-${source.id}" data-source-target="source-${source.id}">${source.name}</a>`];
+      });
+      return tags.length ? `<div class="source-tags">${tags.join("")}</div>` : "";
+    }
+    function analysisMarkup(match) {
+      const sourceMap = new Map(verifiedSources(match).map(source => [source.id,source]));
+      return analysisSectionsFor(match).map((section,index) => `<div class="analysis-step"><em>${index + 1}</em><div><b>${section.title}</b><p>${section.body}</p>${sourceTagsMarkup(section,sourceMap)}</div></div>`).join("");
+    }
+    function sourcesMarkup(match) {
+      const sources = verifiedSources(match);
+      if (!sources.length) return `<p class="source-empty">本场暂无可核验的外部来源</p>`;
+      return `<div class="source-list">${sources.map(source => `<article class="source-entry" id="source-${source.id}" data-source-verified="true"><div class="source-entry-head"><b>${source.name}</b><span class="source-category">${source.category}</span></div><p>${source.usedFor}</p><span class="source-meta">${source.updatedAt}</span>${source.url ? `<a class="source-link" href="${source.url}" target="_blank" rel="noopener noreferrer">查看来源</a>` : ""}</article>`).join("")}</div>`;
+    }
     function openMatch(match) {
       sheetTitle.textContent = `${match.home} vs ${match.away}`; sheetMeta.textContent = `${match.league} · ${match.num} · ${match.time}`;
-      sheetBody.innerHTML = `<div class="detail-block"><h3>分析过程</h3><div class="analysis-flow"><div class="analysis-step"><em>1</em><div><b>基础强弱</b><p>${match.stats}</p></div></div><div class="analysis-step"><em>2</em><div><b>市场校准</b><p>${match.market}</p></div></div><div class="analysis-step"><em>3</em><div><b>阵容与赛程风险</b><p>${match.lineup}</p></div></div><div class="analysis-step"><em>4</em><div><b>综合判断</b><p>方向 ${match.direction}，观点命中概率 ${directionProbability(match)}%；三个比分按主推、次选、进取排序。</p></div></div></div></div>
-      <div class="detail-block"><h3>基本信息</h3><div class="detail-list"><div class="detail-item"><b>赛事状态</b><span>${match.status === "finished" ? "已完场" : "未开赛"}</span></div><div class="detail-item"><b>数据质量</b><span>${match.quality}</span></div><div class="detail-item"><b>观点状态</b><span>${match.note}</span></div><div class="detail-item"><b>模型版本</b><span>${match.model}</span></div></div></div>
+      sheetBody.innerHTML = `<div class="detail-block"><h3>基本信息</h3><div class="detail-list"><div class="detail-item"><b>赛事状态</b><span>${match.status === "finished" ? "已完场" : "未开赛"}</span></div><div class="detail-item"><b>数据质量</b><span>${match.quality}</span></div><div class="detail-item"><b>观点状态</b><span>${match.note}</span></div><div class="detail-item"><b>模型版本</b><span>${match.model}</span></div></div></div>
       <div class="detail-block"><h3>Grogu原力 赛前观点</h3><div class="prediction" style="margin-bottom:10px"><div class="direction"><span>预测方向</span><strong>${match.direction}</strong></div><div class="probabilities"><div class="prob"><b>${match.probs[0] || "—"}${match.probs[0] ? "%":""}</b><span>主胜</span></div><div class="prob"><b>${match.probs[1] || "—"}${match.probs[1] ? "%":""}</b><span>平局</span></div><div class="prob"><b>${match.probs[2] || "—"}${match.probs[2] ? "%":""}</b><span>客胜</span></div></div></div><div class="score-picks"><div class="score-pick"><span>主推</span><b>${match.scores[0]}</b></div><div class="score-pick"><span>次选</span><b>${match.scores[1]}</b></div><div class="score-pick"><span>进取</span><b>${match.scores[2]}</b></div></div></div>
-      <div class="detail-block"><h3>投注价值</h3><div class="detail-item"><b>EV</b><span>无已验证的对应玩法赔率，不展示虚构 EV</span></div></div>`;
+      <div class="detail-block"><h3>分析过程</h3><div class="analysis-flow">${analysisMarkup(match)}</div></div>
+      <div class="detail-block"><h3>本场数据来源</h3>${sourcesMarkup(match)}</div>`;
+      sheetBody.querySelectorAll("[data-source-target]").forEach(tag => {
+        tag.addEventListener("click", event => {
+          event.preventDefault();
+          const target = document.getElementById(tag.dataset.sourceTarget);
+          if (!target) return;
+          sheetBody.querySelectorAll(".source-entry.is-highlighted").forEach(item => item.classList.remove("is-highlighted"));
+          target.classList.add("is-highlighted");
+          target.scrollIntoView({behavior:"smooth",block:"center"});
+        });
+      });
       sheet.classList.add("open"); sheet.setAttribute("aria-hidden","false");
     }
     function renderHistory(archive) {
