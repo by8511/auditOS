@@ -27,10 +27,16 @@
       --shadow: 0 16px 38px rgba(21, 26, 23, .13);
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --text-page: 24px;
+      --text-section: 18px;
+      --text-module: 15px;
+      --text-card: 13px;
+      --text-body: 12px;
+      --text-meta: 10px;
     }
     * { box-sizing: border-box; }
     html { background: #dfe7e1; }
-    body { margin: 0; color: var(--ink); background: var(--bg); font: 14px/1.45 var(--sans); -webkit-font-smoothing: antialiased; }
+    body { margin: 0; color: var(--ink); background: var(--bg); font: var(--text-body)/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
     button, select { font: inherit; color: inherit; }
     button { cursor: pointer; }
     .app { width: min(100%, 430px); min-height: 100vh; margin: 0 auto; background: var(--surface-2); box-shadow: var(--shadow); position: relative; overflow: hidden; padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
@@ -38,12 +44,12 @@
     .topline { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-logo { width: 36px; height: 36px; border-radius: 8px; display: grid; place-items: center; background: var(--green); color: #fff; font-weight: 900; font-size: 17px; }
-    .brand strong { display: block; font-size: 17px; line-height: 1.1; }
-    .brand span { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; }
+    .brand strong { display: block; font-size: var(--text-module); line-height: 1.1; }
+    .brand span { display: block; margin-top: 3px; color: var(--muted); font-size: var(--text-meta); }
     .top-actions { display: flex; gap: 7px; }
     .icon-btn { width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 8px; background: #fff; display: grid; place-items: center; }
     .icon { width: 18px; height: 18px; display: block; }
-    .demo-badge { display:inline-flex; align-items:center; height:20px; padding:0 7px; border:1px solid #e4c786; border-radius:4px; color:var(--gold); background:var(--gold-soft); font-size:9px; font-weight:800; white-space:nowrap; }
+    .demo-badge { display:inline-flex; align-items:center; height:20px; padding:0 7px; border:1px solid #e4c786; border-radius:4px; color:var(--gold); background:var(--gold-soft); font-size:var(--text-meta); font-weight:800; white-space:nowrap; }
     .page { display: none; }
     .page.active { display: block; }
     .content { padding: 0 14px 22px; }
@@ -51,69 +57,69 @@
     .hero-panel { padding: 16px; border-radius: 8px; overflow: hidden; position: relative; color: #fff; background: #14251d; }
     .hero-panel:before { content:""; position:absolute; inset:0; pointer-events:none; background: linear-gradient(115deg,rgba(21,150,96,.4),transparent 48%),linear-gradient(0deg,rgba(255,255,255,.07),transparent); }
     .hero-panel > * { position: relative; }
-    .eyebrow { font-size: 11px; color: rgba(255,255,255,.68); }
-    .hero h1 { margin: 5px 0 0; font-size: 25px; line-height: 1.12; letter-spacing: 0; }
-    .hero-copy { max-width: 340px; margin: 8px 0 0; color: rgba(255,255,255,.75); font-size: 11px; line-height: 1.55; }
+    .eyebrow { font-size: var(--text-meta); color: rgba(255,255,255,.68); }
+    .hero h1 { margin: 5px 0 0; font-size: var(--text-page); line-height: 1.2; letter-spacing: 0; }
+    .hero-copy { max-width: 340px; margin: 8px 0 0; color: rgba(255,255,255,.75); font-size: var(--text-body); line-height: 1.65; }
     .hero-copy span { display: block; }
     .hero-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 7px; margin-top: 14px; }
     .hero-stat { min-height: 59px; padding: 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.1); }
     .hero-stat strong { display:block; font: 19px/1 var(--mono); }
-    .hero-stat span { display:block; margin-top: 7px; color: rgba(255,255,255,.64); font-size: 9px; }
-    .sync-line { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.15); display:flex; justify-content:space-between; font-size:10px; color:rgba(255,255,255,.72); }
+    .hero-stat span { display:block; margin-top: 7px; color: rgba(255,255,255,.64); font-size: var(--text-meta); }
+    .sync-line { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.15); display:flex; justify-content:space-between; font-size:var(--text-meta); color:rgba(255,255,255,.72); }
     .section-head { margin: 18px 2px 10px; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
-    .section-head h2 { margin: 0; font-size: 18px; line-height: 1.2; }
-    .mini-link { border: 0; background: transparent; color: var(--green); font-weight: 800; font-size: 12px; white-space: nowrap; }
+    .section-head h2 { margin: 0; font-size: var(--text-section); line-height: 1.3; }
+    .mini-link { border: 0; background: transparent; color: var(--green); font-weight: 800; font-size: var(--text-body); white-space: nowrap; }
     .method-band { padding: 16px 14px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #fff; }
-    .method-band h2 { margin: 0; font-size: 17px; }
-    .method-intro { margin: 7px 0 0; color: #4f5952; font-size: 11px; line-height: 1.6; }
+    .method-band h2 { margin: 0; font-size: var(--text-section); }
+    .method-intro { margin: 7px 0 0; color: #4f5952; font-size: var(--text-body); line-height: 1.65; }
     .method-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 13px; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
     .method-item { min-height: 77px; padding: 10px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .method-item b { display: block; color: var(--green); font-size: 12px; }
-    .method-item p { margin: 4px 0 0; color: var(--muted); font-size: 9px; line-height: 1.55; }
+    .method-item b { display: block; color: var(--green); font-size: var(--text-card); }
+    .method-item p { margin: 4px 0 0; color: var(--muted); font-size: var(--text-body); line-height: 1.65; }
     .quick-filter { padding: 14px 0 2px; }
     .quick-filter-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
-    .quick-filter-head h2 { margin: 0; font-size: 16px; }
+    .quick-filter-head h2 { margin: 0; font-size: var(--text-section); }
     .quick-clear { width: 30px; height: 30px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--muted); font-size: 18px; line-height: 1; }
     .quick-filter-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
     .quick-field { min-width: 0; }
-    .quick-field span { display: block; margin-bottom: 4px; color: var(--muted); font-size: 9px; font-weight: 700; }
-    .quick-field input, .quick-field select { width: 100%; height: 39px; min-width: 0; padding: 0 8px; border: 1px solid var(--line); border-radius: 6px; outline: 0; background: #fff; font: 11px var(--sans); }
+    .quick-field span { display: block; margin-bottom: 4px; color: var(--muted); font-size: var(--text-meta); font-weight: 700; }
+    .quick-field input, .quick-field select { width: 100%; height: 39px; min-width: 0; padding: 0 8px; border: 1px solid var(--line); border-radius: 6px; outline: 0; background: #fff; font: var(--text-meta) var(--sans); }
     .quick-field input:focus, .quick-field select:focus { border-color: var(--green); box-shadow: 0 0 0 2px rgba(13,107,76,.09); }
     .status-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
     .status-card { padding: 11px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
-    .status-card b { display:block; font-size:13px; }
-    .status-card span { display:block; margin-top:4px; font-size:10px; color:var(--muted); }
+    .status-card b { display:block; font-size:var(--text-card); }
+    .status-card span { display:block; margin-top:4px; font-size:var(--text-meta); color:var(--muted); }
     .status-card.ok { border-color:#b8decd; background:var(--green-soft); }
     .status-card.warn { border-color:#e9cf98; background:var(--gold-soft); }
     .status-card.bad { border-color:#efbbb7; background:var(--red-soft); }
     .match-list { display: grid; gap: 9px; }
     .match-card { width: 100%; padding: 12px; text-align: left; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); box-shadow: 0 5px 14px rgba(21,26,23,.035); }
     .match-card.priority { border:2px solid #83bea1; background:linear-gradient(180deg,#fff,#f4fbf7); box-shadow:0 8px 20px rgba(13,107,76,.09); }
-    .match-top { display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:10px; color:var(--muted); }
+    .match-top { display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:var(--text-meta); color:var(--muted); }
     .league { color:var(--green); font-weight:900; }
     .priority-rank { color:var(--green); font-weight:900; }
     .teams { display:grid; grid-template-columns:1fr 40px 1fr; align-items:center; gap:6px; margin:12px 0 10px; text-align:center; }
-    .team b { display:block; font-size:15px; font-weight:900; }
-    .team span { display:block; margin-top:3px; color:var(--muted); font-size:9px; }
+    .team b { display:block; font-size:var(--text-module); font-weight:900; }
+    .team span { display:block; margin-top:3px; color:var(--muted); font-size:var(--text-meta); }
     .vs { color:#929a95; font:10px var(--mono); }
     .prediction { display:grid; grid-template-columns:96px 1fr; gap:9px; align-items:stretch; }
     .direction { border-radius:6px; background:#15231c; color:#fff; padding:9px; }
-    .direction span { display:block; font-size:9px; color:rgba(255,255,255,.63); }
-    .direction strong { display:block; margin-top:4px; font-size:16px; white-space:nowrap; }
+    .direction span { display:block; font-size:var(--text-meta); color:rgba(255,255,255,.63); }
+    .direction strong { display:block; margin-top:4px; font-size:var(--text-module); white-space:nowrap; }
     .probabilities { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; }
     .prob { border:1px solid var(--line); border-radius:6px; padding:7px 3px; text-align:center; background:var(--surface-2); }
     .prob b { display:block; font:14px var(--mono); }
-    .prob span { display:block; margin-top:3px; font-size:8px; color:var(--muted); }
+    .prob span { display:block; margin-top:3px; font-size:var(--text-meta); color:var(--muted); }
     .score-preview { display:grid; grid-template-columns:repeat(3,1fr); gap:5px; margin-top:9px; }
     .score-mini { padding:7px 4px; border:1px solid var(--line); border-radius:6px; text-align:center; background:#edf4ef; }
-    .score-mini span { display:block; color:var(--muted); font-size:8px; }
+    .score-mini span { display:block; color:var(--muted); font-size:var(--text-meta); }
     .score-mini b { display:block; margin-top:2px; font:800 14px var(--mono); }
     .score-mini.primary { color:#fff; border-color:var(--green); background:var(--green); }
     .score-mini.primary span { color:rgba(255,255,255,.72); }
-    .focus-badge { padding:4px 7px; border:1px solid #b8decd; border-radius:5px; color:var(--green); background:var(--green-soft); font-size:9px; font-weight:900; }
+    .focus-badge { padding:4px 7px; border:1px solid #b8decd; border-radius:5px; color:var(--green); background:var(--green-soft); font-size:var(--text-meta); font-weight:900; }
     .card-foot { margin-top:10px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
     .chips { display:flex; flex-wrap:wrap; gap:5px; }
-    .chip { padding:3px 6px; border-radius:4px; border:1px solid var(--line); font-size:9px; font-weight:800; }
+    .chip { padding:3px 6px; border-radius:4px; border:1px solid var(--line); font-size:var(--text-meta); font-weight:800; }
     .chip.green { color:var(--green); background:var(--green-soft); border-color:#b8decd; }
     .chip.gold { color:var(--gold); background:var(--gold-soft); border-color:#e4c786; }
     .chip.red { color:var(--red); background:var(--red-soft); border-color:#f0aaa6; }
@@ -121,117 +127,134 @@
     .chip.purple { color:var(--purple); background:var(--purple-soft); border-color:#d4c4f2; }
     .arrow { color:var(--green); font-size:18px; line-height:1; }
     .page-title { padding: 16px 14px 2px; }
-    .page-title h1 { margin:0; font-size:24px; }
+    .page-title h1 { margin:0; font-size:var(--text-page); line-height:1.2; }
     .filters { padding:12px 14px 6px; display:grid; grid-template-columns:1fr 1fr; gap:8px; }
     .filter { min-width:0; padding:10px; border:1px solid var(--line); border-radius:8px; background:#fff; }
-    .filter span { display:block; margin-bottom:5px; color:var(--muted); font-size:9px; }
+    .filter span { display:block; margin-bottom:5px; color:var(--muted); font-size:var(--text-meta); }
     .filter select { width:100%; border:0; outline:0; background:transparent; font-weight:700; }
     .segmented { margin:7px 14px 10px; padding:3px; display:flex; overflow:auto; gap:3px; border:1px solid var(--line); border-radius:8px; background:#eef2ee; }
-    .segment { flex:0 0 auto; padding:7px 10px; border:0; border-radius:5px; background:transparent; color:var(--muted); font-size:11px; font-weight:700; }
+    .segment { flex:0 0 auto; padding:7px 10px; border:0; border-radius:5px; background:transparent; color:var(--muted); font-size:var(--text-meta); font-weight:700; }
     .segment.active { background:#fff; color:var(--green); box-shadow:0 1px 5px rgba(21,26,23,.08); }
     .review-summary { margin:14px; padding:14px; border-radius:8px; color:#fff; background:#14251d; }
-    .review-summary h2 { margin:0; font-size:18px; }
+    .review-summary h2 { margin:0; font-size:var(--text-section); }
     .review-kpis { margin-top:12px; display:grid; grid-template-columns:repeat(3,1fr); gap:7px; }
     .review-kpi { padding:8px; border:1px solid rgba(255,255,255,.12); border-radius:6px; background:rgba(255,255,255,.09); }
     .review-kpi b { display:block; font:17px var(--mono); }
-    .review-kpi span { font-size:9px; color:rgba(255,255,255,.66); }
+    .review-kpi span { font-size:var(--text-meta); color:rgba(255,255,255,.66); }
     .review-card { padding:12px; border:1px solid var(--line); border-radius:9px; background:#fff; }
     .review-card.all-hit { border:2px solid var(--red); background:var(--red-soft); box-shadow:0 7px 17px rgba(186,47,40,.12); }
     .review-card.partial-hit { border-left:4px solid var(--red); background:linear-gradient(90deg,#fff4f3,#fff 45%); }
     .review-card.all-miss { color:#727a75; border-color:#d2d7d3; background:#f3f5f3; }
     .result-line { display:flex; align-items:center; justify-content:center; gap:14px; margin:10px 0; }
-    .result-line b { font-size:14px; }
+    .result-line b { font-size:var(--text-card); }
     .score { font:900 24px var(--mono); }
     .review-card.all-hit .score, .review-card.partial-hit .score { color:var(--red); }
     .hit-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
     .hit { padding:8px 4px; border-radius:6px; text-align:center; background:var(--surface-2); border:1px solid var(--line); }
-    .hit b { display:block; font-size:11px; }
-    .hit span { display:block; margin-top:3px; font-size:9px; }
+    .hit b { display:block; font-size:var(--text-body); }
+    .hit span { display:block; margin-top:3px; font-size:var(--text-meta); }
     .hit.yes { color:var(--red); background:var(--red-soft); border-color:#e38a85; font-weight:900; }
     .hit.no { color:#747d77; background:#f1f3f1; border-color:#d6dbd7; }
-    .deviation-alert { margin-bottom:10px; padding:9px 10px; border-left:4px solid #c47713; border-radius:5px; color:#704509; background:#fff2d9; font-size:11px; font-weight:900; }
-    .event-list, .next-checks { margin:0; padding-left:18px; color:#465048; font-size:10px; line-height:1.65; }
+    .deviation-alert { margin-bottom:10px; padding:9px 10px; border-left:4px solid #c47713; border-radius:5px; color:#704509; background:#fff2d9; font-size:var(--text-body); font-weight:900; }
+    .event-list, .next-checks { margin:0; padding-left:18px; color:#465048; font-size:var(--text-body); line-height:1.65; }
     .rule-assessment { display:grid; gap:7px; }
     .review-analysis-row { padding:8px; border:1px solid #e1e6e2; border-radius:6px; background:#f8faf8; }
-    .review-analysis-row b { display:block; font-size:10px; }
-    .review-analysis-row p { margin:3px 0 0; color:#4f5952; font-size:10px; line-height:1.55; }
-    .analysis-label { margin:10px 0 5px; color:var(--muted); font-size:9px; font-weight:900; }
-    .adjustment-decision { padding:9px; border-left:3px solid var(--green); border-radius:5px; color:#254438; background:var(--green-soft); font-size:10px; line-height:1.6; }
-    .archive-summary { margin:14px; padding:14px; color:#fff; border-radius:9px; background:#14251d; }
-    .archive-summary h2 { margin:0; font-size:18px; }
-    .archive-summary p { margin:6px 0 0; color:rgba(255,255,255,.7); font-size:10px; }
-    .archive-kpis { display:grid; grid-template-columns:repeat(2,1fr); gap:7px; margin-top:12px; }
-    .archive-kpi { padding:9px; border:1px solid rgba(255,255,255,.13); border-radius:6px; background:rgba(255,255,255,.08); }
-    .archive-kpi b { display:block; font:900 18px var(--mono); }
-    .archive-kpi span { display:block; margin-top:4px; color:rgba(255,255,255,.68); font-size:8px; }
-    .archive-warning { margin-top:10px; padding:9px; border-radius:6px; color:#734f13; background:#fff3d6; font-size:10px; font-weight:700; }
+    .review-analysis-row b { display:block; font-size:var(--text-body); }
+    .review-analysis-row p { margin:3px 0 0; color:#4f5952; font-size:var(--text-body); line-height:1.65; }
+    .analysis-label { margin:10px 0 5px; color:var(--muted); font-size:var(--text-meta); font-weight:900; }
+    .adjustment-decision { padding:9px; border-left:3px solid var(--green); border-radius:5px; color:#254438; background:var(--green-soft); font-size:var(--text-body); line-height:1.65; }
     .analysis-flow { display:grid; gap:7px; }
     .analysis-step { display:grid; grid-template-columns:28px 1fr; gap:9px; padding:9px; border:1px solid #e2e7e3; border-radius:7px; background:#fbfcfb; }
     .analysis-step em { width:28px; height:28px; display:grid; place-items:center; border-radius:50%; color:#fff; background:var(--green); font:800 10px var(--mono); font-style:normal; }
-    .analysis-step b { display:block; font-size:11px; font-weight:900; }
-    .analysis-step p { margin:3px 0 0; color:#4f5952; font-size:10px; }
-    .source-tags { display:flex; flex-wrap:wrap; gap:5px; margin-top:8px; }
-    .source-tag { padding:3px 6px; border:1px solid #b9d8c8; border-radius:4px; background:var(--green-soft); color:var(--green); font-size:9px; font-weight:800; text-decoration:none; }
-    .source-list { display:grid; gap:8px; }
-    .source-entry { scroll-margin-top:70px; padding:10px; border:1px solid var(--line); border-radius:7px; background:var(--surface-2); transition:border-color .18s,background .18s; }
-    .source-entry.is-highlighted { border-color:var(--green); background:var(--green-soft); }
-    .source-entry-head { display:flex; justify-content:space-between; gap:8px; align-items:flex-start; }
-    .source-entry-head b { font-size:11px; }
-    .source-category { color:var(--green); font-size:9px; font-weight:900; }
-    .source-entry p { margin:6px 0 0; color:#4f5952; font-size:10px; line-height:1.55; }
-    .source-meta { display:block; margin-top:5px; color:var(--muted); font-size:9px; }
-    .source-link { display:inline-block; max-width:100%; margin-top:7px; color:var(--blue); font-size:9px; overflow-wrap:anywhere; }
-    .source-empty { margin:0; color:var(--muted); font-size:10px; }
+    .analysis-step b { display:block; font-size:var(--text-card); font-weight:900; }
+    .analysis-step p { margin:3px 0 0; color:#4f5952; font-size:var(--text-body); line-height:1.65; }
+    .source-list { display:flex; flex-wrap:wrap; gap:8px 12px; }
+    .source-entry { min-width:0; }
+    .source-link { color:var(--blue); font-size:var(--text-meta); font-weight:700; overflow-wrap:anywhere; }
     .disclaimer { margin-top: 28px; padding: 22px 14px 32px; border-top: 1px solid var(--line); background: #eef2ee; }
-    .disclaimer h2 { margin: 0 0 11px; font-size: 17px; }
-    .disclaimer p { margin: 0 0 9px; color: #5d6760; font-size: 9px; line-height: 1.75; }
+    .disclaimer h2 { margin: 0 0 11px; font-size: var(--text-section); }
+    .disclaimer p { margin: 0 0 9px; color: #5d6760; font-size: var(--text-body); line-height: 1.75; }
     .disclaimer p:last-child { margin-bottom: 0; color: #323a35; font-weight: 800; }
     .settings-group { margin-top:12px; border:1px solid var(--line); border-radius:8px; background:#fff; overflow:hidden; }
     .setting { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:54px; padding:10px 12px; border-bottom:1px solid var(--line); }
     .setting:last-child { border-bottom:0; }
-    .setting b { display:block; font-size:13px; }
-    .setting span { display:block; margin-top:3px; color:var(--muted); font-size:10px; }
-    .setting-value { color:var(--green); font-weight:800; font-size:12px; text-align:right; }
+    .setting b { display:block; font-size:var(--text-card); }
+    .setting span { display:block; margin-top:3px; color:var(--muted); font-size:var(--text-meta); }
+    .setting-value { color:var(--green); font-weight:800; font-size:var(--text-body); text-align:right; }
     .toggle { width:42px; height:24px; padding:2px; border:0; border-radius:12px; background:#c8cfca; }
     .toggle i { display:block; width:20px; height:20px; border-radius:50%; background:#fff; transition:.18s; }
     .toggle.on { background:var(--green); }
     .toggle.on i { transform:translateX(18px); }
     .bottom-nav { position:fixed; z-index:40; left:50%; bottom:0; transform:translateX(-50%); width:min(100%,430px); height:calc(66px + env(safe-area-inset-bottom)); padding:6px 8px env(safe-area-inset-bottom); display:grid; grid-template-columns:repeat(5,1fr); border-top:1px solid var(--line); background:rgba(255,255,255,.96); backdrop-filter:blur(16px); }
-    .nav-btn { border:0; border-radius:7px; background:transparent; color:#737d76; display:grid; justify-items:center; align-content:center; gap:3px; font-size:10px; }
+    .nav-btn { border:0; border-radius:7px; background:transparent; color:#737d76; display:grid; justify-items:center; align-content:center; gap:3px; font-size:var(--text-meta); }
     .nav-btn .icon { width:19px; height:19px; }
     .nav-btn.active { color:var(--green); background:var(--green-soft); font-weight:800; }
     .sheet-mask { position:fixed; z-index:80; inset:0; display:none; align-items:flex-end; justify-content:center; background:rgba(10,14,12,.56); }
     .sheet-mask.open { display:flex; }
     .sheet { width:min(100%,430px); max-height:92vh; overflow:auto; border-radius:12px 12px 0 0; background:var(--surface-2); box-shadow:0 -20px 50px rgba(0,0,0,.22); }
     .sheet-head { position:sticky; top:0; z-index:2; padding:12px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px; border-bottom:1px solid var(--line); background:rgba(248,250,248,.96); backdrop-filter:blur(16px); }
-    .sheet-head h2 { margin:0; font-size:17px; }
-    .sheet-head p { margin:3px 0 0; color:var(--muted); font-size:10px; }
+    .sheet-head h2 { margin:0; font-size:var(--text-section); }
+    .sheet-head p { margin:3px 0 0; color:var(--muted); font-size:var(--text-meta); }
     .sheet-body { padding:0 14px 26px; }
     .detail-block { margin-top:12px; padding:12px; border:1px solid var(--line); border-radius:8px; background:#fff; }
-    .detail-block h3 { margin:0 0 10px; font-size:14px; }
+    .detail-block h3 { margin:0 0 10px; font-size:var(--text-module); line-height:1.35; }
     .detail-list { display:grid; gap:7px; }
     .detail-item { display:grid; grid-template-columns:92px 1fr; gap:8px; padding:7px 0; border-bottom:1px solid #edf0ed; }
     .detail-item:last-child { border-bottom:0; }
-    .detail-item b { font-size:11px; }
-    .detail-item span { color:#4f5952; font-size:11px; text-align:right; }
-    .team-profile-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
-    .team-profile { min-width:0; padding:10px; border:1px solid var(--line); border-radius:7px; background:var(--surface-2); }
-    .team-profile h4 { margin:0 0 8px; color:var(--green); font-size:13px; }
-    .team-profile dl { margin:0; display:grid; gap:7px; }
-    .team-profile dt { color:var(--muted); font-size:9px; font-weight:900; }
-    .team-profile dd { margin:2px 0 0; color:#3e4841; font-size:10px; line-height:1.5; overflow-wrap:anywhere; }
+    .detail-item b { font-size:var(--text-body); }
+    .detail-item span { color:#4f5952; font-size:var(--text-body); text-align:right; }
+    .team-introduction { margin:0; color:#3e4841; font-size:var(--text-body); line-height:1.75; }
     .difference-list { display:grid; gap:6px; }
     .difference-item { padding:8px 9px; border-left:3px solid #91bea6; background:#f7faf8; }
-    .difference-item p { margin:0; color:#3f4942; font-size:10px; line-height:1.55; }
+    .difference-item p { margin:0; color:#3f4942; font-size:var(--text-body); line-height:1.65; }
     .difference-item strong { color:var(--ink); }
     .judgement-focus { padding:11px; border-left:4px solid var(--gold); border-radius:6px; background:var(--gold-soft); }
-    .judgement-focus p { margin:0; color:#53421e; font-size:10px; line-height:1.65; }
+    .judgement-focus p { margin:0; color:#53421e; font-size:var(--text-body); line-height:1.65; }
     .score-picks { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
     .score-pick { padding:9px; text-align:center; border:1px solid var(--line); border-radius:6px; background:var(--surface-2); }
-    .score-pick span { display:block; font-size:9px; color:var(--muted); }
+    .score-pick span { display:block; font-size:var(--text-meta); color:var(--muted); }
     .score-pick b { display:block; margin-top:4px; font:18px var(--mono); }
     .empty { padding:28px 14px; text-align:center; color:var(--muted); }
-    @media (max-width: 430px) { .team-profile-grid { grid-template-columns:1fr; } }
+    .history-mount { padding:0 14px 26px; }
+    .history-section { margin-top:20px; }
+    .history-section > h2 { margin:0 0 10px; font-size:var(--text-section); line-height:1.3; }
+    .history-subsection { margin-top:16px; }
+    .history-subsection h3 { margin:0 0 8px; font-size:var(--text-module); }
+    .history-kpis { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+    .history-kpi { min-width:0; padding:12px; border:1px solid var(--line); border-radius:8px; background:#fff; }
+    .history-kpi strong { display:block; color:var(--ink); font:900 18px/1.2 var(--mono); overflow-wrap:anywhere; }
+    .history-kpi.direction strong, .history-kpi.score strong { color:var(--red); }
+    .history-kpi b { display:block; margin-top:7px; font-size:var(--text-card); }
+    .history-kpi span { display:block; margin-top:4px; color:var(--muted); font-size:var(--text-meta); line-height:1.45; }
+    .status-note { color:var(--gold); font-weight:800; }
+    .history-panel { padding:12px; border:1px solid var(--line); border-radius:8px; background:#fff; }
+    .chart-scroll, .table-scroll { max-width:100%; overflow-x:auto; }
+    .trend-chart { display:block; width:620px; height:240px; }
+    .trend-grid { stroke:#dfe6e0; stroke-width:1; }
+    .trend-label { fill:#69736d; font:10px var(--sans); }
+    .trend-path { fill:none; stroke-width:2.5; }
+    .trend-point { stroke:#fff; stroke-width:2; cursor:pointer; }
+    .trend-tooltip { min-height:20px; margin-top:7px; color:#465048; font-size:var(--text-meta); }
+    .chart-legend { display:flex; flex-wrap:wrap; gap:7px 12px; margin-bottom:8px; font-size:var(--text-meta); }
+    .chart-legend span { display:flex; align-items:center; gap:5px; }
+    .chart-legend i { width:18px; border-top:3px solid currentColor; }
+    .chart-legend .disabled { color:#9aa29d; }
+    .chart-legend .disabled i { border-top-style:dashed; }
+    .analytics-table { width:100%; min-width:500px; border-collapse:collapse; font-size:var(--text-body); }
+    .analytics-table th, .analytics-table td { padding:9px 8px; border-bottom:1px solid var(--line); text-align:right; white-space:nowrap; }
+    .analytics-table th { color:var(--muted); font-size:var(--text-meta); background:#f6f8f6; }
+    .analytics-table th:first-child, .analytics-table td:first-child { position:sticky; left:0; z-index:1; text-align:left; background:#fff; }
+    .analytics-table th:first-child { background:#f6f8f6; }
+    .score-metrics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+    .metric-box { padding:10px; border:1px solid var(--line); border-radius:7px; background:var(--surface-2); }
+    .metric-box strong { display:block; font:900 18px var(--mono); }
+    .metric-box span { display:block; margin-top:4px; color:var(--muted); font-size:var(--text-meta); }
+    .bar-list { display:grid; gap:8px; }
+    .bar-row { display:grid; grid-template-columns:72px 1fr 70px; gap:7px; align-items:center; font-size:var(--text-meta); }
+    .bar-track { height:8px; border-radius:4px; background:#e8ece8; overflow:hidden; }
+    .bar-track i { display:block; height:100%; background:var(--red); }
+    .empty-state { padding:12px; border-left:3px solid #d7b56e; color:#665125; background:var(--gold-soft); font-size:var(--text-body); line-height:1.6; }
+    .integrity-list { margin:0; padding-left:18px; color:#4f5952; font-size:var(--text-body); line-height:1.7; }
     @media (min-width: 700px) { body { padding:18px 0; } .app { min-height:calc(100vh - 36px); border-radius:12px; } .bottom-nav { bottom:18px; border-radius:0 0 12px 12px; } }
   </style>
 </head>
@@ -308,7 +331,7 @@
 
     <section class="page" data-page="history">
       <div class="page-title"><h1>历史</h1></div>
-      <div class="archive-summary" id="historySummary"><h2>GUGU 历史档案 V1.0</h2><p>正在载入可审计历史记录…</p></div>
+      <div class="history-mount" id="historyAnalytics"><div class="history-section"><h2>核心成绩</h2><div class="history-panel">正在载入可审计历史记录…</div></div></div>
     </section>
 
     <section class="page" data-page="settings">
@@ -335,25 +358,19 @@
       {
         id:"m1", league:"亚冠二级", num:"周四001", time:"18:00", home:"阿德莱德联", away:"巴吞联", status:"analyzed", lock:"观点已发布", quality:"公开数据", direction:"主队不败", probs:[50,25,25], scores:["2-1","1-1","2-2"], xg:[null,null], model:"Grogu原力 V2.1", priority:true, note:"12月3日赛前观点",
         marketOdds:{ had:[1.71,3.68,3.55], hadUpdated:"2026-12-03 17:04", hhad:{line:"-1",odds:[3.25,3.55,1.82],updated:"2026-12-03 17:04"} },
-        teamProfiles:{
-          home:{ name:"阿德莱德联", introduction:"澳大利亚球队，本场参加亚冠二级联赛F组主场赛事。", standing:"F组第2；当前接口未返回积分。", style:"当前来源未提供可核验的固定阵型与战术指标。", venueForm:"官方比赛页确认本场为阿德莱德联主场。", sourceIds:["sporttery","adelaide-official"] },
-          away:{ name:"巴吞联", introduction:"泰国球队，本场以客队身份参加亚冠二级联赛F组赛事。", standing:"F组第3；当前接口未返回积分。", style:"当前来源未提供可核验的固定阵型与战术指标。", venueForm:"当前来源未提供统一口径的近期客场统计。", sourceIds:["sporttery","espn-match"] }
-        },
+        teamIntroduction:{ body:"阿德莱德联与巴吞联同处亚冠二级联赛F组，本场由阿德莱德联主场作战。赛前公开排名中，阿德莱德联位列小组第2，巴吞联位列第3，双方小组位置接近。", sourceIds:["sporttery","adelaide-official","espn-match"] },
         differenceFacts:[
           { text:"阿德莱德联位列<strong>F组第2</strong>，巴吞联位列<strong>F组第3</strong>，小组位置接近。", sourceIds:["sporttery"] },
           { text:"阿德莱德联官方页面确认比赛在其<strong>主场</strong>进行。", sourceIds:["adelaide-official"] },
-          { text:"ESPN比赛中心用于核对双方处于同一小组赛程。", sourceIds:["espn-match"] },
-          { text:"当前来源未提供双方统一口径的近5场进失球，页面不补写推算数据。", sourceIds:["adelaide-official","espn-match"] },
-          { text:"截至资料访问时间，<strong>确认首发尚未发布</strong>。", sourceIds:["adelaide-official"] },
-          { text:"当前接口未返回小组积分及官方伤停，本场只按已核实信息判断。", sourceIds:["sporttery","adelaide-official"] }
+          { text:"ESPN比赛中心确认双方处于同一小组赛程，赛前位置差距仅<strong>1位</strong>。", sourceIds:["espn-match"] }
         ],
-        judgementFocus:{ body:"主场条件和HAD分布支持阿德莱德联不败，但双方小组排名相邻，-1球后主队优势明显收窄，不能视为稳定大胜。若临场首发出现主队大轮换或HAD明显反向，当前方向需要重新评估。2-1覆盖主队一球胜出，1-1覆盖僵持，2-2覆盖双方进攻兑现但主队未能拉开差距。", sourceIds:["sporttery","adelaide-official","espn-match"] },
+        judgementFocus:{ body:"阿德莱德联的明确优势是主场，双方小组排名只差一位，现有事实不足以支持大胜结论。方向保留主队不败，2-1覆盖一球胜出，1-1覆盖僵持，2-2覆盖双方均能持续制造机会的路径。", sourceIds:["sporttery","adelaide-official","espn-match"] },
         analysisSections:[
           { key:"strength", title:"基础实力", body:"中国竞彩网将阿德莱德联标为F组第2、巴吞联标为F组第3，双方处在同一小组的相邻位置。主队拥有主场条件，但排名信息本身不足以支持一边倒判断。", sourceIds:["sporttery","adelaide-official"] },
-          { key:"form", title:"近期状态与主客场", body:"阿德莱德联官方比赛页确认本场在其主场进行，ESPN比赛中心用于核对小组赛身份和双方赛程记录。当前来源没有提供统一口径的近5场进失球，因此不补写未经核验的场均数据。", sourceIds:["adelaide-official","espn-match"] },
-          { key:"market", title:"竞彩与市场信息", body:"中国竞彩网17:04更新的HAD为主胜1.71、平3.68、客胜3.55；-1球HHAD为主胜3.25、平3.55、客胜1.82。普通胜平负偏向主队，但让一球后优势明显收窄。", sourceIds:["sporttery"] },
-          { key:"lineup", title:"阵容及赛程风险", body:"这是小组赛阶段比赛，积分需求可能影响双方临场策略。截至页面记录时间，当前列出的官方来源未提供确认首发；媒体预计阵容只作为风险提示，不视为官方确认。", sourceIds:["adelaide-official","espn-match"] },
-          { key:"conclusion", title:"综合判断与风险边界", body:"主场条件与HAD共同支持主队不败，但-1球玩法没有给出同等强度的主队优势，因此比分保留巴吞联取得进球及平局的路径。方向为主队不败，主要风险是双方小组位置接近。", sourceIds:["sporttery","adelaide-official","espn-match"] }
+          { key:"group", title:"小组位置", body:"两队在F组只相差一个名次，公开排名没有形成明显断层，判断时不能把主场优势扩大成稳定的大比分优势。", sourceIds:["sporttery","espn-match"] },
+          { key:"venue", title:"主客场条件", body:"阿德莱德联官方比赛页确认其拥有主场条件，这是现有资料中最明确的正向差异。", sourceIds:["adelaide-official"] },
+          { key:"scores", title:"比分路径", body:"2-1对应主队一球优势，1-1对应双方小组实力接近，2-2则保留开放比赛下的平局路径。三个比分围绕主队不败，但没有把大胜设为主要结果。", sourceIds:["sporttery","adelaide-official","espn-match"] },
+          { key:"conclusion", title:"综合判断与风险边界", body:"主场条件支持阿德莱德联不败，小组名次接近则限制判断强度。当前方向重在规避客胜，不等同于确认主队能够拉开比分。", sourceIds:["sporttery","adelaide-official","espn-match"] }
         ],
         sources:[
           { id:"sporttery", category:"官方竞彩", name:"中国竞彩网", url:"https://webapi.sporttery.cn/gateway/jc/football/getMatchCalculatorV1.qry", usedFor:"竞彩编号、开球时间、F组排名、HAD与HHAD赔率", updatedAt:"2026-12-03 17:51", verified:true },
@@ -364,25 +381,24 @@
       {
         id:"m2", league:"英超", num:"周四002", time:"04:00", home:"热刺", away:"富勒姆", status:"analyzed", lock:"观点已发布", quality:"公开数据", direction:"主胜", probs:[57,24,19], scores:["2-1","2-0","1-0"], xg:[null,null], model:"Grogu原力 V2.1", priority:true, note:"北京时间12月4日开赛",
         marketOdds:{ had:[1.52,3.70,4.75], hadUpdated:"2026-12-03 18:25", hhad:{line:"-1",odds:[3.03,3.00,2.10],updated:"2026-12-03 18:25"} },
-        teamProfiles:{
-          home:{ name:"热刺", introduction:"英格兰超级联赛球队，本场在托特纳姆热刺球场主场作战。", standing:"英超第11，12场18分。", style:"近期优势集中在连续取胜和主场表现；当前来源未提供统一控球或压迫指标。", venueForm:"近3个英超主场全胜。", sourceIds:["sporttery","premier-league","opta-analyst","espn-standings"] },
-          away:{ name:"富勒姆", introduction:"英格兰超级联赛球队，本场参加伦敦球队之间的联赛对阵。", standing:"英超第17，12场11分。", style:"近期多场平局，比赛路径更偏僵持；不将该结果特征扩展为固定战术标签。", venueForm:"2026年英超客场2胜7平7负。", sourceIds:["sporttery","opta-analyst","espn-standings"] }
-        },
+        teamIntroduction:{ body:"热刺与富勒姆均为英超球队，本场在托特纳姆热刺球场进行。赛前同赛12场，热刺以18分排名第11，富勒姆以11分排名第17；热刺近期主场连续取胜，富勒姆客场平局比例较高。", sourceIds:["premier-league","opta-analyst","espn-standings"] },
         differenceFacts:[
           { text:"热刺<strong>第11、18分</strong>；富勒姆<strong>第17、11分</strong>，均赛12场。", sourceIds:["sporttery","espn-standings"] },
           { text:"ESPN赛前记录的近期序列为热刺<strong>WWLWW</strong>、富勒姆<strong>LDDDL</strong>。", sourceIds:["espn-standings"] },
           { text:"热刺近6轮英超赢下5场，且近3个联赛主场全胜。", sourceIds:["opta-analyst"] },
           { text:"富勒姆此前5轮不败，上一轮主场1-2负于伯恩茅斯。", sourceIds:["opta-analyst"] },
           { text:"富勒姆2026年英超客场为<strong>2胜7平7负</strong>，客胜稳定性有限。", sourceIds:["opta-analyst"] },
-          { text:"Opta预告列出潜在缺席人员，但非球队官方确认；确认首发尚未发布。", sourceIds:["opta-analyst","premier-league"] }
+          { text:"主教练为热刺的<strong>Roberto De Zerbi</strong>和富勒姆的<strong>Álvaro Arbeloa</strong>。", sourceIds:["opta-analyst"] },
+          { text:"James Maddison上一轮梅开二度；Rodrigo Muniz包办富勒姆最近3个联赛进球。", sourceIds:["opta-analyst"] },
+          { text:"近5次英超交手中，富勒姆对热刺取得<strong>4胜1平</strong>，历史对位构成反向风险。", sourceIds:["opta-analyst"] }
         ],
-        judgementFocus:{ body:"积分位置、近期走势、热刺主场连胜和HAD共同支持主胜，但富勒姆近年交锋占优，且-1球后的客队方向赔率更低，主胜不能等同于轻松净胜两球。若热刺关键进攻球员缺席或临场赔率明显走弱，应降低主胜强度。2-1覆盖富勒姆反击进球，2-0覆盖热刺控制，1-0覆盖低节奏小胜。", sourceIds:["sporttery","premier-league","opta-analyst","espn-standings"] },
+        judgementFocus:{ body:"排名、近期走势和主场连胜支持热刺主胜，但富勒姆近5次英超交手保持4胜1平，历史对位与当前排名给出相反信号。主胜可以作为方向，不能直接延伸为轻松大胜；2-1、2-0和1-0分别覆盖双方进球、主队零封和低节奏小胜。", sourceIds:["premier-league","opta-analyst","espn-standings"] },
         analysisSections:[
           { key:"strength", title:"基础实力", body:"中国竞彩网赛前页面标注热刺英超第11、富勒姆第17；官方英超比赛页用于核对赛事和主场信息。当前排名给热刺基础优势，但双方并非积分榜两端的极端差距。", sourceIds:["sporttery","premier-league"] },
           { key:"form", title:"近期状态与主客场", body:"Opta Analyst赛前页记录热刺近6轮英超赢下5场、近3个联赛主场全胜；富勒姆此前5轮不败后上一轮1-2负于伯恩茅斯。该页面同时记录富勒姆近5次英超交手对热刺取得4胜1平，交锋记录构成反向风险。", sourceIds:["premier-league","opta-analyst"] },
-          { key:"market", title:"竞彩与市场信息", body:"中国竞彩网18:25更新HAD为主胜1.52、平3.70、客胜4.75；热刺-1球HHAD为主胜3.03、平3.00、客胜2.10。市场支持主胜，但让一球后的客队方向赔率更低，说明净胜两球并非同等稳健。", sourceIds:["sporttery"] },
-          { key:"lineup", title:"阵容及赛程风险", body:"联赛赛程和双方近期负荷需要结合临场名单复核。截至页面记录时间，当前列出的官方来源未提供确认首发；Opta预计阵容只作为风险提示，不视为官方确认。", sourceIds:["premier-league","opta-analyst"] },
-          { key:"conclusion", title:"综合判断与风险边界", body:"近期走势、主场条件与HAD共同支持主胜，比分集中在热刺一球优势和低比分零封路径。主要风险是富勒姆近年交锋表现较强，因此保留2-1而不是只覆盖零封。", sourceIds:["sporttery","premier-league","opta-analyst"] }
+          { key:"people", title:"教练与关键球员", body:"Roberto De Zerbi执教热刺，Álvaro Arbeloa执教富勒姆。James Maddison上一轮对桑德兰打入两球；Rodrigo Muniz连续包办富勒姆最近3个联赛进球，双方核心攻击点近期均有直接产出。", sourceIds:["opta-analyst"] },
+          { key:"history", title:"历史交锋", body:"富勒姆近5次英超交手对热刺取得4胜1平，这组对位数据与当前排名方向不同，是主胜判断最重要的反向证据。", sourceIds:["opta-analyst"] },
+          { key:"conclusion", title:"综合判断与风险边界", body:"热刺的近期状态和主场表现形成正向优势，富勒姆的交锋记录限制主胜强度。比分池保留2-1，避免把主队优势全部押在零封路径。", sourceIds:["premier-league","opta-analyst","espn-standings"] }
         ],
         sources:[
           { id:"sporttery", category:"官方竞彩", name:"中国竞彩网", url:"https://webapi.sporttery.cn/gateway/jc/football/getMatchCalculatorV1.qry", usedFor:"竞彩编号、排名、HAD与-1球HHAD赔率", updatedAt:"2026-12-03 18:25", verified:true },
@@ -394,28 +410,26 @@
       {
         id:"m3", league:"意大利杯", num:"周四003", time:"04:00", home:"尤文图斯", away:"萨索洛", status:"analyzed", lock:"观点已发布", quality:"公开数据", direction:"主胜", probs:[68,20,12], scores:["2-0","1-0","3-0"], xg:[null,null], model:"Grogu原力 V2.1", priority:true, note:"北京时间12月4日开赛",
         marketOdds:{ had:[1.19,5.50,8.50], hadUpdated:"2026-12-03 14:08", hhad:{line:"-1",odds:[1.80,3.30,3.56],updated:"2026-12-03 19:23"} },
-        teamProfiles:{
-          home:{ name:"尤文图斯", introduction:"意大利甲级联赛球队，本场参加意大利杯16强主场单场淘汰赛。", standing:"意甲第7，13场21分，进19球失15球。", style:"阵容深度与主场控制是主要优势；杯赛轮换会改变实际打法。", venueForm:"球队官方确认本场在主场进行。", sourceIds:["juventus-official","juventus-matchroom","espn-serie-a"] },
-          away:{ name:"萨索洛", introduction:"意大利甲级联赛球队，本场以客队身份参加意大利杯16强。", standing:"意甲第18，13场9分，进16球失31球。", style:"联赛失球偏高，客场需要优先控制防线；当前来源未提供稳定阵型指标。", venueForm:"当前来源未提供统一口径的近期客场统计。", sourceIds:["juventus-official","juventus-matchroom","espn-serie-a"] }
-        },
+        teamIntroduction:{ body:"尤文图斯与萨索洛均来自意甲，本场是尤文主场的意大利杯16强单场赛。赛前同赛13轮，尤文以21分排名第7、进19球失15球；萨索洛以9分排名第18、进16球失31球，联赛防守差距明显。", sourceIds:["juventus-official","juventus-matchroom","espn-serie-a"] },
         differenceFacts:[
           { text:"尤文图斯<strong>意甲第7、21分</strong>；萨索洛<strong>第18、9分</strong>，均赛13场。", sourceIds:["espn-serie-a"] },
           { text:"尤文联赛战绩<strong>6胜3平4负</strong>，萨索洛为<strong>2胜3平8负</strong>。", sourceIds:["espn-serie-a"] },
           { text:"尤文联赛进失球<strong>19-15</strong>，萨索洛为<strong>16-31</strong>，防守差异明显。", sourceIds:["espn-serie-a"] },
           { text:"尤文官方确认这是意大利杯<strong>16强主场单场赛</strong>。", sourceIds:["juventus-official"] },
-          { text:"杯赛轮换会直接影响进攻组合，确认首发尚未发布。", sourceIds:["juventus-official","juventus-matchroom"] },
-          { text:"当前官方来源未提供统一口径的双方近5场进失球汇总。", sourceIds:["juventus-matchroom"] }
+          { text:"尤文图斯场均失球约<strong>1.15</strong>，萨索洛约<strong>2.38</strong>，按同一13轮样本计算。", sourceIds:["espn-serie-a"] },
+          { text:"两队上一次意大利杯交手，尤文图斯以<strong>2-1</strong>取胜。", sourceIds:["juventus-official"] },
+          { text:"Edon Zhegrova为尤文图斯打入的两球均来自最近一次对阵萨索洛。", sourceIds:["juventus-official"] },
+          { text:"萨索洛最近一次联赛交手以<strong>3-2</strong>击败尤文图斯。", sourceIds:["juventus-official"] }
         ],
-        judgementFocus:{ body:"联赛排名、积分、防守数据、主场和HAD都支持尤文主胜，但单场杯赛与轮换意味着不能直接把73%以上的市场概率理解为确定结果。若尤文大幅轮换中前场或临场HAD明显走弱，需要降低零封和大胜预期。2-0覆盖主队控制，1-0覆盖轮换后的低节奏，3-0覆盖萨索洛防守问题继续暴露。", sourceIds:["sporttery","juventus-official","juventus-matchroom","espn-serie-a"] },
+        judgementFocus:{ body:"联赛排名、积分、防守数据和主场条件均支持尤文主胜，最显著差异是萨索洛13轮失31球。单场杯赛仍需控制判断强度；2-0覆盖主队稳定控制，1-0覆盖低节奏，3-0覆盖客队防守问题延续。", sourceIds:["juventus-official","juventus-matchroom","espn-serie-a"] },
         analysisSections:[
           { key:"strength", title:"基础实力", body:"尤文图斯官方预告确认这是意大利杯16强主场比赛，对手为同属意大利顶级联赛体系的萨索洛。主场和阵容深度支持尤文占优，但杯赛单场制不能只按联赛实力差距处理。", sourceIds:["juventus-official","juventus-matchroom"] },
-          { key:"form", title:"近期状态与主客场", body:"尤文图斯官方预告提供赛前统计背景，官方比赛中心用于核对双方近期赛果和历史交锋。两项来源支持主队基础优势，但本页不补写来源未统一确认的近5场精确进失球汇总。", sourceIds:["juventus-official","juventus-matchroom"] },
-          { key:"market", title:"竞彩与市场信息", body:"中国竞彩网HAD为主胜1.19、平5.50、客胜8.50；尤文-1球HHAD为主胜1.77、平3.42、客胜3.56。官方赔率明显区分双方，但让球玩法也提示需要单独评估净胜球。", sourceIds:["sporttery"] },
-          { key:"lineup", title:"阵容及赛程风险", body:"杯赛轮换会直接影响进攻组合和比赛节奏。截至页面记录时间，当前列出的官方来源未提供确认首发；媒体预计阵容只作为风险提示，不视为官方确认。", sourceIds:["juventus-official","juventus-matchroom"] },
-          { key:"conclusion", title:"综合判断与风险边界", body:"主场、赛事背景和HAD共同支持尤文主胜，比分优先覆盖1至3球的主队零封路径。主要风险来自杯赛轮换以及领先后的节奏控制，因此不把大比分作为唯一走势。", sourceIds:["sporttery","juventus-official","juventus-matchroom"] }
+          { key:"form", title:"联赛表现", body:"尤文13轮6胜3平4负，萨索洛2胜3平8负；积分差为12分，胜负稳定性存在明确差异。", sourceIds:["espn-serie-a"] },
+          { key:"defence", title:"攻防差异", body:"尤文13轮进19球失15球，萨索洛进16球失31球。两队进球差距有限，防守端每场约1.23球的失球差是更重要的判断依据。", sourceIds:["espn-serie-a"] },
+          { key:"history", title:"交锋与关键球员", body:"尤文在两队上一次意大利杯交手中2-1取胜，但萨索洛赢下最近一次联赛交手。Edon Zhegrova为尤文打入的两球均来自最近一次对阵萨索洛，交锋数据同时包含主队优势和反向结果。", sourceIds:["juventus-official","juventus-matchroom"] },
+          { key:"conclusion", title:"综合判断与风险边界", body:"尤文的联赛稳定性和防守质量占优，主场进一步加强主胜路径。比分池同时保留1-0与2-0，避免只覆盖高净胜球结果。", sourceIds:["juventus-official","juventus-matchroom","espn-serie-a"] }
         ],
         sources:[
-          { id:"sporttery", category:"官方竞彩", name:"中国竞彩网", url:"https://webapi.sporttery.cn/gateway/jc/football/getMatchCalculatorV1.qry", usedFor:"竞彩编号、HAD与-1球HHAD赔率", updatedAt:"HAD 2026-12-03 14:08；HHAD 19:23", verified:true },
           { id:"juventus-official", category:"球队官方", name:"Juventus", url:"https://www.juventus.com/en/news/articles/preview-juventus-vs-sassuolo-italian-cup-03-12-26", usedFor:"意大利杯轮次、赛前统计和赛事背景", updatedAt:"发布于2026-12-01", verified:true },
           { id:"juventus-matchroom", category:"球队官方", name:"Juventus Matchroom", url:"https://www.juventus.com/en/teams/first-team-men/matchroom/juventus-sassuolo-coppa-italia-2026-2027-8th-finals/", usedFor:"比赛时间、双方近期赛果、统计入口与历史交锋", updatedAt:"访问于2026-12-03", verified:true },
           { id:"espn-serie-a", category:"积分与赛程", name:"ESPN Serie A", url:"https://www.espn.com/soccer/standings/_/league/ita.1", usedFor:"意甲排名、积分、战绩和进失球", updatedAt:"访问于2026-12-03", verified:true }
@@ -424,28 +438,24 @@
       {
         id:"m4", league:"荷兰杯", num:"周四004", time:"04:00", home:"阿贾克斯", away:"登博思", status:"analyzed", lock:"观点已发布", quality:"公开数据", direction:"主胜", probs:[82,11,7], scores:["3-0","2-0","3-1"], xg:[null,null], model:"Grogu原力 V2.1", priority:true, note:"北京时间12月4日开赛",
         marketOdds:{ had:null, hadUpdated:"", hhad:{line:"-2",odds:[1.61,4.15,3.60],updated:"2026-12-03 18:02"} },
-        teamProfiles:{
-          home:{ name:"阿贾克斯", introduction:"荷兰甲级联赛球队，20次荷兰杯冠军，本场在约翰·克鲁伊夫竞技场作战。", standing:"荷甲第3，14场29分，进36球失16球。", style:"近期主场以高产进攻和连续零封建立优势。", venueForm:"各项赛事近4个主场全胜，进10球且零失球。", sourceIds:["ajax-official","sportsmole","espn-eredivisie"] },
-          away:{ name:"登博思", introduction:"荷兰第二级别球队，本场客场挑战荷甲球队阿贾克斯。", standing:"荷乙具体排名与积分未由当前已验证来源返回。", style:"近期客场防线波动明显，两场失利合计丢10球。", venueForm:"近期客场先后0-4和2-6失利。", sourceIds:["sportsmole"] }
-        },
+        teamIntroduction:{ body:"阿贾克斯是荷甲球队并在约翰·克鲁伊夫竞技场主场作战，登博思来自荷兰第二级别联赛。阿贾克斯赛前位列荷甲第3，14场29分、进36球失16球，并保持近4个主场全胜且零失球。", sourceIds:["ajax-official","sportsmole","espn-eredivisie"] },
         differenceFacts:[
           { text:"阿贾克斯<strong>荷甲第3、29分</strong>，14场进36球失16球。", sourceIds:["espn-eredivisie"] },
           { text:"阿贾克斯联赛战绩为<strong>8胜5平1负</strong>，基础稳定性占优。", sourceIds:["espn-eredivisie"] },
+          { text:"阿贾克斯官方赛前文章确认球队由<strong>Míchel Sánchez</strong>执教。", sourceIds:["ajax-official"] },
           { text:"阿贾克斯近4个主场全胜，打进10球且<strong>未失球</strong>。", sourceIds:["sportsmole"] },
           { text:"登博思近期两个客场失利合计<strong>丢10球</strong>。", sourceIds:["sportsmole"] },
-          { text:"登博思对阿贾克斯已连续5场失利，历史对位不利。", sourceIds:["sportsmole"] },
-          { text:"媒体列出伤停与预计阵容，但确认首发尚未发布，不按官方名单处理。", sourceIds:["ajax-official","sportsmole"] }
+          { text:"登博思对阿贾克斯已连续5场失利，历史对位不利。", sourceIds:["sportsmole"] }
         ],
-        judgementFocus:{ body:"联赛层级、阿贾克斯主场四连胜零封和-2球HHAD支持主胜，但本场没有普通HAD，不能生成完整1X2去水概率，杯赛轮换也是主要不确定性。若阿贾克斯大幅轮换防线或临场让球明显走弱，需要下调大胜判断。3-0覆盖主场压制，2-0覆盖控节奏，3-1覆盖轮换导致的失球。", sourceIds:["sporttery","ajax-official","sportsmole","espn-eredivisie"] },
+        judgementFocus:{ body:"联赛层级、阿贾克斯主场四连胜零封和登博思近期客场失球共同支持主胜。3-0覆盖主场压制，2-0覆盖领先后的节奏控制，3-1保留客队取得进球的路径；主胜判断不等同于保证净胜三球。", sourceIds:["ajax-official","sportsmole","espn-eredivisie"] },
         analysisSections:[
-          { key:"strength", title:"基础实力", body:"阿贾克斯官方赛前文章确认球队主场迎战登博思，并进入本赛季首场荷兰杯比赛。双方所处联赛层级不同，基础实力和主场条件均偏向阿贾克斯。", sourceIds:["ajax-official","sportsmole"] },
           { key:"form", title:"近期状态与主客场", body:"Sports Mole赛前页记录阿贾克斯连续4个主场取胜且未失球，同时记录登博思近期两场大比分失利合计丢10球。该组数据支持主队控制比赛，但属于媒体统计，仍需与正式赛果源区分。", sourceIds:["sportsmole"] },
-          { key:"market", title:"竞彩与市场信息", body:"中国竞彩网本场未提供普通HAD，不能补写主胜赔率；页面提供阿贾克斯-2球HHAD，主胜1.59、平4.30、客胜3.60。让两球仍偏向主队，体现双方差距，但净胜三球要求仍有波动。", sourceIds:["sporttery"] },
-          { key:"lineup", title:"阵容及赛程风险", body:"Sports Mole列出了伤停和预计阵容，但这些内容属于媒体报道。截至页面记录时间，当前列出的官方来源未提供确认首发；媒体预计阵容只作为风险提示，不视为官方确认。", sourceIds:["ajax-official","sportsmole"] },
-          { key:"conclusion", title:"综合判断与风险边界", body:"联赛层级、近期主场表现和-2球HHAD共同支持阿贾克斯主胜，比分覆盖2至3球优势。主要风险是杯赛轮换和领先后的强度下降，因此保留2-0而不是只选择更大比分。", sourceIds:["sporttery","ajax-official","sportsmole"] }
+          { key:"league", title:"教练与联赛层级", body:"Míchel Sánchez执教的阿贾克斯来自荷甲，登博思来自荷兰第二级别联赛，基础竞争环境存在明确差异。", sourceIds:["ajax-official","sportsmole"] },
+          { key:"venue", title:"主客场状态", body:"阿贾克斯近4个主场全胜、进10球且零失球；登博思近期两个客场失利合计丢10球，主客场趋势指向同一方向。", sourceIds:["sportsmole"] },
+          { key:"history", title:"历史交锋", body:"登博思对阿贾克斯已连续5场失利，历史样本继续支持主队方向，但不直接决定本场精确比分。", sourceIds:["sportsmole"] },
+          { key:"conclusion", title:"综合判断与风险边界", body:"联赛层级、近期主客场表现和历史对位共同支持阿贾克斯主胜。比分覆盖2至3球优势，并保留3-1作为非零封路径。", sourceIds:["ajax-official","sportsmole","espn-eredivisie"] }
         ],
         sources:[
-          { id:"sporttery", category:"官方竞彩", name:"中国竞彩网", url:"https://webapi.sporttery.cn/gateway/jc/football/getMatchCalculatorV1.qry", usedFor:"竞彩编号、-2球HHAD赔率与销售状态", updatedAt:"2026-12-03 18:02", verified:true },
           { id:"ajax-official", category:"球队官方", name:"Ajax", url:"https://english.ajax.nl/articles/countdown-to-first-dutch-cup-tie-of-the-season-ajax-v-fc-den-bosch/", usedFor:"荷兰杯比赛背景和官方赛前信息", updatedAt:"发布于2026-12-02", verified:true },
           { id:"sportsmole", category:"历史与赛前数据", name:"Sports Mole", url:"https://www.sportsmole.co.uk/football/ajax/knvb-beker/preview/ajax-vs-den-bosch-prediction-team-news-lineups_610260.html", usedFor:"近期主客场表现、历史交锋和阵容风险", updatedAt:"更新于2026-12-02 15:09", verified:true },
           { id:"espn-eredivisie", category:"积分与赛程", name:"ESPN Eredivisie", url:"https://www.espn.com/soccer/standings/_/league/ned.1", usedFor:"阿贾克斯联赛排名、积分、战绩和进失球", updatedAt:"访问于2026-12-03", verified:true }
@@ -541,86 +551,197 @@
     function verifiedSources(match) {
       return (match.sources || []).filter(source => source.verified);
     }
-    function devigThreeWay(odds) {
-      if (!Array.isArray(odds) || odds.length !== 3 || odds.some(odd => !Number.isFinite(odd) || odd <= 1)) return null;
-      const implied = odds.map(odd => 1 / odd);
-      const total = implied.reduce((sum,value) => sum + value,0);
-      return implied.map(value => value / total * 100);
+    function hasComparableOdds(match) {
+      const snapshots = (match.oddsSnapshots || []).filter(snapshot =>
+        snapshot.market === "1x2" &&
+        snapshot.settlement === "90m" &&
+        snapshot.fixtureId === match.id &&
+        snapshot.teamOrder === `${match.home}|${match.away}` &&
+        Array.isArray(snapshot.odds) && snapshot.odds.length === 3 && snapshot.odds.every(odd => Number.isFinite(odd) && odd > 1) &&
+        Number.isFinite(Date.parse(snapshot.capturedAt))
+      );
+      const domains = new Set(snapshots.map(snapshot => {
+        try { return new URL(snapshot.url).hostname; } catch { return ""; }
+      }).filter(Boolean));
+      if (snapshots.length < 2 || domains.size < 2) return false;
+      const times = snapshots.map(snapshot => Date.parse(snapshot.capturedAt));
+      return Math.max(...times) - Math.min(...times) <= 30 * 60 * 1000;
     }
     function analysisSectionsFor(match) {
-      if (match.analysisSections?.length) return match.analysisSections;
-      return [
-        { key:"strength", title:"基础实力", body:match.stats || "暂无可核验信息", sourceIds:[] },
-        { key:"form", title:"近期状态与主客场", body:"暂无可核验的近期状态与主客场数据", sourceIds:[] },
-        { key:"market", title:"竞彩与市场信息", body:match.market || "暂无可核验信息", sourceIds:[] },
-        { key:"lineup", title:"阵容及赛程风险", body:match.lineup || "暂无可核验信息", sourceIds:[] },
-        { key:"conclusion", title:"综合判断与风险边界", body:`方向 ${match.direction}，观点命中概率 ${directionProbability(match)}%。`, sourceIds:[] }
-      ];
-    }
-    function sourceTagsMarkup(section, sourceMap) {
-      const tags = (section.sourceIds || []).flatMap(sourceId => {
-        const source = sourceMap.get(sourceId);
-        if (!source) {
-          console.warn(`Missing source ${sourceId} for ${section.key}`);
-          return [];
-        }
-        return [`<a class="source-tag" href="#source-${source.id}" data-source-target="source-${source.id}">${source.name}</a>`];
-      });
-      return tags.length ? `<div class="source-tags">${tags.join("")}</div>` : "";
+      return (match.analysisSections || []).filter(section => section.body && section.sourceIds?.length);
     }
     function analysisMarkup(match) {
-      const sourceMap = new Map(verifiedSources(match).map(source => [source.id,source]));
-      return analysisSectionsFor(match).map((section,index) => `<div class="analysis-step"><em>${index + 1}</em><div><b>${section.title}</b><p>${section.body}</p>${sourceTagsMarkup(section,sourceMap)}</div></div>`).join("");
+      return analysisSectionsFor(match).map((section,index) => `<div class="analysis-step"><em>${index + 1}</em><div><b>${section.title}</b><p>${section.body}</p></div></div>`).join("");
+    }
+    function referencedSourceIds(match) {
+      return new Set([
+        ...(match.teamIntroduction?.sourceIds || []),
+        ...analysisSectionsFor(match).flatMap(section => section.sourceIds || []),
+        ...(match.differenceFacts || []).flatMap(fact => fact.sourceIds || []),
+        ...(match.judgementFocus?.sourceIds || [])
+      ]);
     }
     function sourcesMarkup(match) {
-      const sources = verifiedSources(match);
-      if (!sources.length) return `<p class="source-empty">本场暂无可核验的外部来源</p>`;
-      return `<div class="source-list">${sources.map(source => `<article class="source-entry" id="source-${source.id}" data-source-verified="true"><div class="source-entry-head"><b>${source.name}</b><span class="source-category">${source.category}</span></div><p>${source.usedFor}</p><span class="source-meta">${source.updatedAt}</span>${source.url ? `<a class="source-link" href="${source.url}" target="_blank" rel="noopener noreferrer">查看来源</a>` : ""}</article>`).join("")}</div>`;
+      const used = referencedSourceIds(match);
+      const sources = verifiedSources(match).filter(source => used.has(source.id) && source.url);
+      return `<div class="source-list">${sources.map(source => `<article class="source-entry" data-source-verified="true"><a class="source-link" href="${source.url}" target="_blank" rel="noopener noreferrer">${source.name}</a></article>`).join("")}</div>`;
     }
-    function teamProfilesMarkup(match) {
-      const sourceMap = new Map(verifiedSources(match).map(source => [source.id,source]));
-      return `<div class="team-profile-grid">${[match.teamProfiles.home,match.teamProfiles.away].map(team => `<article class="team-profile"><h4>${team.name}</h4><dl><div><dt>球队介绍</dt><dd>${team.introduction}</dd></div><div><dt>排名与积分</dt><dd>${team.standing}</dd></div><div><dt>核心打法</dt><dd>${team.style}</dd></div><div><dt>主客场特征</dt><dd>${team.venueForm}</dd></div></dl>${sourceTagsMarkup(team,sourceMap)}</article>`).join("")}</div>`;
+    function teamIntroductionMarkup(match) {
+      return `<p class="team-introduction">${match.teamIntroduction.body}</p>`;
     }
     function differenceFactsMarkup(match) {
-      const sourceMap = new Map(verifiedSources(match).map(source => [source.id,source]));
-      const market = match.marketOdds;
-      const hadText = market.had
-        ? `官方HAD为<strong>${market.had.map(value => value.toFixed(2)).join(" / ")}</strong>（${market.hadUpdated}）；${market.hhad.line}球HHAD为<strong>${market.hhad.odds.map(value => value.toFixed(2)).join(" / ")}</strong>（${market.hhad.updated}）。`
-        : `官方未提供普通HAD；${market.hhad.line}球HHAD为<strong>${market.hhad.odds.map(value => value.toFixed(2)).join(" / ")}</strong>（${market.hhad.updated}）。`;
-      const devig = devigThreeWay(market.had);
-      const devigText = devig
-        ? `HAD去水后约为主胜<strong>${devig[0].toFixed(1)}%</strong>、平局<strong>${devig[1].toFixed(1)}%</strong>、客胜<strong>${devig[2].toFixed(1)}%</strong>。`
-        : "本场未提供HAD，不计算1X2去水概率";
-      const facts = [...match.differenceFacts,{text:hadText,sourceIds:["sporttery"]},{text:devigText,sourceIds:["sporttery"]}];
-      return `<div class="difference-list">${facts.map(fact => `<div class="difference-item"><p>${fact.text}</p>${sourceTagsMarkup(fact,sourceMap)}</div>`).join("")}</div>`;
+      return `<div class="difference-list">${match.differenceFacts.map(fact => `<div class="difference-item"><p>${fact.text}</p></div>`).join("")}</div>`;
     }
     function judgementFocusMarkup(match) {
-      const sourceMap = new Map(verifiedSources(match).map(source => [source.id,source]));
-      return `<div class="judgement-focus"><p>${match.judgementFocus.body}</p>${sourceTagsMarkup(match.judgementFocus,sourceMap)}</div>`;
+      return `<div class="judgement-focus"><p>${match.judgementFocus.body}</p></div>`;
+    }
+    function marketAnalysisMarkup(match) {
+      if (!hasComparableOdds(match)) return "";
+      return `<div class="difference-item" data-market-analysis="true"><p>${match.marketAnalysis.body}</p></div>`;
     }
     function openMatch(match) {
       sheetTitle.textContent = `${match.home} vs ${match.away}`; sheetMeta.textContent = `${match.league} · ${match.num} · ${match.time}`;
-      sheetBody.innerHTML = `<div class="detail-block"><h3>双方球队基本信息</h3>${teamProfilesMarkup(match)}</div>
+      sheetBody.innerHTML = `<div class="detail-block"><h3>双方球队基本信息</h3>${teamIntroductionMarkup(match)}</div>
       <div class="detail-block"><h3>赛前观点</h3><div class="prediction" style="margin-bottom:10px"><div class="direction"><span>预测方向</span><strong>${match.direction}</strong></div><div class="probabilities"><div class="prob"><b>${match.probs[0] || "—"}${match.probs[0] ? "%":""}</b><span>主胜</span></div><div class="prob"><b>${match.probs[1] || "—"}${match.probs[1] ? "%":""}</b><span>平局</span></div><div class="prob"><b>${match.probs[2] || "—"}${match.probs[2] ? "%":""}</b><span>客胜</span></div></div></div><div class="score-picks"><div class="score-pick"><span>主推</span><b>${match.scores[0]}</b></div><div class="score-pick"><span>次选</span><b>${match.scores[1]}</b></div><div class="score-pick"><span>进取</span><b>${match.scores[2]}</b></div></div></div>
       <div class="detail-block"><h3>分析过程</h3><div class="analysis-flow">${analysisMarkup(match)}</div></div>
-      <div class="detail-block"><h3>双方实力与状态分化</h3>${differenceFactsMarkup(match)}</div>
+      <div class="detail-block"><h3>双方实力与状态分化</h3>${differenceFactsMarkup(match)}${marketAnalysisMarkup(match)}</div>
       <div class="detail-block"><h3>判断重点</h3>${judgementFocusMarkup(match)}</div>
       <div class="detail-block"><h3>本场数据来源</h3>${sourcesMarkup(match)}</div>`;
-      sheetBody.querySelectorAll("[data-source-target]").forEach(tag => {
-        tag.addEventListener("click", event => {
-          event.preventDefault();
-          const target = document.getElementById(tag.dataset.sourceTarget);
-          if (!target) return;
-          sheetBody.querySelectorAll(".source-entry.is-highlighted").forEach(item => item.classList.remove("is-highlighted"));
-          target.classList.add("is-highlighted");
-          target.scrollIntoView({behavior:"smooth",block:"center"});
-        });
-      });
       sheet.classList.add("open"); sheet.setAttribute("aria-hidden","false");
     }
+    function parseScore(value) {
+      const match = /^(\d+)-(\d+)$/.exec(value || "");
+      return match ? [Number(match[1]),Number(match[2])] : null;
+    }
+    function resultIndex(score) {
+      return score[0] > score[1] ? 0 : score[0] === score[1] ? 1 : 2;
+    }
+    function directionHit(direction,index) {
+      return direction === "主胜" ? index === 0
+        : direction === "平局" ? index === 1
+        : direction === "客胜" ? index === 2
+        : direction === "主队不败" ? index !== 2
+        : direction === "客队不败" ? index !== 0
+        : false;
+    }
+    function detailedRecords(archive) {
+      const all = (archive.detailedBatches || []).flatMap(batch => (batch.matches || []).map(match => ({...match,batchId:batch.id})));
+      const valid = all.flatMap(match => {
+        const score = parseScore(match.result);
+        const probabilities = match.probabilities;
+        const probabilityValid = Array.isArray(probabilities) && probabilities.length === 3 && probabilities.every(value => Number.isFinite(value) && value >= 0 && value <= 100) && Math.abs(probabilities.reduce((sum,value) => sum + value,0) - 100) <= .1;
+        const scoresValid = Array.isArray(match.scores) && match.scores.length === 3 && match.scores.every(parseScore);
+        return score && probabilityValid && scoresValid ? [{...match,parsedResult:score,outcome:resultIndex(score)}] : [];
+      });
+      return {valid,excluded:all.length-valid.length};
+    }
+    function calculateHistoryAnalytics(archive) {
+      const records = detailedRecords(archive);
+      const directions = ["主胜","平局","客胜","主队不败","客队不败"].map(type => {
+        const matches = records.valid.filter(match => match.direction === type);
+        const hits = matches.filter(match => directionHit(type,match.outcome)).length;
+        return {type,total:matches.length,hits,rate:matches.length ? hits/matches.length*100 : null};
+      });
+      const bins = [[0,20],[20,40],[40,60],[60,80],[80,101]].map(([min,max]) => {
+        const observations = records.valid.flatMap(match => match.probabilities.map((probability,index) => ({probability,actual:index === match.outcome ? 1 : 0}))).filter(item => item.probability >= min && item.probability < max);
+        const average = observations.length ? observations.reduce((sum,item) => sum+item.probability,0)/observations.length : null;
+        const actual = observations.length ? observations.reduce((sum,item) => sum+item.actual,0)/observations.length*100 : null;
+        return {label:max === 101 ? "80%–100%" : `${min}%–${max-1}%`,count:observations.length,average,actual,gap:average === null ? null : actual-average};
+      });
+      const brierScore = records.valid.reduce((sum,match) => sum + match.probabilities.reduce((row,probability,index) => row + ((probability/100)-(index===match.outcome?1:0))**2,0)/3,0)/records.valid.length;
+      const logLoss = records.valid.reduce((sum,match) => sum-Math.log(Math.max(1e-15,match.probabilities[match.outcome]/100)),0)/records.valid.length;
+      const scorePositions = [0,1,2].map((index) => ({label:["主推比分","次选比分","进取比分"][index],hits:records.valid.filter(match => match.scores[index] === match.result).length,total:records.valid.length}));
+      const coverageHits = records.valid.filter(match => match.scores.includes(match.result)).length;
+      const outcomeCounts = [0,1,2].map(index => records.valid.filter(match => match.outcome === index).length);
+      const goalRanges = [
+        {label:"0–1球",count:records.valid.filter(match => match.parsedResult[0]+match.parsedResult[1] <= 1).length},
+        {label:"2–3球",count:records.valid.filter(match => { const total=match.parsedResult[0]+match.parsedResult[1]; return total>=2&&total<=3; }).length},
+        {label:"4球及以上",count:records.valid.filter(match => match.parsedResult[0]+match.parsedResult[1] >= 4).length}
+      ];
+      const scoreCounts = Object.entries(records.valid.reduce((counts,match) => ({...counts,[match.result]:(counts[match.result]||0)+1}),{})).sort((a,b) => b[1]-a[1] || a[0].localeCompare(b[0])).slice(0,5);
+      const errors = records.valid.map(match => { const prediction=parseScore(match.scores[0]); return {home:Math.abs(prediction[0]-match.parsedResult[0]),away:Math.abs(prediction[1]-match.parsedResult[1]),total:prediction[0]+prediction[1]-match.parsedResult[0]-match.parsedResult[1]}; });
+      const average = key => errors.reduce((sum,item) => sum+item[key],0)/errors.length;
+      return {
+        records:records.valid,excluded:records.excluded,directions,bins,brierScore,logLoss,scorePositions,coverageHits,
+        outcomeCounts,goalRanges,scoreCounts,homeMae:average("home"),awayMae:average("away"),scoreMae:(average("home")+average("away"))/2,totalGoalBias:average("total"),
+        validDetailedMatches:records.valid.length,calibrationObservations:records.valid.length*3
+      };
+    }
+    function percent(hits,total) { return total ? `${(hits/total*100).toFixed(1)}%` : "暂无命中率"; }
+    function historyTable(headings,rows) {
+      return `<div class="table-scroll"><table class="analytics-table"><thead><tr>${headings.map(item => `<th>${item}</th>`).join("")}</tr></thead><tbody>${rows.map(row => `<tr>${row.map(item => `<td>${item}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    }
+    function trendChartMarkup(archive) {
+      const batches = archive.batches.filter(batch => /^2026-/.test(batch.id) && [batch.direction,batch.scoreCoverage,batch.primaryScore].some(Boolean));
+      const width=620,height=240,left=38,right=14,top=16,bottom=44,plotWidth=width-left-right,plotHeight=height-top-bottom;
+      const x = index => left + index * plotWidth / Math.max(1,batches.length-1);
+      const y = rate => top + (100-rate)/100*plotHeight;
+      const series = [
+        {key:"direction",label:"每日方向命中率",color:"#ba2f28"},
+        {key:"scoreCoverage",label:"三比分覆盖率",color:"#0d6b4c"},
+        {key:"primaryScore",label:"主推比分命中率",color:"#235c9f"}
+      ];
+      const seriesMarkup = series.map(item => {
+        const points = batches.flatMap((batch,index) => {
+          const metric=batch[item.key];
+          if (!metric?.total || !Number.isFinite(metric.hits)) return [];
+          const rate=metric.hits/metric.total*100;
+          return [{x:x(index),y:y(rate),batch,metric,rate}];
+        });
+        const path=points.map(point => `${point.x},${point.y}`).join(" ");
+        const circles=points.map(point => `<circle class="trend-point" cx="${point.x}" cy="${point.y}" r="5" fill="${item.color}" tabindex="0" data-trend="${point.batch.label}|${item.label}|${point.metric.hits}/${point.metric.total}|${point.rate.toFixed(1)}%"></circle>`).join("");
+        return `<polyline class="trend-path" stroke="${item.color}" points="${path}"></polyline>${circles}`;
+      }).join("");
+      const grid=[0,25,50,75,100].map(rate => `<line class="trend-grid" x1="${left}" y1="${y(rate)}" x2="${width-right}" y2="${y(rate)}"></line><text class="trend-label" x="2" y="${y(rate)+3}">${rate}%</text>`).join("");
+      const labels=batches.map((batch,index) => `<text class="trend-label" x="${x(index)}" y="${height-18}" text-anchor="middle">${batch.label.replace(/ V.*$/,'')}</text>`).join("");
+      return `<div class="history-panel"><div class="chart-legend"><span style="color:#ba2f28"><i></i>每日方向命中率</span><span class="disabled"><i></i>滚动30场 · 样本不足</span><span class="disabled"><i></i>滚动100场 · 样本不足</span><span style="color:#0d6b4c"><i></i>三比分覆盖率</span><span style="color:#235c9f"><i></i>主推比分命中率</span></div><div class="chart-scroll"><svg class="trend-chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="历史成绩趋势">${grid}${seriesMarkup}${labels}</svg></div><div class="trend-tooltip" id="trendTooltip" aria-live="polite">点击数据点查看日期、命中数和有效样本</div><div class="trend-tooltip">可用批次 ${batches.length} 个 · 完整逐场样本 ${archive.analyticsAvailability.detailedMatches} 场</div></div>`;
+    }
+    function barsMarkup(items,total) {
+      return `<div class="bar-list">${items.map(([label,count]) => `<div class="bar-row"><span>${label}</span><div class="bar-track"><i style="width:${count/total*100}%"></i></div><b>${count} · ${(count/total*100).toFixed(1)}%</b></div>`).join("")}</div>`;
+    }
     function renderHistory(archive) {
-      const summary = archive.aggregate;
-      document.getElementById("historySummary").innerHTML = `<h2>${archive.title}</h2><p>截至 ${archive.asOf} · 所有已恢复历史比赛统计总结</p><div class="archive-kpis"><div class="archive-kpi"><b>${summary.matches}</b><span>历史场次</span></div><div class="archive-kpi"><b>约${summary.direction.rateApprox}%</b><span>方向命中 · ${summary.direction.sample}场有记录</span></div><div class="archive-kpi"><b>${summary.scoreCoverage.rate}%</b><span>三比分覆盖 · ${summary.scoreCoverage.hits}/${summary.scoreCoverage.total}</span></div><div class="archive-kpi"><b>${summary.primaryScore.rate}%</b><span>主推命中 · ${summary.primaryScore.hits}/${summary.primaryScore.total}</span></div></div><div class="archive-warning">${summary.note}</div>`;
+      const summary=archive.aggregate;
+      const analytics=calculateHistoryAnalytics(archive);
+      window.__historyAnalytics={
+        validDetailedMatches:analytics.validDetailedMatches,
+        calibrationObservations:analytics.calibrationObservations,
+        brierScore:analytics.brierScore,
+        logLoss:analytics.logLoss,
+        scorePositionHits:analytics.scorePositions.map(item => item.hits),
+        scoreCoverageHits:analytics.coverageHits,
+        outcomeCounts:analytics.outcomeCounts,
+        goalRangeCounts:analytics.goalRanges.map(item => item.count),
+        scoreMae:analytics.scoreMae,
+        totalGoalBias:analytics.totalGoalBias
+      };
+      const directionRows=analytics.directions.map(item => [item.type,`${item.total}场`,`${item.hits}场`,item.rate===null?"暂无命中率":`${item.rate.toFixed(1)}%`]);
+      const calibrationRows=analytics.bins.map(item => [item.label,`${item.count}个`,item.average===null?"无样本":`${item.average.toFixed(1)}%`,item.actual===null?"无样本":`${item.actual.toFixed(1)}%`,item.gap===null?"—":`${item.gap>=0?"+":""}${item.gap.toFixed(1)}个百分点`]);
+      const scoreRows=[...analytics.scorePositions,{label:"三比分整体覆盖（17场明细）",hits:analytics.coverageHits,total:analytics.validDetailedMatches}].map(item => [item.label,`${item.total}场`,`${item.hits}场`,percent(item.hits,item.total),`${item.total}场`]);
+      const distributionItems=[...analytics.scoreCounts,["主胜",analytics.outcomeCounts[0]],["平局",analytics.outcomeCounts[1]],["客胜",analytics.outcomeCounts[2]],...analytics.goalRanges.map(item => [item.label,item.count])];
+      document.getElementById("historyAnalytics").innerHTML = `
+        <section class="history-section"><h2>核心成绩</h2><div class="history-kpis">
+          <article class="history-kpi"><strong>${summary.matches}场</strong><b>累计预测场次</b><span>已恢复记录 · <span class="status-note">未去重</span></span></article>
+          <article class="history-kpi direction"><strong>约${summary.direction.hitsApprox}场</strong><b>方向命中 · 约${summary.direction.rateApprox}%</b><span>有效样本 ${summary.direction.sample}场 · <span class="status-note">估算</span></span></article>
+          <article class="history-kpi score"><strong>${summary.scoreCoverage.hits}/${summary.scoreCoverage.total}</strong><b>三比分覆盖 · ${summary.scoreCoverage.rate}%</b><span>有效样本 ${summary.scoreCoverage.total}场 · 已记录</span></article>
+          <article class="history-kpi score"><strong>${summary.primaryScore.hits}/${summary.primaryScore.total}</strong><b>主推比分命中 · ${summary.primaryScore.rate}%</b><span>有效样本 ${summary.primaryScore.total}场 · 已记录</span></article>
+        </div></section>
+        <section class="history-section"><h2>历史成绩趋势</h2>${trendChartMarkup(archive)}</section>
+        <section class="history-section"><h2>模型表现分析</h2>
+          <div class="history-subsection"><h3>按预测方向</h3><div class="history-panel">${historyTable(["预测类型","场次","命中","命中率"],directionRows)}</div></div>
+          <div class="history-subsection"><h3>按概率区间</h3><div class="history-panel">${historyTable(["模型预测概率","观测数","平均预测概率","实际命中率","校准偏差"],calibrationRows)}</div></div>
+          <div class="history-subsection"><h3>概率评分</h3><div class="score-metrics"><div class="metric-box"><strong>${analytics.brierScore.toFixed(3)}</strong><span>Brier Score · 有效样本17场</span></div><div class="metric-box"><strong>${analytics.logLoss.toFixed(3)}</strong><span>Log Loss · 有效样本17场</span></div></div><div class="empty-state" style="margin-top:8px">暂无市场概率样本，暂不展示市场评分或模型与市场差值。</div></div>
+          <div class="history-subsection"><h3>按联赛</h3><div class="empty-state">17场完整记录尚未补齐联赛字段，未根据球队名称推断联赛。</div></div>
+        </section>
+        <section class="history-section"><h2>比分分析</h2>
+          <div class="history-subsection"><h3>三个比分位置</h3><div class="history-panel">${historyTable(["类型","场次","命中","命中率","有效样本"],scoreRows)}<p class="trend-tooltip">长期三比分整体覆盖：${summary.scoreCoverage.hits}/${summary.scoreCoverage.total} · ${summary.scoreCoverage.rate}%</p></div></div>
+          <div class="history-subsection"><h3>实际比分分布</h3><div class="history-panel">${barsMarkup(distributionItems,analytics.validDetailedMatches)}</div></div>
+          <div class="history-subsection"><h3>比分预测偏差</h3><div class="score-metrics"><div class="metric-box"><strong>${analytics.homeMae.toFixed(2)}</strong><span>主队进球 MAE</span></div><div class="metric-box"><strong>${analytics.awayMae.toFixed(2)}</strong><span>客队进球 MAE</span></div><div class="metric-box"><strong>${analytics.scoreMae.toFixed(2)}</strong><span>比分 MAE</span></div><div class="metric-box"><strong>${analytics.totalGoalBias>=0?"+":""}${analytics.totalGoalBias.toFixed(2)}</strong><span>总进球偏差 · 负值为低估</span></div></div><p class="trend-tooltip">有效样本17场，小样本只用于观察，不代表长期稳定水平。</p></div>
+        </section>
+        <section class="history-section"><h2>数据完整性说明</h2><div class="history-panel"><ul class="integrity-list"><li>278场为已恢复记录，尚未完成去重。</li><li>方向约149场为按约75.8%与197场有效样本估算，不作为精确分子。</li><li>滚动30场与滚动100场均为样本不足，不绘制虚假曲线。</li><li>三比分、主推比分和概率评分均显示各自有效样本量。</li><li>本次排除字段不完整的逐场记录 ${analytics.excluded} 条。</li></ul></div></section>`;
+      document.querySelectorAll("[data-trend]").forEach(point => {
+        const show=()=>{ const [date,metric,result,rate]=point.dataset.trend.split("|"); document.getElementById("trendTooltip").textContent=`${date} · ${metric} · ${result} · ${rate}`; };
+        point.addEventListener("click",show); point.addEventListener("focus",show);
+      });
     }
     async function loadHistory() {
       try {
@@ -628,7 +749,7 @@
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         renderHistory(await response.json());
       } catch (error) {
-        document.getElementById("historySummary").innerHTML = `<h2>GUGU 历史档案 V1.0</h2><p>历史存档载入失败，请稍后重试。</p><div class="archive-warning">${error.message}</div>`;
+        document.getElementById("historyAnalytics").innerHTML = `<section class="history-section"><h2>核心成绩</h2><div class="empty-state">历史存档载入失败，请稍后重试。${error.message}</div></section>`;
       }
     }
     function openReview(review) {
