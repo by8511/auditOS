@@ -169,7 +169,7 @@
   <main class="app">
     <header class="topbar">
       <div class="topline">
-        <div class="brand"><div class="brand-logo">G</div><div><strong>Grogu原力</strong><span id="pageSubtitle">自动分析与复盘</span></div><span class="demo-badge">演示数据</span></div>
+        <div class="brand"><div class="brand-logo">G</div><div><strong>Grogu原力</strong><span id="pageSubtitle">自动分析与复盘</span></div><span class="demo-badge">赛前观点</span></div>
         <div class="top-actions">
           <button class="icon-btn" id="refreshButton" aria-label="刷新数据" title="刷新数据">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
@@ -182,8 +182,8 @@
     </header>
     <section class="page active" data-page="home">
       <div class="hero"><div class="hero-panel">
-        <div class="eyebrow">2026年12月2日 · 星期三</div><h1>今日竞彩足球赛前观点</h1>
-        <div class="hero-grid"><div class="hero-stat"><strong>18</strong><span>今日赛事</span></div><div class="hero-stat"><strong>12</strong><span>已分析</span></div><div class="hero-stat"><strong>8</strong><span>已锁定</span></div><div class="hero-stat"><strong>2</strong><span>异常</span></div></div>
+        <div class="eyebrow">2026年12月3日 · 星期四</div><h1>今日竞彩足球赛前观点</h1>
+        <div class="hero-grid"><div class="hero-stat"><strong>4</strong><span>今日赛事</span></div><div class="hero-stat"><strong>4</strong><span>已分析</span></div><div class="hero-stat"><strong>4</strong><span>已发布</span></div><div class="hero-stat"><strong>0</strong><span>异常</span></div></div>
         <div class="sync-line"><span>内容仅供参考，不构成投注建议。</span><span id="syncTime">10:42 更新</span></div>
       </div></div>
       <div class="content">
@@ -194,15 +194,15 @@
 
     <section class="page" data-page="matches">
       <div class="page-title"><h1>赛事</h1></div>
-      <div class="filters"><label class="filter"><span>比赛日期</span><select id="dateFilter"><option value="today">今天 · 12月2日</option><option value="tomorrow">明天 · 12月3日</option></select></label><label class="filter"><span>联赛</span><select id="leagueFilter"><option value="all">全部联赛</option><option>英超</option><option>德甲</option><option>法甲</option><option>意甲</option></select></label></div>
+      <div class="filters"><label class="filter"><span>比赛日期</span><select id="dateFilter"><option value="today">今天 · 12月3日</option><option value="tomorrow">明天 · 12月4日</option></select></label><label class="filter"><span>赛事</span><select id="leagueFilter"><option value="all">全部赛事</option><option>亚冠二级</option><option>英超</option><option>意大利杯</option><option>荷兰杯</option></select></label></div>
       <div class="segmented" id="statusSegments"><button class="segment active" data-filter="all">全部</button><button class="segment" data-filter="pending">待分析</button><button class="segment" data-filter="analyzed">已分析</button><button class="segment" data-filter="locked">已锁定</button><button class="segment" data-filter="finished">已完场</button></div>
       <div class="content"><div class="match-list" id="allMatches"></div><div class="empty" id="matchEmpty" hidden>没有符合条件的赛事</div></div>
     </section>
 
     <section class="page" data-page="reviews">
       <div class="page-title"><h1>复盘</h1></div>
-      <div class="review-summary"><h2>本周复盘</h2><div class="review-kpis"><div class="review-kpi"><b>7/11</b><span>方向命中</span></div><div class="review-kpi"><b>3/11</b><span>三比分覆盖</span></div><div class="review-kpi"><b>1/11</b><span>主推命中</span></div></div></div>
-      <div class="content"><div class="section-head"><div><h2>最近完场</h2></div></div><div class="match-list" id="reviewList"></div></div>
+      <div class="review-summary"><h2>12月2日批次 · V2.1</h2><div class="review-kpis"><div class="review-kpi"><b>10/11</b><span>方向命中</span></div><div class="review-kpi"><b>9/11</b><span>三比分覆盖</span></div><div class="review-kpi"><b>5/11</b><span>主推命中</span></div></div></div>
+      <div class="content"><div class="section-head"><div><h2>11场逐场复盘</h2></div></div><div class="match-list" id="reviewList"></div></div>
     </section>
 
     <section class="page" data-page="history">
@@ -232,17 +232,23 @@
 
   <script>
     const matches = [
-      { id:"m1", league:"英超", num:"周三001", time:"20:30", home:"阿森纳", away:"布伦特福德", status:"analyzed", lock:"待锁定", quality:"完整", direction:"主胜", probs:[62,22,16], scores:["2-0","2-1","3-1"], xg:[2.08,.84], model:"Grogu原力 v1.3", priority:true, note:"距自动锁定 18 分钟", stats:"近5场：主队 2.0 进球 / 0.8 失球；客队 1.2 / 1.6", market:"普通市场去水：58% / 24% / 18%", lineup:"预计首发已更新；官方首发尚未发布" },
-      { id:"m2", league:"德甲", num:"周三004", time:"22:30", home:"多特蒙德", away:"美因茨", status:"locked", lock:"已锁定", quality:"完整", direction:"主胜", probs:[54,25,21], scores:["2-1","1-0","3-1"], xg:[1.76,1.04], model:"Grogu原力 v1.3", priority:true, note:"19:58 已锁定", stats:"近5场：主队 1.8 进球 / 1.1 失球；客队 1.0 / 1.4", market:"普通市场去水：51% / 27% / 22%", lineup:"伤停已核对；官方首发尚未发布" },
-      { id:"m3", league:"法甲", num:"周三006", time:"23:00", home:"里尔", away:"摩纳哥", status:"analyzed", lock:"待审核", quality:"部分完整", direction:"客队不败", probs:[27,29,44], scores:["1-1","1-2","0-1"], xg:[1.17,1.54], model:"Grogu原力 v1.3", priority:false, note:"缺少一名球员状态确认", stats:"近5场数据完整；客队客场 xG 来源待二次核对", market:"普通市场去水：30% / 28% / 42%", lineup:"预计首发可用；1 条伤停信息待确认" },
-      { id:"m4", league:"意甲", num:"周三009", time:"03:45", home:"拉齐奥", away:"都灵", status:"pending", lock:"待分析", quality:"不完整", direction:"—", probs:[0,0,0], scores:["—","—","—"], xg:[0,0], model:"—", priority:false, note:"关键赔率缺失，禁止正式预测", stats:"球队统计已到达；关键市场赔率未到达", market:"暂无可靠数据", lineup:"伤停已更新；预计首发待获取" },
-      { id:"m5", league:"英超", num:"周三012", time:"04:00", home:"切尔西", away:"阿斯顿维拉", status:"locked", lock:"已锁定", quality:"完整", direction:"主队不败", probs:[45,28,27], scores:["1-1","2-1","1-0"], xg:[1.61,1.18], model:"Grogu原力 v1.3", priority:false, note:"21:15 已锁定", stats:"近5场和主客场样本均完整", market:"普通市场去水：43% / 29% / 28%", lineup:"预计首发已更新；官方首发尚未发布" },
-      { id:"m6", league:"英超", num:"周二003", time:"完场", home:"纽卡斯尔", away:"富勒姆", status:"finished", lock:"已复盘", quality:"完整", direction:"主胜", probs:[57,25,18], scores:["2-1","2-0","1-0"], xg:[1.89,.93], model:"Grogu原力 v1.3", priority:false, note:"实际比分 2-1", stats:"赛前数据快照完整", market:"锁定时市场去水：54% / 27% / 19%", lineup:"官方首发已归档" }
+      { id:"m1", league:"亚冠二级", num:"周四001", time:"18:00", home:"阿德莱德联", away:"巴吞联", status:"analyzed", lock:"观点已发布", quality:"公开数据", direction:"主队不败", probs:[50,25,25], scores:["2-1","1-1","2-2"], xg:[null,null], model:"Grogu原力 V2.1", priority:true, note:"12月3日赛前观点", stats:"阿德莱德联亚冠二级5场3胜2负，但近期防守波动；巴吞联近5场取得3胜。", market:"公开市场分歧较大，主队略占优势。", lineup:"官方首发尚未发布，观点基于赛前公开信息。" },
+      { id:"m2", league:"英超", num:"周四002", time:"04:00", home:"热刺", away:"富勒姆", status:"analyzed", lock:"观点已发布", quality:"公开数据", direction:"主胜", probs:[57,24,19], scores:["2-1","2-0","1-0"], xg:[null,null], model:"Grogu原力 V2.1", priority:true, note:"北京时间12月4日开赛", stats:"热刺整体实力和主场条件占优；富勒姆具备反击能力，平局是主要风险。", market:"公开市场偏向主胜，但让球方向优势有限。", lineup:"官方首发尚未发布，需防临场轮换。" },
+      { id:"m3", league:"意大利杯", num:"周四003", time:"04:00", home:"尤文图斯", away:"萨索洛", status:"analyzed", lock:"观点已发布", quality:"公开数据", direction:"主胜", probs:[68,20,12], scores:["2-0","1-0","3-0"], xg:[null,null], model:"Grogu原力 V2.1", priority:true, note:"北京时间12月4日开赛", stats:"尤文图斯阵容深度和主场条件明显占优；杯赛轮换是主要不确定性。", market:"公开市场明显偏向尤文图斯，低比分主胜集中。", lineup:"官方首发尚未发布，杯赛轮换需在开赛前复核。" },
+      { id:"m4", league:"荷兰杯", num:"周四004", time:"04:00", home:"阿贾克斯", away:"登博思", status:"analyzed", lock:"观点已发布", quality:"公开数据", direction:"主胜", probs:[82,11,7], scores:["3-0","2-0","3-1"], xg:[null,null], model:"Grogu原力 V2.1", priority:true, note:"北京时间12月4日开赛", stats:"双方级别和阵容实力差距明显；杯赛轮换可能影响净胜球。", market:"公开市场强烈偏向阿贾克斯，竞彩仅开放让球玩法。", lineup:"官方首发尚未发布，需关注阿贾克斯轮换幅度。" }
     ];
     const reviews = [
-      { match:"纽卡斯尔 — 富勒姆", meta:"英超 · 周二003", score:"2-1", direction:"主胜", hits:[true,true,true], fact:"主队在 63 分钟取得领先并保持到终场。", hypothesis:"主队进攻效率高于模型均值，但方向和主推比分均覆盖。" },
-      { match:"皇家社会 — 塞维利亚", meta:"西甲 · 周二005", score:"0-1", direction:"主队不败", hits:[false,false,false], fact:"客队 18 分钟进球，主队全场未能扳平。", hypothesis:"主队预期进球估计偏高；临场锋线缺阵影响可能被低估。" },
-      { match:"里昂 — 南特", meta:"法甲 · 周一002", score:"1-1", direction:"平局", hits:[true,true,false], fact:"双方各入一球，实际比分命中次选。", hypothesis:"平局概率校准较好，但主推 1-0 低估客队反击效率。" }
+      { match:"全北现代 — 大阪钢巴", meta:"12月2日 · 001", score:"1-0", direction:"主队不败", hits:[true,true,false], fact:"全北现代90分钟1-0取胜并完成零封，实际比分进入三比分组合。", hypothesis:"方向判断正确；主推排序高估了大阪钢巴的进球能力，后续需加强主客场防守效率权重。" },
+      { match:"勒沃库森 — 莱比锡", meta:"12月2日 · 002", score:"3-3", direction:"主队不败", hits:[true,false,false], fact:"90分钟战成3-3；加时赛后莱比锡5-4获胜，复盘只按90分钟统计。", hypothesis:"比分组合明显低估强强对话的进球上限，需要检查进攻期望和防守不确定性。" },
+      { match:"利物浦 — 桑德兰", meta:"12月2日 · 003", score:"2-1", direction:"主队不败", hits:[true,true,false], fact:"利物浦90分钟2-1取胜，次选比分覆盖。", hypothesis:"结果区间判断有效，但主推比分排序偏保守。" },
+      { match:"赫尔城 — 诺丁汉森林", meta:"12月2日 · 004", score:"1-1", direction:"客队不败", hits:[true,true,true], fact:"双方90分钟1-1战平，方向、三比分和主推全部命中。", hypothesis:"客队不败与低比分平局判断一致，本场无需调整。" },
+      { match:"切尔西 — 水晶宫", meta:"12月2日 · 005", score:"2-1", direction:"主队不败", hits:[true,true,true], fact:"切尔西90分钟2-1取胜，方向、三比分和主推全部命中。", hypothesis:"主场优势和一球胜出路径判断有效。" },
+      { match:"曼城 — 利兹联", meta:"12月2日 · 006", score:"2-0", direction:"主队不败", hits:[true,true,false], fact:"曼城90分钟2-0取胜，次选比分覆盖。", hypothesis:"方向与零封判断有效，但主推比分排序仍有优化空间。" },
+      { match:"法兰克福 — 多特蒙德", meta:"12月2日 · 007", score:"5-2", direction:"客队不败", hits:[false,false,false], fact:"法兰克福90分钟5-2大胜，是本批次唯一方向错误场次。", hypothesis:"杯赛轮换、防守人员配置和比赛波动被低估，需要单独复核杯赛强弱判断。" },
+      { match:"阿斯顿维拉 — 埃弗顿", meta:"12月2日 · 008", score:"2-1", direction:"主队不败", hits:[true,true,true], fact:"阿斯顿维拉90分钟2-1取胜，三项结果全部命中。", hypothesis:"主场优势与比分路径判断有效。" },
+      { match:"布伦特福德 — 阿森纳", meta:"12月2日 · 009", score:"1-1", direction:"客队不败", hits:[true,true,false], fact:"双方90分钟1-1战平，次选比分覆盖。", hypothesis:"客队不败判断正确，但主推排序低估了平局概率。" },
+      { match:"纽卡斯尔 — 曼联", meta:"12月2日 · 010", score:"2-1", direction:"主队不败", hits:[true,true,true], fact:"纽卡斯尔90分钟2-1取胜，三项结果全部命中。", hypothesis:"主场优势和一球胜出路径判断有效。" },
+      { match:"巴塞罗那 — 马竞", meta:"12月2日 · 011", score:"2-1", direction:"主队不败", hits:[true,true,true], fact:"巴塞罗那90分钟2-1取胜，三项结果全部命中。", hypothesis:"强强对话中的主场优势与比分路径判断有效。" }
     ];
 
     const sheet = document.getElementById("detailSheet");
@@ -255,7 +261,7 @@
     function chipClass(match) { if (match.status === "locked") return "green"; if (match.status === "pending") return "red"; return match.quality === "部分完整" ? "gold" : "blue"; }
     function matchMarkup(match) {
       const probabilities = match.probs.some(Boolean) ? `<div class="probabilities"><div class="prob"><b>${match.probs[0]}%</b><span>主胜</span></div><div class="prob"><b>${match.probs[1]}%</b><span>平局</span></div><div class="prob"><b>${match.probs[2]}%</b><span>客胜</span></div></div>` : `<div class="probabilities"><div class="prob" style="grid-column:1/-1"><b>数据不足</b><span>暂不生成正式预测</span></div></div>`;
-      return `<button class="match-card ${match.priority ? "priority" : ""}" data-match="${match.id}"><div class="match-top"><span class="league">${match.league}</span><span>${match.num} · ${match.time}</span></div><div class="teams"><div class="team"><b>${match.home}</b></div><span class="vs">VS</span><div class="team"><b>${match.away}</b></div></div><div class="prediction"><div class="direction"><span>模型方向</span><strong>${match.direction}</strong></div>${probabilities}</div><div class="card-foot"><div class="chips"><span class="chip ${chipClass(match)}">${match.lock}</span><span class="chip ${match.quality === "完整" ? "green" : match.quality === "部分完整" ? "gold" : "red"}">${match.quality}</span></div><span class="arrow">›</span></div></button>`;
+      return `<button class="match-card ${match.priority ? "priority" : ""}" data-match="${match.id}"><div class="match-top"><span class="league">${match.league}</span><span>${match.num} · ${match.time}</span></div><div class="teams"><div class="team"><b>${match.home}</b></div><span class="vs">VS</span><div class="team"><b>${match.away}</b></div></div><div class="prediction"><div class="direction"><span>模型方向</span><strong>${match.direction}</strong></div>${probabilities}</div><div class="card-foot"><div class="chips"><span class="chip ${chipClass(match)}">${match.lock}</span><span class="chip ${match.quality === "完整" ? "green" : match.quality === "部分完整" ? "gold" : match.quality === "公开数据" ? "blue" : "red"}">${match.quality}</span></div><span class="arrow">›</span></div></button>`;
     }
     function renderHome() { document.getElementById("homeMatches").innerHTML = matches.filter(m => m.priority).map(matchMarkup).join(""); bindMatches(); }
     function renderMatches() {
@@ -279,11 +285,11 @@
       <div class="detail-block"><h3>球队数据</h3><div class="detail-item"><b>统计摘要</b><span>${match.stats}</span></div></div>
       <div class="detail-block"><h3>阵容与赛事因素</h3><div class="detail-item"><b>确认状态</b><span>${match.lineup}</span></div></div>
       <div class="detail-block"><h3>市场概率</h3><div class="detail-item"><b>普通市场</b><span>${match.market}</span></div><div class="detail-item"><b>竞彩官方</b><span>授权数据源待确认</span></div></div>
-      <div class="detail-block"><h3>Grogu原力 最终预测</h3><div class="prediction" style="margin-bottom:10px"><div class="direction"><span>预测方向</span><strong>${match.direction}</strong></div><div class="probabilities"><div class="prob"><b>${match.probs[0] || "—"}${match.probs[0] ? "%":""}</b><span>主胜</span></div><div class="prob"><b>${match.probs[1] || "—"}${match.probs[1] ? "%":""}</b><span>平局</span></div><div class="prob"><b>${match.probs[2] || "—"}${match.probs[2] ? "%":""}</b><span>客胜</span></div></div></div><div class="score-picks"><div class="score-pick"><span>主推</span><b>${match.scores[0]}</b></div><div class="score-pick"><span>次选</span><b>${match.scores[1]}</b></div><div class="score-pick"><span>进取</span><b>${match.scores[2]}</b></div></div><div class="detail-item" style="margin-top:7px"><b>预期进球</b><span>${match.xg[0] || "—"} / ${match.xg[1] || "—"}</span></div></div>
+      <div class="detail-block"><h3>Grogu原力 赛前观点</h3><div class="prediction" style="margin-bottom:10px"><div class="direction"><span>预测方向</span><strong>${match.direction}</strong></div><div class="probabilities"><div class="prob"><b>${match.probs[0] || "—"}${match.probs[0] ? "%":""}</b><span>主胜</span></div><div class="prob"><b>${match.probs[1] || "—"}${match.probs[1] ? "%":""}</b><span>平局</span></div><div class="prob"><b>${match.probs[2] || "—"}${match.probs[2] ? "%":""}</b><span>客胜</span></div></div></div><div class="score-picks"><div class="score-pick"><span>主推</span><b>${match.scores[0]}</b></div><div class="score-pick"><span>次选</span><b>${match.scores[1]}</b></div><div class="score-pick"><span>进取</span><b>${match.scores[2]}</b></div></div></div>
       <div class="detail-block"><h3>投注价值</h3><div class="detail-item"><b>EV</b><span>无已验证的对应玩法赔率，不展示虚构 EV</span></div></div>`;
       sheet.classList.add("open"); sheet.setAttribute("aria-hidden","false");
     }
-    function openReview(review) { sheetTitle.textContent = review.match; sheetMeta.textContent = `${review.meta} · 实际比分 ${review.score}`; sheetBody.innerHTML = `<div class="detail-block"><h3>固定复盘结果</h3><div class="hit-grid"><div class="hit ${review.hits[0] ? "yes":"no"}"><b>方向</b><span>${review.hits[0] ? "命中":"未中"}</span></div><div class="hit ${review.hits[1] ? "yes":"no"}"><b>三比分</b><span>${review.hits[1] ? "覆盖":"未覆盖"}</span></div><div class="hit ${review.hits[2] ? "yes":"no"}"><b>主推</b><span>${review.hits[2] ? "命中":"未中"}</span></div></div></div><div class="detail-block"><h3>已确认事实</h3><p style="margin:0;color:#465048">${review.fact}</p></div><div class="detail-block"><h3>原因推测</h3><p style="margin:0;color:#465048">${review.hypothesis}</p></div>`; sheet.classList.add("open"); sheet.setAttribute("aria-hidden","false"); }
+    function openReview(review) { sheetTitle.textContent = review.match; sheetMeta.textContent = `${review.meta} · 实际比分 ${review.score}`; sheetBody.innerHTML = `<div class="detail-block"><h3>固定复盘结果</h3><div class="hit-grid"><div class="hit ${review.hits[0] ? "yes":"no"}"><b>方向</b><span>${review.hits[0] ? "命中":"未中"}</span></div><div class="hit ${review.hits[1] ? "yes":"no"}"><b>三比分</b><span>${review.hits[1] ? "覆盖":"未覆盖"}</span></div><div class="hit ${review.hits[2] ? "yes":"no"}"><b>主推</b><span>${review.hits[2] ? "命中":"未中"}</span></div></div></div><div class="detail-block"><h3>关键事件</h3><p style="margin:0;color:#465048">${review.fact}</p></div><div class="detail-block"><h3>赛后分析</h3><p style="margin:0;color:#465048">${review.hypothesis}</p></div>`; sheet.classList.add("open"); sheet.setAttribute("aria-hidden","false"); }
     function navigate(page) { document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.dataset.page === page)); document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.nav === page)); document.getElementById("pageSubtitle").textContent = pageNames[page]; window.scrollTo({top:0,behavior:"smooth"}); }
     document.querySelectorAll("[data-nav]").forEach(button => button.addEventListener("click", () => navigate(button.dataset.nav)));
     document.getElementById("closeSheet").onclick = () => { sheet.classList.remove("open"); sheet.setAttribute("aria-hidden","true"); };
