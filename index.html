@@ -156,34 +156,11 @@
     .archive-kpi b { display:block; font:900 18px var(--mono); }
     .archive-kpi span { display:block; margin-top:4px; color:rgba(255,255,255,.68); font-size:8px; }
     .archive-warning { margin-top:10px; padding:9px; border-radius:6px; color:#734f13; background:#fff3d6; font-size:10px; font-weight:700; }
-    .archive-list { display:grid; gap:8px; }
-    .archive-card { width:100%; padding:11px 12px; text-align:left; border:1px solid var(--line); border-radius:8px; background:#fff; }
-    .archive-card.verified { border-left:4px solid var(--green); }
-    .archive-card.pending_verification { border-left:4px solid var(--gold); }
-    .archive-card.partial, .archive-card.cumulative_only, .archive-card.summary_only { border-left:4px solid #aeb5b0; }
-    .archive-card-head { display:flex; align-items:center; justify-content:space-between; gap:8px; }
-    .archive-card-head b { font-size:14px; font-weight:900; }
-    .archive-card p { margin:7px 0 0; color:var(--muted); font-size:9px; }
-    .archive-metrics { display:grid; grid-template-columns:repeat(3,1fr); gap:5px; margin-top:9px; }
-    .archive-metric { padding:6px 3px; text-align:center; border-radius:5px; background:var(--surface-2); }
-    .archive-metric b { display:block; font:800 12px var(--mono); }
-    .archive-metric span { display:block; margin-top:2px; color:var(--muted); font-size:7px; }
-    .status-pill { padding:3px 6px; border-radius:4px; font-size:8px; font-weight:900; }
-    .status-pill.verified { color:var(--green); background:var(--green-soft); }
-    .status-pill.pending_verification { color:var(--gold); background:var(--gold-soft); }
-    .status-pill.partial, .status-pill.cumulative_only, .status-pill.summary_only { color:#69716c; background:#eef0ee; }
-    .rules-grid { display:grid; gap:6px; }
-    .rule-row { display:grid; grid-template-columns:88px 1fr; gap:8px; padding:9px 10px; border:1px solid var(--line); border-radius:7px; background:#fff; }
-    .rule-row b { font-size:10px; font-weight:900; }
-    .rule-row span { color:var(--muted); font-size:10px; }
     .analysis-flow { display:grid; gap:7px; }
     .analysis-step { display:grid; grid-template-columns:28px 1fr; gap:9px; padding:9px; border:1px solid #e2e7e3; border-radius:7px; background:#fbfcfb; }
     .analysis-step em { width:28px; height:28px; display:grid; place-items:center; border-radius:50%; color:#fff; background:var(--green); font:800 10px var(--mono); font-style:normal; }
     .analysis-step b { display:block; font-size:11px; font-weight:900; }
     .analysis-step p { margin:3px 0 0; color:#4f5952; font-size:10px; }
-    .history-match-list { display:grid; gap:6px; }
-    .history-match-row { padding:9px; border:1px solid var(--line); border-radius:7px; background:#fff; }
-    .history-match-row .result-line { margin:6px 0; }
     .disclaimer { margin-top: 28px; padding: 22px 14px 32px; border-top: 1px solid var(--line); background: #eef2ee; }
     .disclaimer h2 { margin: 0 0 11px; font-size: 17px; }
     .disclaimer p { margin: 0 0 9px; color: #5d6760; font-size: 9px; line-height: 1.75; }
@@ -298,12 +275,6 @@
     <section class="page" data-page="history">
       <div class="page-title"><h1>历史</h1></div>
       <div class="archive-summary" id="historySummary"><h2>GUGU 历史档案 V1.0</h2><p>正在载入可审计历史记录…</p></div>
-      <div class="content">
-        <div class="section-head"><div><h2>批次档案</h2></div></div>
-        <div class="archive-list" id="historyBatchList"><div class="empty">正在载入历史档案</div></div>
-        <div class="section-head"><div><h2>固定复盘规则</h2></div></div>
-        <div class="rules-grid" id="historyRules"></div>
-      </div>
     </section>
 
     <section class="page" data-page="settings">
@@ -352,7 +323,6 @@
     const sheetBody = document.getElementById("sheetBody");
     const pageNames = { home:"自动分析与复盘", matches:"今日赛事", reviews:"赛后复盘", history:"历史表现", settings:"系统设置" };
     let currentFilter = "all";
-    let historyArchive = null;
 
     function chipClass(match) { if (match.status === "locked") return "green"; if (match.status === "pending") return "red"; return match.quality === "部分完整" ? "gold" : "blue"; }
     function directionProbability(match) {
@@ -427,25 +397,10 @@
       <div class="detail-block"><h3>投注价值</h3><div class="detail-item"><b>EV</b><span>无已验证的对应玩法赔率，不展示虚构 EV</span></div></div>`;
       sheet.classList.add("open"); sheet.setAttribute("aria-hidden","false");
     }
-    function metricText(metric) { return metric ? `${metric.hits ?? "约"}/${metric.total}` : "缺失"; }
     function renderHistory(archive) {
-      historyArchive = archive;
       const detailedCount = archive.detailedBatches.length;
       const verifiedCount = archive.batches.filter(batch => batch.status === "verified").length;
       document.getElementById("historySummary").innerHTML = `<h2>${archive.title}</h2><p>截至 ${archive.asOf} · 只追加、不覆盖 · 不合并可能重复批次</p><div class="archive-kpis"><div class="archive-kpi"><b>${archive.batches.length}</b><span>已恢复批次</span></div><div class="archive-kpi"><b>${detailedCount}</b><span>逐场完整批次</span></div><div class="archive-kpi"><b>${verifiedCount}</b><span>逐场已核实</span></div></div><div class="archive-warning">${archive.warnings[3]}</div>`;
-      document.getElementById("historyBatchList").innerHTML = archive.batches.map(batch => `<button class="archive-card ${batch.status}" data-history-batch="${batch.id}"><div class="archive-card-head"><b>${batch.label}</b><span class="status-pill ${batch.status}">${batch.statusLabel}</span></div><div class="archive-metrics"><div class="archive-metric"><b>${metricText(batch.direction)}</b><span>方向</span></div><div class="archive-metric"><b>${metricText(batch.scoreCoverage)}</b><span>三比分</span></div><div class="archive-metric"><b>${metricText(batch.primaryScore)}</b><span>主推</span></div></div><p>${batch.matches}场 · ${batch.note}</p></button>`).join("");
-      document.getElementById("historyRules").innerHTML = archive.rules.map(rule => `<div class="rule-row"><b>${rule.name}</b><span>${rule.standard}</span></div>`).join("");
-      document.querySelectorAll("[data-history-batch]").forEach(button => button.onclick = () => openHistoryBatch(button.dataset.historyBatch));
-    }
-    function openHistoryBatch(batchId) {
-      const batch = historyArchive.batches.find(item => item.id === batchId);
-      const detailed = historyArchive.detailedBatches.find(item => item.id === batchId);
-      sheetTitle.textContent = batch.label;
-      sheetMeta.textContent = `${batch.matches}场 · ${batch.statusLabel}`;
-      const summary = `<div class="detail-block"><h3>批次统计</h3><div class="hit-grid"><div class="hit ${batch.direction ? "yes":"no"}"><b>方向</b><span>${metricText(batch.direction)}</span></div><div class="hit ${batch.scoreCoverage ? "yes":"no"}"><b>三比分</b><span>${metricText(batch.scoreCoverage)}</span></div><div class="hit ${batch.primaryScore ? "yes":"no"}"><b>主推</b><span>${metricText(batch.primaryScore)}</span></div></div><p style="margin:10px 0 0;color:#59635d;font-size:10px">${batch.note}</p></div>`;
-      const details = detailed ? `<div class="detail-block"><h3>逐场记录</h3><p style="margin:0 0 9px;color:#8f6114;font-size:9px;font-weight:800">${detailed.auditNote}</p><div class="history-match-list">${detailed.matches.map(match => `<div class="history-match-row"><div class="match-top"><span class="league">${match.number}</span><span>${match.direction}</span></div><div class="result-line"><b>${match.home}</b><span class="score">${match.result}</span><b>${match.away}</b></div><div class="score-preview"><div class="score-mini primary"><span>主推</span><b>${match.scores[0]}</b></div><div class="score-mini"><span>次选</span><b>${match.scores[1]}</b></div><div class="score-mini"><span>进取</span><b>${match.scores[2]}</b></div></div><div class="hit-grid" style="margin-top:6px"><div class="hit ${match.hits[0] ? "yes":"no"}"><b>方向</b><span>${match.hits[0] ? "命中":"未中"}</span></div><div class="hit ${match.hits[1] ? "yes":"no"}"><b>三比分</b><span>${match.hits[1] ? "覆盖":"未覆盖"}</span></div><div class="hit ${match.hits[2] ? "yes":"no"}"><b>主推</b><span>${match.hits[2] ? "命中":"未中"}</span></div></div></div>`).join("")}</div></div>` : `<div class="detail-block"><h3>逐场记录</h3><p style="margin:0;color:#69736d">当前仅恢复批次汇总，缺少完整逐场预测与赛果对应表。</p></div>`;
-      sheetBody.innerHTML = summary + details;
-      sheet.classList.add("open"); sheet.setAttribute("aria-hidden","false");
     }
     async function loadHistory() {
       try {
@@ -453,7 +408,7 @@
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         renderHistory(await response.json());
       } catch (error) {
-        document.getElementById("historyBatchList").innerHTML = `<div class="empty">历史档案载入失败，请从已部署网站访问。<br><small>${error.message}</small></div>`;
+        document.getElementById("historySummary").innerHTML = `<h2>GUGU 历史档案 V1.0</h2><p>历史存档载入失败，请稍后重试。</p><div class="archive-warning">${error.message}</div>`;
       }
     }
     function openReview(review) { sheetTitle.textContent = review.match; sheetMeta.textContent = `${review.meta} · 实际比分 ${review.score}`; sheetBody.innerHTML = `<div class="detail-block"><h3>固定复盘结果</h3><div class="hit-grid"><div class="hit ${review.hits[0] ? "yes":"no"}"><b>方向</b><span>${review.hits[0] ? "命中":"未中"}</span></div><div class="hit ${review.hits[1] ? "yes":"no"}"><b>三比分</b><span>${review.hits[1] ? "覆盖":"未覆盖"}</span></div><div class="hit ${review.hits[2] ? "yes":"no"}"><b>主推</b><span>${review.hits[2] ? "命中":"未中"}</span></div></div></div><div class="detail-block"><h3>关键事件</h3><p style="margin:0;color:#465048">${review.fact}</p></div><div class="detail-block"><h3>赛后分析</h3><p style="margin:0;color:#465048">${review.hypothesis}</p></div>`; sheet.classList.add("open"); sheet.setAttribute("aria-hidden","false"); }
