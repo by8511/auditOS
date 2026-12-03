@@ -68,22 +68,30 @@
     .status-card.warn { border-color:#e9cf98; background:var(--gold-soft); }
     .status-card.bad { border-color:#efbbb7; background:var(--red-soft); }
     .match-list { display: grid; gap: 9px; }
-    .match-card { width: 100%; padding: 12px; text-align: left; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); box-shadow: 0 5px 14px rgba(21,26,23,.035); }
-    .match-card.priority { border-color:#93cbb3; background:linear-gradient(180deg,#fff,#f4fbf7); }
+    .match-card { width: 100%; padding: 12px; text-align: left; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); box-shadow: 0 5px 14px rgba(21,26,23,.035); }
+    .match-card.priority { border:2px solid #83bea1; background:linear-gradient(180deg,#fff,#f4fbf7); box-shadow:0 8px 20px rgba(13,107,76,.09); }
     .match-top { display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:10px; color:var(--muted); }
     .league { color:var(--green); font-weight:900; }
+    .priority-rank { color:var(--green); font-weight:900; }
     .teams { display:grid; grid-template-columns:1fr 40px 1fr; align-items:center; gap:6px; margin:12px 0 10px; text-align:center; }
-    .team b { display:block; font-size:15px; }
+    .team b { display:block; font-size:15px; font-weight:900; }
     .team span { display:block; margin-top:3px; color:var(--muted); font-size:9px; }
     .vs { color:#929a95; font:10px var(--mono); }
-    .prediction { display:grid; grid-template-columns:85px 1fr; gap:9px; align-items:stretch; }
+    .prediction { display:grid; grid-template-columns:96px 1fr; gap:9px; align-items:stretch; }
     .direction { border-radius:6px; background:#15231c; color:#fff; padding:9px; }
     .direction span { display:block; font-size:9px; color:rgba(255,255,255,.63); }
-    .direction strong { display:block; margin-top:4px; font-size:17px; }
+    .direction strong { display:block; margin-top:4px; font-size:16px; white-space:nowrap; }
     .probabilities { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; }
     .prob { border:1px solid var(--line); border-radius:6px; padding:7px 3px; text-align:center; background:var(--surface-2); }
     .prob b { display:block; font:14px var(--mono); }
     .prob span { display:block; margin-top:3px; font-size:8px; color:var(--muted); }
+    .score-preview { display:grid; grid-template-columns:repeat(3,1fr); gap:5px; margin-top:9px; }
+    .score-mini { padding:7px 4px; border:1px solid var(--line); border-radius:6px; text-align:center; background:#edf4ef; }
+    .score-mini span { display:block; color:var(--muted); font-size:8px; }
+    .score-mini b { display:block; margin-top:2px; font:800 14px var(--mono); }
+    .score-mini.primary { color:#fff; border-color:var(--green); background:var(--green); }
+    .score-mini.primary span { color:rgba(255,255,255,.72); }
+    .focus-badge { padding:4px 7px; border:1px solid #b8decd; border-radius:5px; color:var(--green); background:var(--green-soft); font-size:9px; font-weight:900; }
     .card-foot { margin-top:10px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
     .chips { display:flex; flex-wrap:wrap; gap:5px; }
     .chip { padding:3px 6px; border-radius:4px; border:1px solid var(--line); font-size:9px; font-weight:800; }
@@ -108,27 +116,56 @@
     .review-kpi { padding:8px; border:1px solid rgba(255,255,255,.12); border-radius:6px; background:rgba(255,255,255,.09); }
     .review-kpi b { display:block; font:17px var(--mono); }
     .review-kpi span { font-size:9px; color:rgba(255,255,255,.66); }
-    .review-card { padding:12px; border:1px solid var(--line); border-radius:8px; background:#fff; }
+    .review-card { padding:12px; border:1px solid var(--line); border-radius:9px; background:#fff; }
+    .review-card.all-hit { border:2px solid var(--red); background:var(--red-soft); box-shadow:0 7px 17px rgba(186,47,40,.12); }
+    .review-card.partial-hit { border-left:4px solid var(--red); background:linear-gradient(90deg,#fff4f3,#fff 45%); }
+    .review-card.all-miss { color:#727a75; border-color:#d2d7d3; background:#f3f5f3; }
     .result-line { display:flex; align-items:center; justify-content:center; gap:14px; margin:10px 0; }
     .result-line b { font-size:14px; }
-    .score { font:700 24px var(--mono); }
+    .score { font:900 24px var(--mono); }
+    .review-card.all-hit .score, .review-card.partial-hit .score { color:var(--red); }
     .hit-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
     .hit { padding:8px 4px; border-radius:6px; text-align:center; background:var(--surface-2); border:1px solid var(--line); }
     .hit b { display:block; font-size:11px; }
     .hit span { display:block; margin-top:3px; font-size:9px; }
-    .hit.yes { color:var(--green); background:var(--green-soft); border-color:#b8decd; }
-    .hit.no { color:var(--red); background:var(--red-soft); border-color:#f0aaa6; }
-    .history-grid { padding:14px; display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-    .metric-card { padding:12px; border:1px solid var(--line); border-radius:8px; background:#fff; }
-    .metric-card.hero-metric { grid-column:1/-1; color:#fff; background:#14251d; border-color:#14251d; }
-    .metric-card span { display:block; color:var(--muted); font-size:10px; }
-    .metric-card.hero-metric span { color:rgba(255,255,255,.66); }
-    .metric-card b { display:block; margin-top:6px; font:22px var(--mono); }
-    .metric-card small { display:block; margin-top:4px; color:var(--muted); }
-    .metric-card.hero-metric small { color:rgba(255,255,255,.63); }
-    .chart { height:120px; padding:10px; display:flex; align-items:flex-end; gap:7px; border:1px solid var(--line); border-radius:8px; background:#fff; }
-    .chart-col { flex:1; text-align:center; font-size:8px; color:var(--muted); }
-    .chart-bar { width:100%; background:var(--green); border-radius:3px 3px 0 0; min-height:8px; margin-bottom:5px; }
+    .hit.yes { color:var(--red); background:var(--red-soft); border-color:#e38a85; font-weight:900; }
+    .hit.no { color:#747d77; background:#f1f3f1; border-color:#d6dbd7; }
+    .archive-summary { margin:14px; padding:14px; color:#fff; border-radius:9px; background:#14251d; }
+    .archive-summary h2 { margin:0; font-size:18px; }
+    .archive-summary p { margin:6px 0 0; color:rgba(255,255,255,.7); font-size:10px; }
+    .archive-kpis { display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin-top:12px; }
+    .archive-kpi { padding:9px; border:1px solid rgba(255,255,255,.13); border-radius:6px; background:rgba(255,255,255,.08); }
+    .archive-kpi b { display:block; font:900 18px var(--mono); }
+    .archive-kpi span { display:block; margin-top:4px; color:rgba(255,255,255,.68); font-size:8px; }
+    .archive-warning { margin-top:10px; padding:9px; border-radius:6px; color:#734f13; background:#fff3d6; font-size:10px; font-weight:700; }
+    .archive-list { display:grid; gap:8px; }
+    .archive-card { width:100%; padding:11px 12px; text-align:left; border:1px solid var(--line); border-radius:8px; background:#fff; }
+    .archive-card.verified { border-left:4px solid var(--green); }
+    .archive-card.pending_verification { border-left:4px solid var(--gold); }
+    .archive-card.partial, .archive-card.cumulative_only, .archive-card.summary_only { border-left:4px solid #aeb5b0; }
+    .archive-card-head { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .archive-card-head b { font-size:14px; font-weight:900; }
+    .archive-card p { margin:7px 0 0; color:var(--muted); font-size:9px; }
+    .archive-metrics { display:grid; grid-template-columns:repeat(3,1fr); gap:5px; margin-top:9px; }
+    .archive-metric { padding:6px 3px; text-align:center; border-radius:5px; background:var(--surface-2); }
+    .archive-metric b { display:block; font:800 12px var(--mono); }
+    .archive-metric span { display:block; margin-top:2px; color:var(--muted); font-size:7px; }
+    .status-pill { padding:3px 6px; border-radius:4px; font-size:8px; font-weight:900; }
+    .status-pill.verified { color:var(--green); background:var(--green-soft); }
+    .status-pill.pending_verification { color:var(--gold); background:var(--gold-soft); }
+    .status-pill.partial, .status-pill.cumulative_only, .status-pill.summary_only { color:#69716c; background:#eef0ee; }
+    .rules-grid { display:grid; gap:6px; }
+    .rule-row { display:grid; grid-template-columns:88px 1fr; gap:8px; padding:9px 10px; border:1px solid var(--line); border-radius:7px; background:#fff; }
+    .rule-row b { font-size:10px; font-weight:900; }
+    .rule-row span { color:var(--muted); font-size:10px; }
+    .analysis-flow { display:grid; gap:7px; }
+    .analysis-step { display:grid; grid-template-columns:28px 1fr; gap:9px; padding:9px; border:1px solid #e2e7e3; border-radius:7px; background:#fbfcfb; }
+    .analysis-step em { width:28px; height:28px; display:grid; place-items:center; border-radius:50%; color:#fff; background:var(--green); font:800 10px var(--mono); font-style:normal; }
+    .analysis-step b { display:block; font-size:11px; font-weight:900; }
+    .analysis-step p { margin:3px 0 0; color:#4f5952; font-size:10px; }
+    .history-match-list { display:grid; gap:6px; }
+    .history-match-row { padding:9px; border:1px solid var(--line); border-radius:7px; background:#fff; }
+    .history-match-row .result-line { margin:6px 0; }
     .settings-group { margin-top:12px; border:1px solid var(--line); border-radius:8px; background:#fff; overflow:hidden; }
     .setting { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:54px; padding:10px 12px; border-bottom:1px solid var(--line); }
     .setting:last-child { border-bottom:0; }
@@ -187,7 +224,7 @@
         <div class="sync-line"><span>内容仅供参考，不构成投注建议。</span><span id="syncTime">10:42 更新</span></div>
       </div></div>
       <div class="content">
-        <div class="section-head"><div><h2>重点赛事</h2></div><button class="mini-link" data-nav="matches">全部赛事</button></div>
+        <div class="section-head"><div><h2>重点赛事</h2></div><div><span class="focus-badge" id="focusCount">概率最高 2 场</span><button class="mini-link" data-nav="matches">全部赛事</button></div></div>
         <div class="match-list" id="homeMatches"></div>
       </div>
     </section>
@@ -207,13 +244,18 @@
 
     <section class="page" data-page="history">
       <div class="page-title"><h1>历史</h1></div>
-      <div class="history-grid"><div class="metric-card hero-metric"><span>有效完赛样本</span><b>128 / 136</b><small>8 场延期、取消或数据不足未计入分母</small></div><div class="metric-card"><span>方向命中率</span><b>61.7%</b><small>79 / 128</small></div><div class="metric-card"><span>三比分覆盖率</span><b>27.3%</b><small>35 / 128</small></div><div class="metric-card"><span>主推比分</span><b>10.2%</b><small>13 / 128</small></div><div class="metric-card"><span>Brier Score</span><b>0.184</b><small>越低越好</small></div></div>
-      <div class="content"><div class="section-head"><div><h2>概率校准</h2></div></div><div class="chart"><div class="chart-col"><div class="chart-bar" style="height:22%"></div>0–20</div><div class="chart-col"><div class="chart-bar" style="height:38%"></div>20–40</div><div class="chart-col"><div class="chart-bar" style="height:53%"></div>40–60</div><div class="chart-col"><div class="chart-bar" style="height:71%"></div>60–80</div><div class="chart-col"><div class="chart-bar" style="height:88%"></div>80–100</div></div><div class="section-head"><div><h2>按模型版本</h2></div></div><div class="settings-group"><div class="setting"><div><b>Grogu原力 v1.3</b><span>92 个有效样本</span></div><div class="setting-value">63.0%</div></div><div class="setting"><div><b>Grogu原力 v1.2</b><span>36 个有效样本</span></div><div class="setting-value">58.3%</div></div></div></div>
+      <div class="archive-summary" id="historySummary"><h2>GUGU 历史档案 V1.0</h2><p>正在载入可审计历史记录…</p></div>
+      <div class="content">
+        <div class="section-head"><div><h2>批次档案</h2></div></div>
+        <div class="archive-list" id="historyBatchList"><div class="empty">正在载入历史档案</div></div>
+        <div class="section-head"><div><h2>固定复盘规则</h2></div></div>
+        <div class="rules-grid" id="historyRules"></div>
+      </div>
     </section>
 
     <section class="page" data-page="settings">
       <div class="page-title"><h1>设置</h1></div>
-      <div class="content"><div class="section-head"><div><h2>预测设置</h2></div></div><div class="settings-group"><div class="setting"><div><b>当前模型</b><span>历史版本不可修改</span></div><div class="setting-value">Grogu原力 v1.3</div></div><div class="setting"><div><b>自动锁定</b><span>开赛前 30 分钟</span></div><button class="toggle on" aria-label="切换自动锁定"><i></i></button></div><div class="setting"><div><b>最低数据质量</b><span>关键字段缺失时不锁定</span></div><div class="setting-value">完整</div></div></div>
+      <div class="content"><div class="section-head"><div><h2>预测设置</h2></div></div><div class="settings-group"><div class="setting"><div><b>当前模型</b><span>历史版本不可修改</span></div><div class="setting-value">Grogu原力 V2.1</div></div><div class="setting"><div><b>自动锁定</b><span>开赛前 30 分钟</span></div><button class="toggle on" aria-label="切换自动锁定"><i></i></button></div><div class="setting"><div><b>最低数据质量</b><span>关键字段缺失时不锁定</span></div><div class="setting-value">完整</div></div></div>
         <div class="section-head"><div><h2>自动任务</h2></div></div><div class="settings-group"><div class="setting"><div><b>赛事同步</b><span>最近成功 10:40</span></div><span class="chip green">正常</span></div><div class="setting"><div><b>赔率更新</b><span>最近成功 10:42</span></div><span class="chip green">正常</span></div><div class="setting"><div><b>阵容更新</b><span>2 场数据延迟</span></div><span class="chip gold">注意</span></div><div class="setting"><div><b>赛果轮询</b><span>等待 3 场完场</span></div><span class="chip blue">运行中</span></div></div>
         <div class="section-head"><div><h2>数据源</h2></div></div><div class="settings-group"><div class="setting"><div><b>竞彩官方数据</b><span>授权与稳定接口待确认</span></div><span class="chip red">阻断</span></div><div class="setting"><div><b>普通市场赔率</b><span>候选源待真实 Key 验证</span></div><span class="chip gold">验证中</span></div><div class="setting"><div><b>球队统计/阵容</b><span>供应商覆盖率待评估</span></div><span class="chip gold">验证中</span></div></div>
       </div>
@@ -257,37 +299,90 @@
     const sheetBody = document.getElementById("sheetBody");
     const pageNames = { home:"自动分析与复盘", matches:"今日赛事", reviews:"赛后复盘", history:"历史表现", settings:"系统设置" };
     let currentFilter = "all";
+    let historyArchive = null;
 
     function chipClass(match) { if (match.status === "locked") return "green"; if (match.status === "pending") return "red"; return match.quality === "部分完整" ? "gold" : "blue"; }
-    function matchMarkup(match) {
-      const probabilities = match.probs.some(Boolean) ? `<div class="probabilities"><div class="prob"><b>${match.probs[0]}%</b><span>主胜</span></div><div class="prob"><b>${match.probs[1]}%</b><span>平局</span></div><div class="prob"><b>${match.probs[2]}%</b><span>客胜</span></div></div>` : `<div class="probabilities"><div class="prob" style="grid-column:1/-1"><b>数据不足</b><span>暂不生成正式预测</span></div></div>`;
-      return `<button class="match-card ${match.priority ? "priority" : ""}" data-match="${match.id}"><div class="match-top"><span class="league">${match.league}</span><span>${match.num} · ${match.time}</span></div><div class="teams"><div class="team"><b>${match.home}</b></div><span class="vs">VS</span><div class="team"><b>${match.away}</b></div></div><div class="prediction"><div class="direction"><span>模型方向</span><strong>${match.direction}</strong></div>${probabilities}</div><div class="card-foot"><div class="chips"><span class="chip ${chipClass(match)}">${match.lock}</span><span class="chip ${match.quality === "完整" ? "green" : match.quality === "部分完整" ? "gold" : match.quality === "公开数据" ? "blue" : "red"}">${match.quality}</span></div><span class="arrow">›</span></div></button>`;
+    function directionProbability(match) {
+      if (match.direction === "主队不败") return match.probs[0] + match.probs[1];
+      if (match.direction === "客队不败") return match.probs[1] + match.probs[2];
+      if (match.direction === "主胜") return match.probs[0];
+      if (match.direction === "平局") return match.probs[1];
+      if (match.direction === "客胜") return match.probs[2];
+      return Math.max(...match.probs);
     }
-    function renderHome() { document.getElementById("homeMatches").innerHTML = matches.filter(m => m.priority).map(matchMarkup).join(""); bindMatches(); }
+    function focusMatches() {
+      const count = Math.min(matches.length, Math.max(2, Math.ceil(matches.length * .4)));
+      return [...matches].sort((a,b) => directionProbability(b) - directionProbability(a)).slice(0,count);
+    }
+    function matchMarkup(match, options = {}) {
+      const focused = Boolean(options.focused);
+      const rank = options.rank || 0;
+      const probabilities = match.probs.some(Boolean) ? `<div class="probabilities"><div class="prob"><b>${match.probs[0]}%</b><span>主胜</span></div><div class="prob"><b>${match.probs[1]}%</b><span>平局</span></div><div class="prob"><b>${match.probs[2]}%</b><span>客胜</span></div></div>` : `<div class="probabilities"><div class="prob" style="grid-column:1/-1"><b>数据不足</b><span>暂不生成正式预测</span></div></div>`;
+      const scorePreview = `<div class="score-preview"><div class="score-mini primary"><span>主推</span><b>${match.scores[0]}</b></div><div class="score-mini"><span>次选</span><b>${match.scores[1]}</b></div><div class="score-mini"><span>进取</span><b>${match.scores[2]}</b></div></div>`;
+      const rankLabel = focused ? `<span class="priority-rank">重点 ${rank} · ${directionProbability(match)}%</span>` : `<span>${match.time}</span>`;
+      return `<button class="match-card ${focused ? "priority" : ""}" data-match="${match.id}"><div class="match-top"><span class="league">${match.league} · ${match.num}</span>${rankLabel}</div><div class="teams"><div class="team"><b>${match.home}</b></div><span class="vs">VS</span><div class="team"><b>${match.away}</b></div></div><div class="prediction"><div class="direction"><span>模型方向</span><strong>${match.direction}</strong></div>${probabilities}</div>${scorePreview}<div class="card-foot"><div class="chips"><span class="chip ${chipClass(match)}">${match.lock}</span><span class="chip ${match.quality === "完整" ? "green" : match.quality === "部分完整" ? "gold" : match.quality === "公开数据" ? "blue" : "red"}">${match.quality}</span></div><span class="arrow">›</span></div></button>`;
+    }
+    function renderHome() {
+      const focused = focusMatches();
+      document.getElementById("focusCount").textContent = `概率最高 ${focused.length} 场`;
+      document.getElementById("homeMatches").innerHTML = focused.map((match,index) => matchMarkup(match,{focused:true,rank:index+1})).join("");
+      bindMatches();
+    }
     function renderMatches() {
       const league = document.getElementById("leagueFilter").value;
       const date = document.getElementById("dateFilter").value;
       let list = date === "tomorrow" ? [] : matches;
       if (league !== "all") list = list.filter(m => m.league === league);
       if (currentFilter !== "all") list = list.filter(m => m.status === currentFilter);
-      document.getElementById("allMatches").innerHTML = list.map(matchMarkup).join("");
+      document.getElementById("allMatches").innerHTML = list.map(match => matchMarkup(match)).join("");
       document.getElementById("matchEmpty").hidden = list.length > 0;
       bindMatches();
     }
     function renderReviews() {
-      document.getElementById("reviewList").innerHTML = reviews.map((r,i) => `<button class="review-card" data-review="${i}"><div class="match-top"><span class="league">${r.meta}</span><span>赛前方向：${r.direction}</span></div><div class="result-line"><b>${r.match.split(" — ")[0]}</b><span class="score">${r.score}</span><b>${r.match.split(" — ")[1]}</b></div><div class="hit-grid"><div class="hit ${r.hits[0] ? "yes":"no"}"><b>方向</b><span>${r.hits[0] ? "命中":"未中"}</span></div><div class="hit ${r.hits[1] ? "yes":"no"}"><b>三比分</b><span>${r.hits[1] ? "覆盖":"未覆盖"}</span></div><div class="hit ${r.hits[2] ? "yes":"no"}"><b>主推比分</b><span>${r.hits[2] ? "命中":"未中"}</span></div></div></button>`).join("");
+      document.getElementById("reviewList").innerHTML = reviews.map((r,i) => {
+        const hitCount = r.hits.filter(Boolean).length;
+        const stateClass = hitCount === 3 ? "all-hit" : hitCount === 0 ? "all-miss" : "partial-hit";
+        return `<button class="review-card ${stateClass}" data-review="${i}"><div class="match-top"><span class="league">${r.meta}</span><span><b>赛前方向：</b>${r.direction}</span></div><div class="result-line"><b>${r.match.split(" — ")[0]}</b><span class="score">${r.score}</span><b>${r.match.split(" — ")[1]}</b></div><div class="hit-grid"><div class="hit ${r.hits[0] ? "yes":"no"}"><b>方向</b><span>${r.hits[0] ? "命中":"未中"}</span></div><div class="hit ${r.hits[1] ? "yes":"no"}"><b>三比分</b><span>${r.hits[1] ? "覆盖":"未覆盖"}</span></div><div class="hit ${r.hits[2] ? "yes":"no"}"><b>主推比分</b><span>${r.hits[2] ? "命中":"未中"}</span></div></div></button>`;
+      }).join("");
       document.querySelectorAll("[data-review]").forEach(button => button.onclick = () => openReview(reviews[Number(button.dataset.review)]));
     }
     function bindMatches() { document.querySelectorAll("[data-match]").forEach(button => button.onclick = () => openMatch(matches.find(m => m.id === button.dataset.match))); }
     function openMatch(match) {
       sheetTitle.textContent = `${match.home} vs ${match.away}`; sheetMeta.textContent = `${match.league} · ${match.num} · ${match.time}`;
-      sheetBody.innerHTML = `<div class="detail-block"><h3>基本信息</h3><div class="detail-list"><div class="detail-item"><b>赛事状态</b><span>${match.status === "finished" ? "已完场" : "未开赛"}</span></div><div class="detail-item"><b>数据质量</b><span>${match.quality}</span></div><div class="detail-item"><b>锁定状态</b><span>${match.note}</span></div><div class="detail-item"><b>模型版本</b><span>${match.model}</span></div></div></div>
-      <div class="detail-block"><h3>球队数据</h3><div class="detail-item"><b>统计摘要</b><span>${match.stats}</span></div></div>
-      <div class="detail-block"><h3>阵容与赛事因素</h3><div class="detail-item"><b>确认状态</b><span>${match.lineup}</span></div></div>
-      <div class="detail-block"><h3>市场概率</h3><div class="detail-item"><b>普通市场</b><span>${match.market}</span></div><div class="detail-item"><b>竞彩官方</b><span>授权数据源待确认</span></div></div>
+      sheetBody.innerHTML = `<div class="detail-block"><h3>分析过程</h3><div class="analysis-flow"><div class="analysis-step"><em>1</em><div><b>基础强弱</b><p>${match.stats}</p></div></div><div class="analysis-step"><em>2</em><div><b>市场校准</b><p>${match.market}</p></div></div><div class="analysis-step"><em>3</em><div><b>阵容与赛程风险</b><p>${match.lineup}</p></div></div><div class="analysis-step"><em>4</em><div><b>综合判断</b><p>方向 ${match.direction}，观点命中概率 ${directionProbability(match)}%；三个比分按主推、次选、进取排序。</p></div></div></div></div>
+      <div class="detail-block"><h3>基本信息</h3><div class="detail-list"><div class="detail-item"><b>赛事状态</b><span>${match.status === "finished" ? "已完场" : "未开赛"}</span></div><div class="detail-item"><b>数据质量</b><span>${match.quality}</span></div><div class="detail-item"><b>观点状态</b><span>${match.note}</span></div><div class="detail-item"><b>模型版本</b><span>${match.model}</span></div></div></div>
       <div class="detail-block"><h3>Grogu原力 赛前观点</h3><div class="prediction" style="margin-bottom:10px"><div class="direction"><span>预测方向</span><strong>${match.direction}</strong></div><div class="probabilities"><div class="prob"><b>${match.probs[0] || "—"}${match.probs[0] ? "%":""}</b><span>主胜</span></div><div class="prob"><b>${match.probs[1] || "—"}${match.probs[1] ? "%":""}</b><span>平局</span></div><div class="prob"><b>${match.probs[2] || "—"}${match.probs[2] ? "%":""}</b><span>客胜</span></div></div></div><div class="score-picks"><div class="score-pick"><span>主推</span><b>${match.scores[0]}</b></div><div class="score-pick"><span>次选</span><b>${match.scores[1]}</b></div><div class="score-pick"><span>进取</span><b>${match.scores[2]}</b></div></div></div>
       <div class="detail-block"><h3>投注价值</h3><div class="detail-item"><b>EV</b><span>无已验证的对应玩法赔率，不展示虚构 EV</span></div></div>`;
       sheet.classList.add("open"); sheet.setAttribute("aria-hidden","false");
+    }
+    function metricText(metric) { return metric ? `${metric.hits ?? "约"}/${metric.total}` : "缺失"; }
+    function renderHistory(archive) {
+      historyArchive = archive;
+      const detailedCount = archive.detailedBatches.length;
+      const verifiedCount = archive.batches.filter(batch => batch.status === "verified").length;
+      document.getElementById("historySummary").innerHTML = `<h2>${archive.title}</h2><p>截至 ${archive.asOf} · 只追加、不覆盖 · 不合并可能重复批次</p><div class="archive-kpis"><div class="archive-kpi"><b>${archive.batches.length}</b><span>已恢复批次</span></div><div class="archive-kpi"><b>${detailedCount}</b><span>逐场完整批次</span></div><div class="archive-kpi"><b>${verifiedCount}</b><span>逐场已核实</span></div></div><div class="archive-warning">${archive.warnings[3]}</div>`;
+      document.getElementById("historyBatchList").innerHTML = archive.batches.map(batch => `<button class="archive-card ${batch.status}" data-history-batch="${batch.id}"><div class="archive-card-head"><b>${batch.label}</b><span class="status-pill ${batch.status}">${batch.statusLabel}</span></div><div class="archive-metrics"><div class="archive-metric"><b>${metricText(batch.direction)}</b><span>方向</span></div><div class="archive-metric"><b>${metricText(batch.scoreCoverage)}</b><span>三比分</span></div><div class="archive-metric"><b>${metricText(batch.primaryScore)}</b><span>主推</span></div></div><p>${batch.matches}场 · ${batch.note}</p></button>`).join("");
+      document.getElementById("historyRules").innerHTML = archive.rules.map(rule => `<div class="rule-row"><b>${rule.name}</b><span>${rule.standard}</span></div>`).join("");
+      document.querySelectorAll("[data-history-batch]").forEach(button => button.onclick = () => openHistoryBatch(button.dataset.historyBatch));
+    }
+    function openHistoryBatch(batchId) {
+      const batch = historyArchive.batches.find(item => item.id === batchId);
+      const detailed = historyArchive.detailedBatches.find(item => item.id === batchId);
+      sheetTitle.textContent = batch.label;
+      sheetMeta.textContent = `${batch.matches}场 · ${batch.statusLabel}`;
+      const summary = `<div class="detail-block"><h3>批次统计</h3><div class="hit-grid"><div class="hit ${batch.direction ? "yes":"no"}"><b>方向</b><span>${metricText(batch.direction)}</span></div><div class="hit ${batch.scoreCoverage ? "yes":"no"}"><b>三比分</b><span>${metricText(batch.scoreCoverage)}</span></div><div class="hit ${batch.primaryScore ? "yes":"no"}"><b>主推</b><span>${metricText(batch.primaryScore)}</span></div></div><p style="margin:10px 0 0;color:#59635d;font-size:10px">${batch.note}</p></div>`;
+      const details = detailed ? `<div class="detail-block"><h3>逐场记录</h3><p style="margin:0 0 9px;color:#8f6114;font-size:9px;font-weight:800">${detailed.auditNote}</p><div class="history-match-list">${detailed.matches.map(match => `<div class="history-match-row"><div class="match-top"><span class="league">${match.number}</span><span>${match.direction}</span></div><div class="result-line"><b>${match.home}</b><span class="score">${match.result}</span><b>${match.away}</b></div><div class="score-preview"><div class="score-mini primary"><span>主推</span><b>${match.scores[0]}</b></div><div class="score-mini"><span>次选</span><b>${match.scores[1]}</b></div><div class="score-mini"><span>进取</span><b>${match.scores[2]}</b></div></div><div class="hit-grid" style="margin-top:6px"><div class="hit ${match.hits[0] ? "yes":"no"}"><b>方向</b><span>${match.hits[0] ? "命中":"未中"}</span></div><div class="hit ${match.hits[1] ? "yes":"no"}"><b>三比分</b><span>${match.hits[1] ? "覆盖":"未覆盖"}</span></div><div class="hit ${match.hits[2] ? "yes":"no"}"><b>主推</b><span>${match.hits[2] ? "命中":"未中"}</span></div></div></div>`).join("")}</div></div>` : `<div class="detail-block"><h3>逐场记录</h3><p style="margin:0;color:#69736d">当前仅恢复批次汇总，缺少完整逐场预测与赛果对应表。</p></div>`;
+      sheetBody.innerHTML = summary + details;
+      sheet.classList.add("open"); sheet.setAttribute("aria-hidden","false");
+    }
+    async function loadHistory() {
+      try {
+        const response = await fetch("data/history-archive-v1.json", { cache:"no-store" });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        renderHistory(await response.json());
+      } catch (error) {
+        document.getElementById("historyBatchList").innerHTML = `<div class="empty">历史档案载入失败，请从已部署网站访问。<br><small>${error.message}</small></div>`;
+      }
     }
     function openReview(review) { sheetTitle.textContent = review.match; sheetMeta.textContent = `${review.meta} · 实际比分 ${review.score}`; sheetBody.innerHTML = `<div class="detail-block"><h3>固定复盘结果</h3><div class="hit-grid"><div class="hit ${review.hits[0] ? "yes":"no"}"><b>方向</b><span>${review.hits[0] ? "命中":"未中"}</span></div><div class="hit ${review.hits[1] ? "yes":"no"}"><b>三比分</b><span>${review.hits[1] ? "覆盖":"未覆盖"}</span></div><div class="hit ${review.hits[2] ? "yes":"no"}"><b>主推</b><span>${review.hits[2] ? "命中":"未中"}</span></div></div></div><div class="detail-block"><h3>关键事件</h3><p style="margin:0;color:#465048">${review.fact}</p></div><div class="detail-block"><h3>赛后分析</h3><p style="margin:0;color:#465048">${review.hypothesis}</p></div>`; sheet.classList.add("open"); sheet.setAttribute("aria-hidden","false"); }
     function navigate(page) { document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.dataset.page === page)); document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.nav === page)); document.getElementById("pageSubtitle").textContent = pageNames[page]; window.scrollTo({top:0,behavior:"smooth"}); }
@@ -298,7 +393,7 @@
     document.getElementById("leagueFilter").onchange = renderMatches; document.getElementById("dateFilter").onchange = renderMatches;
     document.querySelectorAll(".toggle").forEach(button => button.onclick = () => button.classList.toggle("on"));
     document.getElementById("refreshButton").onclick = () => { const now = new Date(); document.getElementById("syncTime").textContent = `${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")} 更新`; };
-    renderHome(); renderMatches(); renderReviews();
+    renderHome(); renderMatches(); renderReviews(); loadHistory();
   </script>
 </body>
 </html>
