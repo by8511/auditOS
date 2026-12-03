@@ -151,7 +151,7 @@
     .archive-summary { margin:14px; padding:14px; color:#fff; border-radius:9px; background:#14251d; }
     .archive-summary h2 { margin:0; font-size:18px; }
     .archive-summary p { margin:6px 0 0; color:rgba(255,255,255,.7); font-size:10px; }
-    .archive-kpis { display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin-top:12px; }
+    .archive-kpis { display:grid; grid-template-columns:repeat(2,1fr); gap:7px; margin-top:12px; }
     .archive-kpi { padding:9px; border:1px solid rgba(255,255,255,.13); border-radius:6px; background:rgba(255,255,255,.08); }
     .archive-kpi b { display:block; font:900 18px var(--mono); }
     .archive-kpi span { display:block; margin-top:4px; color:rgba(255,255,255,.68); font-size:8px; }
@@ -398,9 +398,8 @@
       sheet.classList.add("open"); sheet.setAttribute("aria-hidden","false");
     }
     function renderHistory(archive) {
-      const detailedCount = archive.detailedBatches.length;
-      const verifiedCount = archive.batches.filter(batch => batch.status === "verified").length;
-      document.getElementById("historySummary").innerHTML = `<h2>${archive.title}</h2><p>截至 ${archive.asOf} · 只追加、不覆盖 · 不合并可能重复批次</p><div class="archive-kpis"><div class="archive-kpi"><b>${archive.batches.length}</b><span>已恢复批次</span></div><div class="archive-kpi"><b>${detailedCount}</b><span>逐场完整批次</span></div><div class="archive-kpi"><b>${verifiedCount}</b><span>逐场已核实</span></div></div><div class="archive-warning">${archive.warnings[3]}</div>`;
+      const summary = archive.aggregate;
+      document.getElementById("historySummary").innerHTML = `<h2>${archive.title}</h2><p>截至 ${archive.asOf} · 所有已恢复历史比赛统计总结</p><div class="archive-kpis"><div class="archive-kpi"><b>${summary.matches}</b><span>历史场次</span></div><div class="archive-kpi"><b>约${summary.direction.rateApprox}%</b><span>方向命中 · ${summary.direction.sample}场有记录</span></div><div class="archive-kpi"><b>${summary.scoreCoverage.rate}%</b><span>三比分覆盖 · ${summary.scoreCoverage.hits}/${summary.scoreCoverage.total}</span></div><div class="archive-kpi"><b>${summary.primaryScore.rate}%</b><span>主推命中 · ${summary.primaryScore.hits}/${summary.primaryScore.total}</span></div></div><div class="archive-warning">${summary.note}</div>`;
     }
     async function loadHistory() {
       try {

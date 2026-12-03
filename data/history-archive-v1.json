@@ -4,12 +4,30 @@
   "asOf": "2026-12-03",
   "overallStatus": "partial_recovery",
   "overallStatusLabel": "部分恢复",
-  "aggregate": null,
+  "aggregate": {
+    "status": "provisional_direct_sum",
+    "matches": 278,
+    "direction": {
+      "sample": 197,
+      "rateApprox": 75.8
+    },
+    "scoreCoverage": {
+      "hits": 27,
+      "total": 77,
+      "rate": 35.1
+    },
+    "primaryScore": {
+      "hits": 51,
+      "total": 197,
+      "rate": 25.9
+    },
+    "note": "按当前恢复的全部历史批次直接汇总，可能包含重复场次；缺失指标不计为未命中。"
+  },
   "warnings": [
     "截至10月6日的109场是累计统计，可能与后续恢复批次重叠。",
     "不同日期批次之间是否存在重复场次目前无法确认。",
     "缺少赛果或统计的比赛不计为预测失败。",
-    "当前不能计算完整去重后的历史总场次和总命中率。"
+    "当前汇总为已恢复批次直接累计，不能视为完整去重后的长期成绩。"
   ],
   "rules": [
     { "name": "胜平负方向", "standard": "按赛前锁定方向判断" },
