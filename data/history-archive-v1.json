@@ -1,36 +1,36 @@
 {
   "schemaVersion": "1.0",
   "title": "GUGU 历史档案 V1.0",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-04",
   "overallStatus": "partial_recovery",
   "overallStatusLabel": "部分恢复",
   "aggregate": {
     "status": "provisional_direct_sum",
-    "matches": 278,
+    "matches": 282,
     "deduplicated": false,
     "direction": {
-      "hitsApprox": 149,
-      "sample": 197,
-      "rateApprox": 75.8,
+      "hitsApprox": 151,
+      "sample": 201,
+      "rateApprox": 75.1,
       "estimated": true
     },
     "scoreCoverage": {
       "hits": 26,
-      "total": 77,
-      "rate": 33.8
+      "total": 81,
+      "rate": 32.1
     },
     "primaryScore": {
       "hits": 51,
-      "total": 197,
-      "rate": 25.9
+      "total": 201,
+      "rate": 25.4
     },
     "note": "按当前恢复的全部历史批次直接汇总，可能包含重复场次；缺失指标不计为未命中。"
   },
   "analyticsAvailability": {
-    "detailedMatches": 17,
+    "detailedMatches": 21,
     "rolling30": false,
     "rolling100": false,
-    "leagueBreakdown": false,
+    "leagueBreakdown": true,
     "marketComparison": false
   },
   "warnings": [
@@ -159,9 +159,9 @@
       "direction": { "hits": 6, "total": 6 },
       "scoreCoverage": { "hits": 2, "total": 6 },
       "primaryScore": { "hits": 2, "total": 6 },
-      "status": "pending_verification",
-      "statusLabel": "待独立核验",
-      "note": "预测与赛果记录完整，但赛果尚未完成独立核验。"
+      "status": "verified",
+      "statusLabel": "逐场已核对",
+      "note": "六场90分钟赛果与赛事类型已通过中国竞彩网官方赛果接口核对。"
     },
     {
       "id": "2026-12-02-v2-1",
@@ -174,36 +174,58 @@
       "status": "verified",
       "statusLabel": "逐场已核对",
       "note": "逐场预测及赛果已重新核对；001实际1-0不在三个候选比分内。"
+    },
+    {
+      "id": "2026-12-03-v2-1",
+      "label": "12月3日 V2.1",
+      "modelVersion": "GUGU V2.1",
+      "matches": 4,
+      "direction": { "hits": 2, "total": 4 },
+      "scoreCoverage": { "hits": 0, "total": 4 },
+      "primaryScore": { "hits": 0, "total": 4 },
+      "status": "verified",
+      "statusLabel": "逐场已核对",
+      "note": "赛前锁定版本与90分钟赛果已逐场核对；赛果来源为官方比赛页面、官方赛果接口和ESPN比赛中心。"
     }
   ],
   "detailedBatches": [
     {
       "id": "2026-11-30-v2",
-      "auditNote": "赛果来自历史对话记录，尚未完成独立核验。",
+      "auditNote": "六场90分钟赛果与赛事类型已通过中国竞彩网官方赛果接口核对。",
       "matches": [
-        { "number": "001", "home": "莱切", "away": "亚特兰大", "probabilities": [22,25,53], "direction": "客队不败", "scores": ["1-2","0-2","1-3"], "result": "1-2", "hits": [true,true,true] },
-        { "number": "002", "home": "利勒斯特罗姆", "away": "汉坎", "probabilities": [61,23,16], "direction": "主队不败", "scores": ["2-0","2-1","3-1"], "result": "2-0", "hits": [true,true,true] },
-        { "number": "003", "home": "卡利亚里", "away": "AC米兰", "probabilities": [18,24,58], "direction": "客队不败", "scores": ["0-2","1-2","0-3"], "result": "0-1", "hits": [true,false,false] },
-        { "number": "004", "home": "西班牙人", "away": "赫塔菲", "probabilities": [47,31,22], "direction": "主队不败", "scores": ["1-0","1-1","2-0"], "result": "0-0", "hits": [true,false,false] },
-        { "number": "005", "home": "卡萨比亚", "away": "布拉加", "probabilities": [15,23,62], "direction": "客队不败", "scores": ["0-2","0-1","1-3"], "result": "1-1", "hits": [true,false,false] },
-        { "number": "006", "home": "本菲卡", "away": "法马利康", "probabilities": [77,16,7], "direction": "主队不败", "scores": ["2-0","3-0","2-1"], "result": "4-0", "hits": [true,false,false] }
+        { "number": "001", "home": "莱切", "away": "亚特兰大", "competitionType": "联赛", "competition": "意甲", "probabilities": [22,25,53], "direction": "客队不败", "scores": ["1-2","0-2","1-3"], "result": "1-2", "hits": [true,true,true] },
+        { "number": "002", "home": "利勒斯特罗姆", "away": "汉坎", "competitionType": "联赛", "competition": "挪超", "probabilities": [61,23,16], "direction": "主队不败", "scores": ["2-0","2-1","3-1"], "result": "2-0", "hits": [true,true,true] },
+        { "number": "003", "home": "卡利亚里", "away": "AC米兰", "competitionType": "联赛", "competition": "意甲", "probabilities": [18,24,58], "direction": "客队不败", "scores": ["0-2","1-2","0-3"], "result": "0-1", "hits": [true,false,false] },
+        { "number": "004", "home": "西班牙人", "away": "赫塔菲", "competitionType": "联赛", "competition": "西甲", "probabilities": [47,31,22], "direction": "主队不败", "scores": ["1-0","1-1","2-0"], "result": "0-0", "hits": [true,false,false] },
+        { "number": "005", "home": "卡萨比亚", "away": "布拉加", "competitionType": "联赛", "competition": "葡超", "probabilities": [15,23,62], "direction": "客队不败", "scores": ["0-2","0-1","1-3"], "result": "1-1", "hits": [true,false,false] },
+        { "number": "006", "home": "本菲卡", "away": "法马利康", "competitionType": "联赛", "competition": "葡超", "probabilities": [77,16,7], "direction": "主队不败", "scores": ["2-0","3-0","2-1"], "result": "4-0", "hits": [true,false,false] }
       ]
     },
     {
       "id": "2026-12-02-v2-1",
       "auditNote": "001实际1-0不在1-1、2-1、1-2三个候选比分内，按未覆盖记录。",
       "matches": [
-        { "number": "001", "home": "全北现代", "away": "大阪钢巴", "probabilities": [41,26,33], "direction": "主队不败", "scores": ["1-1","2-1","1-2"], "result": "1-0", "hits": [true,false,false] },
-        { "number": "002", "home": "勒沃库森", "away": "莱比锡", "probabilities": [49,23,28], "direction": "主队不败", "scores": ["2-1","1-1","1-2"], "result": "3-3", "hits": [true,false,false], "note": "按90分钟比分统计" },
-        { "number": "003", "home": "利物浦", "away": "桑德兰", "probabilities": [72,18,10], "direction": "主胜", "scores": ["2-0","2-1","1-0"], "result": "2-1", "hits": [true,true,false] },
-        { "number": "004", "home": "赫尔城", "away": "诺丁汉森林", "probabilities": [25,27,48], "direction": "客队不败", "scores": ["1-1","1-2","0-1"], "result": "1-1", "hits": [true,true,true] },
-        { "number": "005", "home": "切尔西", "away": "水晶宫", "probabilities": [61,21,18], "direction": "主队不败", "scores": ["2-1","2-0","1-0"], "result": "2-1", "hits": [true,true,true] },
-        { "number": "006", "home": "曼城", "away": "利兹联", "probabilities": [58,23,19], "direction": "主队不败", "scores": ["2-1","2-0","1-1"], "result": "2-0", "hits": [true,true,false] },
-        { "number": "007", "home": "法兰克福", "away": "多特蒙德", "probabilities": [30,25,45], "direction": "客队不败", "scores": ["1-2","1-1","0-1"], "result": "5-2", "hits": [false,false,false] },
-        { "number": "008", "home": "阿斯顿维拉", "away": "埃弗顿", "probabilities": [47,26,27], "direction": "主队不败", "scores": ["2-1","1-1","1-2"], "result": "2-1", "hits": [true,true,true] },
-        { "number": "009", "home": "布伦特福德", "away": "阿森纳", "probabilities": [25,26,49], "direction": "客队不败", "scores": ["1-2","1-1","0-2"], "result": "1-1", "hits": [true,true,false] },
-        { "number": "010", "home": "纽卡斯尔", "away": "曼联", "probabilities": [41,25,34], "direction": "主队不败", "scores": ["2-1","1-1","1-2"], "result": "2-1", "hits": [true,true,true] },
-        { "number": "011", "home": "巴塞罗那", "away": "马竞", "probabilities": [61,21,18], "direction": "主队不败", "scores": ["2-1","1-1","1-2"], "result": "2-1", "hits": [true,true,true] }
+        { "number": "001", "home": "全北现代", "away": "大阪钢巴", "competitionType": "洲际俱乐部赛", "competition": "亚冠精英", "probabilities": [41,26,33], "direction": "主队不败", "scores": ["1-1","2-1","1-2"], "result": "1-0", "hits": [true,false,false] },
+        { "number": "002", "home": "勒沃库森", "away": "莱比锡", "competitionType": "国内杯赛", "competition": "德国杯", "probabilities": [49,23,28], "direction": "主队不败", "scores": ["2-1","1-1","1-2"], "result": "3-3", "hits": [true,false,false], "note": "按90分钟比分统计" },
+        { "number": "003", "home": "利物浦", "away": "桑德兰", "competitionType": "联赛", "competition": "英超", "probabilities": [72,18,10], "direction": "主胜", "scores": ["2-0","2-1","1-0"], "result": "2-1", "hits": [true,true,false] },
+        { "number": "004", "home": "赫尔城", "away": "诺丁汉森林", "competitionType": "联赛", "competition": "英超", "probabilities": [25,27,48], "direction": "客队不败", "scores": ["1-1","1-2","0-1"], "result": "1-1", "hits": [true,true,true] },
+        { "number": "005", "home": "切尔西", "away": "水晶宫", "competitionType": "联赛", "competition": "英超", "probabilities": [61,21,18], "direction": "主队不败", "scores": ["2-1","2-0","1-0"], "result": "2-1", "hits": [true,true,true] },
+        { "number": "006", "home": "曼城", "away": "利兹联", "competitionType": "联赛", "competition": "英超", "probabilities": [58,23,19], "direction": "主队不败", "scores": ["2-1","2-0","1-1"], "result": "2-0", "hits": [true,true,false] },
+        { "number": "007", "home": "法兰克福", "away": "多特蒙德", "competitionType": "国内杯赛", "competition": "德国杯", "probabilities": [30,25,45], "direction": "客队不败", "scores": ["1-2","1-1","0-1"], "result": "5-2", "hits": [false,false,false] },
+        { "number": "008", "home": "阿斯顿维拉", "away": "埃弗顿", "competitionType": "联赛", "competition": "英超", "probabilities": [47,26,27], "direction": "主队不败", "scores": ["2-1","1-1","1-2"], "result": "2-1", "hits": [true,true,true] },
+        { "number": "009", "home": "布伦特福德", "away": "阿森纳", "competitionType": "联赛", "competition": "英超", "probabilities": [25,26,49], "direction": "客队不败", "scores": ["1-2","1-1","0-2"], "result": "1-1", "hits": [true,true,false] },
+        { "number": "010", "home": "纽卡斯尔", "away": "曼联", "competitionType": "联赛", "competition": "英超", "probabilities": [41,25,34], "direction": "主队不败", "scores": ["2-1","1-1","1-2"], "result": "2-1", "hits": [true,true,true] },
+        { "number": "011", "home": "巴塞罗那", "away": "马竞", "competitionType": "联赛", "competition": "西甲", "probabilities": [61,21,18], "direction": "主队不败", "scores": ["2-1","1-1","1-2"], "result": "2-1", "hits": [true,true,true] }
+      ]
+    },
+    {
+      "id": "2026-12-03-v2-1",
+      "auditNote": "四场赛前锁定版本和90分钟赛果已逐场核对。",
+      "matches": [
+        { "number": "001", "home": "阿德莱德联", "away": "巴吞联", "competitionType": "洲际俱乐部赛", "competition": "亚冠二级", "probabilities": [50,25,25], "direction": "主队不败", "scores": ["2-1","1-1","2-2"], "result": "1-2", "hits": [false,false,false] },
+        { "number": "002", "home": "热刺", "away": "富勒姆", "competitionType": "联赛", "competition": "英超", "probabilities": [57,24,19], "direction": "主胜", "scores": ["2-1","2-0","1-0"], "result": "1-1", "hits": [false,false,false] },
+        { "number": "003", "home": "尤文图斯", "away": "萨索洛", "competitionType": "国内杯赛", "competition": "意大利杯", "probabilities": [68,20,12], "direction": "主胜", "scores": ["2-0","1-0","3-0"], "result": "2-1", "hits": [true,false,false] },
+        { "number": "004", "home": "阿贾克斯", "away": "登博思", "competitionType": "国内杯赛", "competition": "荷兰杯", "probabilities": [82,11,7], "direction": "主胜", "scores": ["3-0","2-0","3-1"], "result": "5-2", "hits": [true,false,false] }
       ]
     }
   ]
