@@ -1,0 +1,609 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-04T15:04:34.796750+08:00",
+  "batches": [
+    {
+      "date": "2026-11-30",
+      "matches": [
+        {
+          "matchId": "legacy:0891f9b0809b32dd4cd8568db9741421cac13ba9e8ac06341dfe8e0bdc8043e0",
+          "number": "001",
+          "competition": "意甲",
+          "modelVersion": "GUGU V2",
+          "home": "莱切",
+          "away": "亚特兰大",
+          "direction": "客队不败",
+          "probabilities": [
+            22,
+            25,
+            53
+          ],
+          "scores": [
+            "1-2",
+            "0-2",
+            "1-3"
+          ],
+          "result90": "1-2",
+          "actualOutcome": "away",
+          "hits": {
+            "direction": true,
+            "scoreCoverage": true,
+            "primaryScore": true
+          },
+          "sources": [],
+          "keyEvents": []
+        },
+        {
+          "matchId": "legacy:52488387019f39d31f8033ed7fc212065f44ef065da67bff1a3754d90f9acc6c",
+          "number": "002",
+          "competition": "挪超",
+          "modelVersion": "GUGU V2",
+          "home": "利勒斯特罗姆",
+          "away": "汉坎",
+          "direction": "主队不败",
+          "probabilities": [
+            61,
+            23,
+            16
+          ],
+          "scores": [
+            "2-0",
+            "2-1",
+            "3-1"
+          ],
+          "result90": "2-0",
+          "actualOutcome": "home",
+          "hits": {
+            "direction": true,
+            "scoreCoverage": true,
+            "primaryScore": true
+          },
+          "sources": [],
+          "keyEvents": []
+        },
+        {
+          "matchId": "legacy:148d762f869194e5f3ac6ae67de20365ea984f5ff90a2ec76f3b142b43755332",
+          "number": "003",
+          "competition": "意甲",
+          "modelVersion": "GUGU V2",
+          "home": "卡利亚里",
+          "away": "AC米兰",
+          "direction": "客队不败",
+          "probabilities": [
+            18,
+            24,
+            58
+          ],
+          "scores": [
+            "0-2",
+            "1-2",
+            "0-3"
+          ],
+          "result90": "0-1",
+          "actualOutcome": "away",
+          "hits": {
+            "direction": true,
+            "scoreCoverage": false,
+            "primaryScore": false
+          },
+          "sources": [],
+          "keyEvents": []
+        },
+        {
+          "matchId": "legacy:a03612ccaf76f393734f0d15fd6c0aaecae248dfbd6aeab09271e27b3d7a9491",
+          "number": "004",
+          "competition": "西甲",
+          "modelVersion": "GUGU V2",
+          "home": "西班牙人",
+          "away": "赫塔菲",
+          "direction": "主队不败",
+          "probabilities": [
+            47,
+            31,
+            22
+          ],
+          "scores": [
+            "1-0",
+            "1-1",
+            "2-0"
+          ],
+          "result90": "0-0",
+          "actualOutcome": "draw",
+          "hits": {
+            "direction": true,
+            "scoreCoverage": false,
+            "primaryScore": false
+          },
+          "sources": [],
+          "keyEvents": []
+        },
+        {
+          "matchId": "legacy:151a8692a513f8244263a14b65308899159fbcf86a6e0d43de3a884aa4727440",
+          "number": "005",
+          "competition": "葡超",
+          "modelVersion": "GUGU V2",
+          "home": "卡萨比亚",
+          "away": "布拉加",
+          "direction": "客队不败",
+          "probabilities": [
+            15,
+            23,
+            62
+          ],
+          "scores": [
+            "0-2",
+            "0-1",
+            "1-3"
+          ],
+          "result90": "1-1",
+          "actualOutcome": "draw",
+          "hits": {
+            "direction": true,
+            "scoreCoverage": false,
+            "primaryScore": false
+          },
+          "sources": [],
+          "keyEvents": []
+        },
+        {
+          "matchId": "legacy:2bf9563921b42598c32729b0928a6337612bdf2704144ccd383d13adb4f17719",
+          "number": "006",
+          "competition": "葡超",
+          "modelVersion": "GUGU V2",
+          "home": "本菲卡",
+          "away": "法马利康",
+          "direction": "主队不败",
+          "probabilities": [
+            77,
+            16,
+            7
+          ],
+          "scores": [
+            "2-0",
+            "3-0",
+            "2-1"
+          ],
+          "result90": "4-0",
+          "actualOutcome": "home",
+          "hits": {
+            "direction": true,
+            "scoreCoverage": false,
+            "primaryScore": false
+          },
+          "sources": [],
+          "keyEvents": []
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "matches": [
+        {
+          "matchId": "legacy:b89614378dd9344173cab18c2bada7e5a88d4af72897f8af5ad52d093ee90288",
+          "number": "001",
+          "competition": "亚冠精英",
+          "modelVersion": "GUGU V2.1",
+          "home": "全北现代",
+          "away": "大阪钢巴",
+          "direction": "主队不败",
+          "probabilities": [
+            41,
+            26,
+            33
+          ],
+          "scores": [
+            "1-1",
+            "2-1",
+            "1-2"
+          ],
+          "result90": "1-0",
+          "actualOutcome": "home",
+          "hits": {
+            "direction": true,
+            "scoreCoverage": false,
+            "primaryScore": false
+          },
+          "sources": [],
+          "keyEvents": []
+        },
+        {
+          "matchId": "legacy:6a711a38512ffe9df595be9519dab1c9cc81b078ab6620a31d834f4fd870280f",
+          "number": "002",
+          "competition": "德国杯",
+          "modelVersion": "GUGU V2.1",
+          "home": "勒沃库森",
+          "away": "莱比锡",
+          "direction": "主队不败",
+          "probabilities": [
+            49,
+            23,
+            28
+          ],
+          "scores": [
+            "2-1",
+            "1-1",
+            "1-2"
+          ],
+          "result90": "3-3",
+          "actualOutcome": "draw",
+          "hits": {
+            "direction": true,
+            "scoreCoverage": false,
+            "primaryScore": false
+          },
+          "sources": [],
+          "keyEvents": []
+        },
+        {
+          "matchId": "legacy:6e56ab8d0bbd282c65d792f4d63db20441d13e47270cc036eaf9d1e35ec0ca41",
+          "number": "003",
+          "competition": "英超",
+          "modelVersion": "GUGU V2.1",
+          "home": "利物浦",
+          "away": "桑德兰",
+          "direction": "主胜",
+          "probabilities": [
+            72,
+            18,
+            10
+          ],
+          "scores": [
+            "2-0",
+            "2-1",
+            "1-0"
+          ],
+          "result90": "2-1",
+          "actualOutcome": "home",
+          "hits": {
+            "direction": true,
+            "scoreCoverage": true,
+            "primaryScore": false
+          },
+          "sources": [],
+          "keyEvents": []
+        },
+        {
+          "matchId": "legacy:7bd9c7be49f823e2f38a285d002e2749a9ec8c2c6af6c2afec07eb1b52515716",
+          "number": "004",
+          "competition": "英超",
+          "modelVersion": "GUGU V2.1",
+          "home": "赫尔城",
+          "away": "诺丁汉森林",
+          "direction": "客队不败",
+          "probabilities": [
+            25,
+            27,
+            48
+          ],
+          "scores": [
+            "1-1",
+            "1-2",
+            "0-1"
+          ],
+          "result90": "1-1",
+          "actualOutcome": "draw",
+          "hits": {
+            "direction": true,
+            "scoreCoverage": true,
+            "primaryScore": true
+          },
+          "sources": [],
+          "keyEvents": []
+        },
+        {
+          "matchId": "legacy:2de518fe4c2be75316006e9d7a01aa5456c88d952d683ef1370df8b437a2ecdb",
+          "number": "005",
+          "competition": "英超",
+          "modelVersion": "GUGU V2.1",
+          "home": "切尔西",
+          "away": "水晶宫",
+          "direction": "主队不败",
+          "probabilities": [
+            61,
+            21,
+            18
+          ],
+          "scores": [
+            "2-1",
+            "2-0",
+            "1-0"
+          ],
+          "result90": "2-1",
+          "actualOutcome": "home",
+          "hits": {
+            "direction": true,
+            "scoreCoverage": true,
+            "primaryScore": true
+          },
+          "sources": [],
+          "keyEvents": []
+        },
+        {
+          "matchId": "legacy:959678c4f6296698731fed7a97cfd17b6c868a1df92f926e52ac3efa5e353665",
+          "number": "006",
+          "competition": "英超",
+          "modelVersion": "GUGU V2.1",
+          "home": "曼城",
+          "away": "利兹联",
+          "direction": "主队不败",
+          "probabilities": [
+            58,
+            23,
+            19
+          ],
+          "scores": [
+            "2-1",
+            "2-0",
+            "1-1"
+          ],
+          "result90": "2-0",
+          "actualOutcome": "home",
+          "hits": {
+            "direction": true,
+            "scoreCoverage": true,
+            "primaryScore": false
+          },
+          "sources": [],
+          "keyEvents": []
+        },
+        {
+          "matchId": "legacy:407c0e43d9d062535060d4061b4a33f49b7be1073c48e467a568501b28e4a85d",
+          "number": "007",
+          "competition": "德国杯",
+          "modelVersion": "GUGU V2.1",
+          "home": "法兰克福",
+          "away": "多特蒙德",
+          "direction": "客队不败",
+          "probabilities": [
+            30,
+            25,
+            45
+          ],
+          "scores": [
+            "1-2",
+            "1-1",
+            "0-1"
+          ],
+          "result90": "5-2",
+          "actualOutcome": "home",
+          "hits": {
+            "direction": false,
+            "scoreCoverage": false,
+            "primaryScore": false
+          },
+          "sources": [],
+          "keyEvents": []
+        },
+        {
+          "matchId": "legacy:066ad3517f1e647070890cab034d3a18b7ab50f255357e7e2b88f959ef45e881",
+          "number": "008",
+          "competition": "英超",
+          "modelVersion": "GUGU V2.1",
+          "home": "阿斯顿维拉",
+          "away": "埃弗顿",
+          "direction": "主队不败",
+          "probabilities": [
+            47,
+            26,
+            27
+          ],
+          "scores": [
+            "2-1",
+            "1-1",
+            "1-2"
+          ],
+          "result90": "2-1",
+          "actualOutcome": "home",
+          "hits": {
+            "direction": true,
+            "scoreCoverage": true,
+            "primaryScore": true
+          },
+          "sources": [],
+          "keyEvents": []
+        },
+        {
+          "matchId": "legacy:897bf8d7096db13231549cc64a11e8887363cd58528ffc2ecaef7b29a6ebbcb5",
+          "number": "009",
+          "competition": "英超",
+          "modelVersion": "GUGU V2.1",
+          "home": "布伦特福德",
+          "away": "阿森纳",
+          "direction": "客队不败",
+          "probabilities": [
+            25,
+            26,
+            49
+          ],
+          "scores": [
+            "1-2",
+            "1-1",
+            "0-2"
+          ],
+          "result90": "1-1",
+          "actualOutcome": "draw",
+          "hits": {
+            "direction": true,
+            "scoreCoverage": true,
+            "primaryScore": false
+          },
+          "sources": [],
+          "keyEvents": []
+        },
+        {
+          "matchId": "legacy:1d6cb7f20cbd5f2e1051829e3eb751490f95f9f3e6bfa03130ebbc217321d89a",
+          "number": "010",
+          "competition": "英超",
+          "modelVersion": "GUGU V2.1",
+          "home": "纽卡斯尔",
+          "away": "曼联",
+          "direction": "主队不败",
+          "probabilities": [
+            41,
+            25,
+            34
+          ],
+          "scores": [
+            "2-1",
+            "1-1",
+            "1-2"
+          ],
+          "result90": "2-1",
+          "actualOutcome": "home",
+          "hits": {
+            "direction": true,
+            "scoreCoverage": true,
+            "primaryScore": true
+          },
+          "sources": [],
+          "keyEvents": []
+        },
+        {
+          "matchId": "legacy:16e4cd23c319c9aa64fce30f119063912587fa7078514b41127a9d2e94753f10",
+          "number": "011",
+          "competition": "西甲",
+          "modelVersion": "GUGU V2.1",
+          "home": "巴塞罗那",
+          "away": "马竞",
+          "direction": "主队不败",
+          "probabilities": [
+            61,
+            21,
+            18
+          ],
+          "scores": [
+            "2-1",
+            "1-1",
+            "1-2"
+          ],
+          "result90": "2-1",
+          "actualOutcome": "home",
+          "hits": {
+            "direction": true,
+            "scoreCoverage": true,
+            "primaryScore": true
+          },
+          "sources": [],
+          "keyEvents": []
+        }
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "matches": [
+        {
+          "matchId": "legacy:82a8a99088e6419dd6a18ce1c38f10afc128e387b99ccff65a30f4eeaadd69f4",
+          "number": "001",
+          "competition": "亚冠二级",
+          "modelVersion": "GUGU V2.1",
+          "home": "阿德莱德联",
+          "away": "巴吞联",
+          "direction": "主队不败",
+          "probabilities": [
+            50,
+            25,
+            25
+          ],
+          "scores": [
+            "2-1",
+            "1-1",
+            "2-2"
+          ],
+          "result90": "1-2",
+          "actualOutcome": "away",
+          "hits": {
+            "direction": false,
+            "scoreCoverage": false,
+            "primaryScore": false
+          },
+          "sources": [],
+          "keyEvents": []
+        },
+        {
+          "matchId": "legacy:de6be706b40d16aff31827d540f5ec46a15f4ad37d5efdc7791acf84cfce0352",
+          "number": "002",
+          "competition": "英超",
+          "modelVersion": "GUGU V2.1",
+          "home": "热刺",
+          "away": "富勒姆",
+          "direction": "主胜",
+          "probabilities": [
+            57,
+            24,
+            19
+          ],
+          "scores": [
+            "2-1",
+            "2-0",
+            "1-0"
+          ],
+          "result90": "1-1",
+          "actualOutcome": "draw",
+          "hits": {
+            "direction": false,
+            "scoreCoverage": false,
+            "primaryScore": false
+          },
+          "sources": [],
+          "keyEvents": []
+        },
+        {
+          "matchId": "legacy:70c7599d7e95d3dd4741ca1b961ff7ec06e55972e7c18dc196c5465d70a2511c",
+          "number": "003",
+          "competition": "意大利杯",
+          "modelVersion": "GUGU V2.1",
+          "home": "尤文图斯",
+          "away": "萨索洛",
+          "direction": "主胜",
+          "probabilities": [
+            68,
+            20,
+            12
+          ],
+          "scores": [
+            "2-0",
+            "1-0",
+            "3-0"
+          ],
+          "result90": "2-1",
+          "actualOutcome": "home",
+          "hits": {
+            "direction": true,
+            "scoreCoverage": false,
+            "primaryScore": false
+          },
+          "sources": [],
+          "keyEvents": []
+        },
+        {
+          "matchId": "legacy:452c7878339256512bc6d854b26e55567b2293b02db4de5234865525d3115ae7",
+          "number": "004",
+          "competition": "荷兰杯",
+          "modelVersion": "GUGU V2.1",
+          "home": "阿贾克斯",
+          "away": "登博思",
+          "direction": "主胜",
+          "probabilities": [
+            82,
+            11,
+            7
+          ],
+          "scores": [
+            "3-0",
+            "2-0",
+            "3-1"
+          ],
+          "result90": "5-2",
+          "actualOutcome": "home",
+          "hits": {
+            "direction": true,
+            "scoreCoverage": false,
+            "primaryScore": false
+          },
+          "sources": [],
+          "keyEvents": []
+        }
+      ]
+    }
+  ]
+}

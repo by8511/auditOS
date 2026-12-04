@@ -1,0 +1,514 @@
+{
+  "schemaVersion": "2.0.0",
+  "generatedAt": "2026-12-04T15:04:34.796750+08:00",
+  "verifiedMatches": 21,
+  "coreMetrics": {
+    "exactDirection": {
+      "hits": 3,
+      "sample": 4,
+      "rate": "75.0"
+    },
+    "strategyDirection": {
+      "hits": 15,
+      "sample": 17,
+      "rate": "88.2"
+    },
+    "scoreCoverage": {
+      "hits": 10,
+      "sample": 21,
+      "rate": "47.6"
+    },
+    "primaryScore": {
+      "hits": 7,
+      "sample": 21,
+      "rate": "33.3"
+    },
+    "secondaryScore": {
+      "hits": 3,
+      "sample": 21,
+      "rate": "14.3"
+    },
+    "aggressiveScore": {
+      "hits": 0,
+      "sample": 21,
+      "rate": "0.0"
+    }
+  },
+  "dailyTrends": [
+    {
+      "date": "2026-11-30",
+      "exactDirection": {
+        "hits": 0,
+        "sample": 0,
+        "rate": null
+      },
+      "strategyDirection": {
+        "hits": 6,
+        "sample": 6,
+        "rate": "100.0"
+      },
+      "scoreCoverage": {
+        "hits": 2,
+        "sample": 6,
+        "rate": "33.3"
+      },
+      "primaryScore": {
+        "hits": 2,
+        "sample": 6,
+        "rate": "33.3"
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "exactDirection": {
+        "hits": 1,
+        "sample": 1,
+        "rate": "100.0"
+      },
+      "strategyDirection": {
+        "hits": 9,
+        "sample": 10,
+        "rate": "90.0"
+      },
+      "scoreCoverage": {
+        "hits": 8,
+        "sample": 11,
+        "rate": "72.7"
+      },
+      "primaryScore": {
+        "hits": 5,
+        "sample": 11,
+        "rate": "45.5"
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "exactDirection": {
+        "hits": 2,
+        "sample": 3,
+        "rate": "66.7"
+      },
+      "strategyDirection": {
+        "hits": 0,
+        "sample": 1,
+        "rate": "0.0"
+      },
+      "scoreCoverage": {
+        "hits": 0,
+        "sample": 4,
+        "rate": "0.0"
+      },
+      "primaryScore": {
+        "hits": 0,
+        "sample": 4,
+        "rate": "0.0"
+      }
+    }
+  ],
+  "rolling": {
+    "last30": null,
+    "last100": null
+  },
+  "directionBreakdown": {
+    "exactOutcome": {
+      "sample": 4,
+      "hits": 3
+    },
+    "legacyStrategy": {
+      "sample": 17,
+      "hits": 15
+    }
+  },
+  "probabilityBuckets": [
+    {
+      "range": "40-50%",
+      "hits": 3,
+      "sample": 8,
+      "actualRate": "37.5",
+      "rankingEligible": false
+    },
+    {
+      "range": "50-60%",
+      "hits": 3,
+      "sample": 5,
+      "actualRate": "60.0",
+      "rankingEligible": false
+    },
+    {
+      "range": "60-70%",
+      "hits": 4,
+      "sample": 5,
+      "actualRate": "80.0",
+      "rankingEligible": false
+    },
+    {
+      "range": "70-80%",
+      "hits": 2,
+      "sample": 2,
+      "actualRate": "100.0",
+      "rankingEligible": false
+    },
+    {
+      "range": "80-90%",
+      "hits": 1,
+      "sample": 1,
+      "actualRate": "100.0",
+      "rankingEligible": false
+    }
+  ],
+  "probabilityQuality": {
+    "GUGU V2": {
+      "sample": 6,
+      "brierScore": "0.1476",
+      "logLoss": "0.7627",
+      "marketComparison": null
+    },
+    "GUGU V2.1": {
+      "sample": 15,
+      "brierScore": "0.1706",
+      "logLoss": "0.8752",
+      "marketComparison": null
+    }
+  },
+  "competitionBreakdown": [
+    {
+      "competitionId": "legacy:亚冠二级",
+      "competition": "亚冠二级",
+      "competitionType": "continental_club",
+      "sample": 1,
+      "exactDirection": {
+        "hits": 0,
+        "sample": 0,
+        "rate": null
+      },
+      "strategyDirection": {
+        "hits": 0,
+        "sample": 1,
+        "rate": "0.0"
+      },
+      "scoreCoverage": {
+        "hits": 0,
+        "sample": 1,
+        "rate": "0.0"
+      },
+      "primaryScore": {
+        "hits": 0,
+        "sample": 1,
+        "rate": "0.0"
+      },
+      "rankingEligible": false
+    },
+    {
+      "competitionId": "legacy:亚冠精英",
+      "competition": "亚冠精英",
+      "competitionType": "continental_club",
+      "sample": 1,
+      "exactDirection": {
+        "hits": 0,
+        "sample": 0,
+        "rate": null
+      },
+      "strategyDirection": {
+        "hits": 1,
+        "sample": 1,
+        "rate": "100.0"
+      },
+      "scoreCoverage": {
+        "hits": 0,
+        "sample": 1,
+        "rate": "0.0"
+      },
+      "primaryScore": {
+        "hits": 0,
+        "sample": 1,
+        "rate": "0.0"
+      },
+      "rankingEligible": false
+    },
+    {
+      "competitionId": "legacy:德国杯",
+      "competition": "德国杯",
+      "competitionType": "domestic_cup",
+      "sample": 2,
+      "exactDirection": {
+        "hits": 0,
+        "sample": 0,
+        "rate": null
+      },
+      "strategyDirection": {
+        "hits": 1,
+        "sample": 2,
+        "rate": "50.0"
+      },
+      "scoreCoverage": {
+        "hits": 0,
+        "sample": 2,
+        "rate": "0.0"
+      },
+      "primaryScore": {
+        "hits": 0,
+        "sample": 2,
+        "rate": "0.0"
+      },
+      "rankingEligible": false
+    },
+    {
+      "competitionId": "legacy:意大利杯",
+      "competition": "意大利杯",
+      "competitionType": "domestic_cup",
+      "sample": 1,
+      "exactDirection": {
+        "hits": 1,
+        "sample": 1,
+        "rate": "100.0"
+      },
+      "strategyDirection": {
+        "hits": 0,
+        "sample": 0,
+        "rate": null
+      },
+      "scoreCoverage": {
+        "hits": 0,
+        "sample": 1,
+        "rate": "0.0"
+      },
+      "primaryScore": {
+        "hits": 0,
+        "sample": 1,
+        "rate": "0.0"
+      },
+      "rankingEligible": false
+    },
+    {
+      "competitionId": "legacy:意甲",
+      "competition": "意甲",
+      "competitionType": "domestic_league",
+      "sample": 2,
+      "exactDirection": {
+        "hits": 0,
+        "sample": 0,
+        "rate": null
+      },
+      "strategyDirection": {
+        "hits": 2,
+        "sample": 2,
+        "rate": "100.0"
+      },
+      "scoreCoverage": {
+        "hits": 1,
+        "sample": 2,
+        "rate": "50.0"
+      },
+      "primaryScore": {
+        "hits": 1,
+        "sample": 2,
+        "rate": "50.0"
+      },
+      "rankingEligible": false
+    },
+    {
+      "competitionId": "legacy:挪超",
+      "competition": "挪超",
+      "competitionType": "domestic_league",
+      "sample": 1,
+      "exactDirection": {
+        "hits": 0,
+        "sample": 0,
+        "rate": null
+      },
+      "strategyDirection": {
+        "hits": 1,
+        "sample": 1,
+        "rate": "100.0"
+      },
+      "scoreCoverage": {
+        "hits": 1,
+        "sample": 1,
+        "rate": "100.0"
+      },
+      "primaryScore": {
+        "hits": 1,
+        "sample": 1,
+        "rate": "100.0"
+      },
+      "rankingEligible": false
+    },
+    {
+      "competitionId": "legacy:英超",
+      "competition": "英超",
+      "competitionType": "domestic_league",
+      "sample": 8,
+      "exactDirection": {
+        "hits": 1,
+        "sample": 2,
+        "rate": "50.0"
+      },
+      "strategyDirection": {
+        "hits": 6,
+        "sample": 6,
+        "rate": "100.0"
+      },
+      "scoreCoverage": {
+        "hits": 7,
+        "sample": 8,
+        "rate": "87.5"
+      },
+      "primaryScore": {
+        "hits": 4,
+        "sample": 8,
+        "rate": "50.0"
+      },
+      "rankingEligible": false
+    },
+    {
+      "competitionId": "legacy:荷兰杯",
+      "competition": "荷兰杯",
+      "competitionType": "domestic_cup",
+      "sample": 1,
+      "exactDirection": {
+        "hits": 1,
+        "sample": 1,
+        "rate": "100.0"
+      },
+      "strategyDirection": {
+        "hits": 0,
+        "sample": 0,
+        "rate": null
+      },
+      "scoreCoverage": {
+        "hits": 0,
+        "sample": 1,
+        "rate": "0.0"
+      },
+      "primaryScore": {
+        "hits": 0,
+        "sample": 1,
+        "rate": "0.0"
+      },
+      "rankingEligible": false
+    },
+    {
+      "competitionId": "legacy:葡超",
+      "competition": "葡超",
+      "competitionType": "domestic_league",
+      "sample": 2,
+      "exactDirection": {
+        "hits": 0,
+        "sample": 0,
+        "rate": null
+      },
+      "strategyDirection": {
+        "hits": 2,
+        "sample": 2,
+        "rate": "100.0"
+      },
+      "scoreCoverage": {
+        "hits": 0,
+        "sample": 2,
+        "rate": "0.0"
+      },
+      "primaryScore": {
+        "hits": 0,
+        "sample": 2,
+        "rate": "0.0"
+      },
+      "rankingEligible": false
+    },
+    {
+      "competitionId": "legacy:西甲",
+      "competition": "西甲",
+      "competitionType": "domestic_league",
+      "sample": 2,
+      "exactDirection": {
+        "hits": 0,
+        "sample": 0,
+        "rate": null
+      },
+      "strategyDirection": {
+        "hits": 2,
+        "sample": 2,
+        "rate": "100.0"
+      },
+      "scoreCoverage": {
+        "hits": 1,
+        "sample": 2,
+        "rate": "50.0"
+      },
+      "primaryScore": {
+        "hits": 1,
+        "sample": 2,
+        "rate": "50.0"
+      },
+      "rankingEligible": false
+    }
+  ],
+  "scorePositions": {
+    "primary": {
+      "hits": 7,
+      "sample": 21,
+      "rate": "33.3"
+    },
+    "secondary": {
+      "hits": 3,
+      "sample": 21,
+      "rate": "14.3"
+    },
+    "aggressive": {
+      "hits": 0,
+      "sample": 21,
+      "rate": "0.0"
+    }
+  },
+  "actualScoreDistribution": [
+    {
+      "score": "2-1",
+      "sample": 6
+    },
+    {
+      "score": "1-1",
+      "sample": 4
+    },
+    {
+      "score": "1-2",
+      "sample": 2
+    },
+    {
+      "score": "2-0",
+      "sample": 2
+    },
+    {
+      "score": "5-2",
+      "sample": 2
+    },
+    {
+      "score": "0-0",
+      "sample": 1
+    },
+    {
+      "score": "0-1",
+      "sample": 1
+    },
+    {
+      "score": "1-0",
+      "sample": 1
+    },
+    {
+      "score": "3-3",
+      "sample": 1
+    },
+    {
+      "score": "4-0",
+      "sample": 1
+    }
+  ],
+  "primaryScoreError": {
+    "sample": 21,
+    "homeGoalsMae": "0.62",
+    "awayGoalsMae": "0.57"
+  },
+  "limitations": [
+    "Legacy archive has no exact kickoff timestamps or lock timestamps.",
+    "Market probability comparison is unavailable for these recovered records.",
+    "Samples below 20 are displayed but excluded from rankings."
+  ]
+}
