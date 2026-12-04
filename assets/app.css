@@ -66,6 +66,7 @@ a { color: inherit; }
 .match-top, .card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .match-top { color: var(--muted); font-size: var(--meta); }
 .league { color: var(--green); font-weight: 500; }
+.match-status.started { padding: 2px 5px; color: var(--red); border-radius: 4px; background: var(--red-soft); font-weight: 500; }
 .teams { display: grid; grid-template-columns: 1fr 35px 1fr; gap: 7px; align-items: center; margin: 12px 0 10px; text-align: center; }
 .team strong { display: block; font-size: var(--key); font-weight: 500; line-height: 1.35; }
 .team small { display: block; margin-top: 3px; color: var(--muted); font-size: var(--meta); }

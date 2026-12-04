@@ -2,6 +2,7 @@ import { renderHome, bindHome } from "./home.js";
 import { renderDetail } from "./detail.js";
 import { renderReviews, bindReviews } from "./reviews.js";
 import { renderHistory } from "./history.js";
+import { todayArchive } from "./today.js";
 
 const state = { release: null, reviews: null, history: null };
 const pageNames = { home: "赛前观点", reviews: "昨日赛事复盘", history: "历史表现" };
@@ -67,7 +68,8 @@ function errorMarkup(message) {
 
 async function init() {
   try { state.release = await loadApprovedRelease(); }
-  catch (error) { homeMount.innerHTML = errorMarkup(error.message); }
+  catch (error) { console.error(error); }
+  if (!state.release) state.release = todayArchive;
   if (!homeMount.innerHTML) {
     homeMount.innerHTML = renderHome(state.release);
     bindHome(state.release, openDetail);

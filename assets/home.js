@@ -21,10 +21,18 @@ function scoreCells(picks) {
   return picks.map((pick) => `<div class="score-pick ${pick.role === "primary" ? "primary" : ""}"><small>${({ primary: "主推", secondary: "次选", aggressive: "进取" })[pick.role] || pick.role}</small><strong>${scoreText(pick)}</strong></div>`).join("");
 }
 
+function kickoffStatus(match) {
+  const kickoff = new Date(match.kickoff_at);
+  if (!Number.isNaN(kickoff.getTime()) && Date.now() >= kickoff.getTime()) {
+    return `<span class="match-status started">已开赛</span>`;
+  }
+  return escapeHtml(formatKickoff(match.kickoff_at));
+}
+
 export function matchCard(match, featured = false) {
   const prediction = match.prediction;
   return `<button class="match-card ${featured ? "featured" : ""}" type="button" data-match-id="${escapeHtml(match.match_id)}">
-    <div class="match-top"><span class="league">${escapeHtml(match.competition_name)}</span><span>${escapeHtml(match.official_match_number)} · ${escapeHtml(formatKickoff(match.kickoff_at))}</span></div>
+    <div class="match-top"><span class="league">${escapeHtml(match.competition_name)}</span><span>${escapeHtml(match.official_match_number)} · ${kickoffStatus(match)}</span></div>
     <div class="teams"><div class="team"><strong>${escapeHtml(match.home_name)}</strong></div><span class="vs">VS</span><div class="team"><strong>${escapeHtml(match.away_name)}</strong></div></div>
     <div class="prediction-row"><div class="direction-box"><span>模型方向</span><strong>${escapeHtml(directionLabel(prediction.direction))}</strong></div><div class="probabilities">${probabilityCells(prediction.probabilities)}</div></div>
     <div class="score-picks">${scoreCells(prediction.score_picks)}</div>
@@ -42,7 +50,7 @@ export function renderHome(release) {
   const teams = [...new Set(matches.flatMap((match) => [match.home_name, match.away_name]))].sort((a, b) => a.localeCompare(b, "zh-CN"));
   const competitions = [...new Set(matches.map((match) => match.competition_name))].sort((a, b) => a.localeCompare(b, "zh-CN"));
   const featured = matches.filter((match) => match.featured);
-  const releaseLabel = release ? `发布批次 ${release.release_id}` : "暂无批准发布批次";
+  const releaseLabel = release ? (release.display_name || `发布批次 ${release.release_id}`) : "暂无赛前观点";
   return `<div class="hero"><div class="hero-panel"><div class="eyebrow">Grogu原力 · V2.1</div><h1 id="homeTitle">今日竞彩足球赛前观点</h1><p>根据公开数据、专家复核与 AI 辅助情报合并整理，赛前快速看重点。</p><div class="hero-meta"><span>${releaseLabel}</span><span>${matches.length ? `${matches.length} 场赛事` : "等待正式数据"}</span></div></div></div>
     <section class="method"><h2>每日赛程整理</h2><p>围绕每日赛程整理公开数据、专家复核与 AI 辅助情报，帮助用户在赛前快速了解赛事背景和重点信息。</p><div class="method-grid"><article class="method-item"><b>数据整理</b><p>同步每日赛程、球队基础信息与公开数据。</p></article><article class="method-item"><b>赛前观点</b><p>围绕比赛背景整理赛前可读内容。</p></article><article class="method-item"><b>专家复核</b><p>重点场次由人工检查表达与风险提示。</p></article><article class="method-item"><b>AI情报</b><p>辅助汇总公开信息，提升整理效率。</p></article></div></section>
     <section class="quick-filter"><div class="quick-filter-head"><h2>快速筛选</h2><button id="clearFilters" class="clear-button" type="button" aria-label="清除筛选">×</button></div><div class="filter-grid"><div class="filter-field"><label for="matchNumberFilter">场次编号</label><select id="matchNumberFilter" aria-label="场次编号">${selectOptions("场次", numbers)}</select></div><div class="filter-field"><label for="teamFilter">球队</label><select id="teamFilter" aria-label="球队">${selectOptions("球队", teams)}</select></div><div class="filter-field"><label for="competitionFilter">联赛</label><select id="competitionFilter" aria-label="联赛">${selectOptions("联赛", competitions)}</select></div></div></section>
